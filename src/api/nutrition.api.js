@@ -75,16 +75,18 @@ export async function getNutritionTracker({ signal } = {}) {
 
 // Log a meal of today; the calories are calculated from the macros and the macros travel as numbers.
 export async function logMeal(
-  { type, name, protein, carbs, fats },
+  { type, name, calories, protein, carbs, fats },
   { signal } = {},
 ) {
+  // The calories the member typed win; an empty field is worked out from the macros.
+  const typed = String(calories ?? '').trim();
   const body = {
     meal_type: type,
-    description: name,
-    calories: calculateKcal({ protein, carbs, fats }),
-    protein_g: Number(protein),
-    carbs_g: Number(carbs),
-    fats_g: Number(fats),
+    description: String(name ?? '').trim(),
+    calories: typed === '' ? calculateKcal({ protein, carbs, fats }) : Number(typed),
+    protein_g: Number(protein) || 0,
+    carbs_g: Number(carbs) || 0,
+    fats_g: Number(fats) || 0,
   };
   return buildMeal(await apiPostJson("/nutrition/meals/", body, { signal }));
 }

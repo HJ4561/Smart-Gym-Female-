@@ -18,9 +18,12 @@ import {
   membershipCta,
 } from "../data/membership";
 import { siteConfig } from "../config/siteConfig";
+import { useLiveScore } from "../hooks/useLiveScore";
 
 // Membership page: assembles the sections only.
 export default function MembershipPage() {
+  // The real average of approved member reviews (null until there is one).
+  const score = useLiveScore();
   // Render the sections in the order defined by the design.
   return (
     <>
@@ -49,10 +52,13 @@ export default function MembershipPage() {
               {membershipHero.overlayCaption}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-charcoal">
-            <MdStar aria-hidden="true" className="size-3.5 text-gold" />
-            {membershipHero.overlayRating}
-          </span>
+          {/* The real average of approved member reviews; hidden until there is one. */}
+          {score && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-charcoal">
+              <MdStar aria-hidden="true" className="size-3.5 text-gold" />
+              {score.avg.toFixed(1)}/5
+            </span>
+          )}
         </div>
       </PageHero>
       <PlansSection />

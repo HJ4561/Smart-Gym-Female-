@@ -77,12 +77,13 @@ export default function BillingSummaryTiles({ summary, membership }) {
         />
       </Reveal>
       <Reveal from="up" distance={30} duration={0.6} delay={0.16}>
+        {/* Locker credit is not open yet: the tile says "Coming soon" instead of a balance (the code stays for launch). */}
         <StatCard
           label={credit.label}
           icon={credit.icon}
-          prefix={currency}
-          value={formatPrice(summary.balance)}
-          caption={credit.caption}
+          prefix={summary.lockerEnabled ? currency : undefined}
+          value={summary.lockerEnabled ? formatPrice(summary.balance) : credit.comingSoon}
+          caption={summary.lockerEnabled ? credit.caption : credit.comingSoonCaption}
           tinted
           className="h-full"
         />

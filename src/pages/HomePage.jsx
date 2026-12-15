@@ -3,7 +3,6 @@ import Seo from "../components/layout/Seo";
 // Import the home page sections.
 import HomeHero from "../components/home/HomeHero";
 import WhyChooseUs from "../components/home/WhyChooseUs";
-import ProgramsCarousel from "../components/home/ProgramsCarousel";
 import HomeCoaches from "../components/home/HomeCoaches";
 import TestimonialsSection from "../components/home/TestimonialsSection";
 import PricingPreview from "../components/home/PricingPreview";
@@ -23,7 +22,6 @@ export default function HomePage() {
       />
       <HomeHero />
       <WhyChooseUs />
-      <ProgramsCarousel />
       <HomeCoaches />
       <TestimonialsSection />
       <PricingPreview />

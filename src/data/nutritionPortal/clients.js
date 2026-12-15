@@ -67,10 +67,11 @@ export const nutritionClientsText = {
     },
     meals: {
       title: 'Meals, last 14 days',
-      empty: 'No meals logged in this period.',
+      empty: 'No meals logged in this period. Meals and water the member logs in their portal show here, day by day.',
       kcal: 'kcal',
       dayLine: (day) => `${day.calories} kcal   P ${day.protein} · C ${day.carbs} · F ${day.fats}   ${day.waterMl} ml`,
-      entryLine: (entry) => [entry.type, entry.name, `${entry.calories} kcal`].filter(Boolean).join(' · '),
+      entryLine: (entry) => [entry.typeLabel || entry.type, entry.name, `${entry.calories} kcal`,
+        entry.protein || entry.carbs || entry.fats ? `P ${entry.protein} · C ${entry.carbs} · F ${entry.fats}` : null].filter(Boolean).join(' · '),
     },
     // Messages shown after the actions of the page.
     messages: {

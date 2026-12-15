@@ -75,8 +75,14 @@ function buildMealEntry(raw) {
   return {
     id: source.id ?? null,
     type: toText(source.meal_type) || toText(source.type) || toText(source.meal),
-    name: toText(source.name) || toText(source.food_name) || toText(source.title),
+    // The backend names what the member ate "description" (MealLog.description).
+    name: toText(source.description) || toText(source.name) || toText(source.food_name) || toText(source.title),
+    typeLabel: toText(source.meal_label),
     calories: toNumber(source.calories),
+    protein: toNumber(source.protein_g),
+    carbs: toNumber(source.carbs_g),
+    fats: toNumber(source.fats_g),
+    loggedAt: toText(source.logged_at),
   };
 }
 
@@ -105,12 +111,14 @@ const averageOf = (values) => (values.length ? Math.round(values.reduce((sum, va
 // Build the figures above the client page: the days with a logged meal, and the averages against the targets of the newest plan.
 // The figures that the backend sends are used first; the others are worked out from the days of the meals.
 function buildClientSummary(source, days, plan) {
-  const averages = isObject(source.averages) ? source.averages : isObject(source.summary) ? source.summary : {};
-  const targets = isObject(source.targets) ? source.targets : {};
+  // The backend sends the figures of the last fortnight in "last_14_days" (apps/nutrition/portal.py → client).
+  const averages = isObject(source.last_14_days) ? source.last_14_days
+    : isObject(source.averages) ? source.averages : isObject(source.summary) ? source.summary : {};
+  const targets = isObject(source.targets) ? source.targets : averages;
   const logged = days.filter((day) => day.mealCount > 0 || day.calories > 0);
   return {
     daysLogged: firstNumber(source.days_logged, averages.days_logged) ?? logged.length,
-    daysWindow: firstNumber(source.days, source.window_days, averages.days) ?? 14,
+    daysWindow: firstNumber(source.window_days, averages.days) ?? 14,
     averageCalories: firstNumber(averages.calories, averages.avg_calories, source.avg_calories) ?? averageOf(logged.map((day) => day.calories)),
     averageProtein: firstNumber(averages.protein_g, averages.avg_protein_g, source.avg_protein_g) ?? averageOf(logged.map((day) => day.protein)),
     averageWater: firstNumber(averages.water_ml, averages.avg_water_ml, source.avg_water_ml) ?? averageOf(logged.map((day) => day.waterMl)),
@@ -129,7 +137,8 @@ export function buildClientDetail(raw) {
     const plan = buildAdminNutritionPlan(item);
     return { ...plan, memberId: plan.memberId ?? memberId, memberName: plan.memberName || memberName };
   });
-  const days = toList(source.meals).map(buildMealDay).filter(Boolean);
+  // The meals arrive day by day in "days" (newest first); older answers called the list "meals".
+  const days = toList(Array.isArray(source.days) ? source.days : source.meals).map(buildMealDay).filter(Boolean);
   const newest = plans.find((plan) => plan.status === 'active') ?? plans[0] ?? null;
   const membership = isObject(source.membership) ? source.membership : {};
   return {

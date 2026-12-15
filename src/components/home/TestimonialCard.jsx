@@ -27,7 +27,8 @@ export default function TestimonialCard({
           />
           {item.result}
         </span>
-        <Rating value={5} />
+        {/* Stars only for a real member review; the curated stories carry no score. */}
+        {item.rating ? <Rating value={item.rating} /> : null}
       </div>
 
       <blockquote className="relative">

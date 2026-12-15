@@ -50,7 +50,7 @@ export const adminTrainerSessionsText = {
   // Question before a session is cancelled; a paid session also tells about the refund.
   cancelStep: {
     question: (session) => `Cancel the session of ${session.memberName || 'this member'} with ${session.trainerName || 'the trainer'}?`,
-    refund: 'The member will get the amount back as locker credit.',
+    refund: 'The member gets the amount back to the card they paid with (or to locker credit if they paid with it).',
     confirm: 'Cancel session',
     back: 'Keep session',
   },

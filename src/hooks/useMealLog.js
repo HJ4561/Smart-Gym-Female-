@@ -10,10 +10,11 @@ import { ApiError } from '../api/httpClient';
 import { nutritionText } from '../data/member/nutrition';
 
 // Blank values of the meal form.
-const EMPTY_VALUES = { name: '', type: nutritionText.meals.defaultType, protein: '', carbs: '', fat: '' };
+const EMPTY_VALUES = { name: '', type: nutritionText.meals.defaultType, calories: '', protein: '', carbs: '', fat: '' };
 
 // Form fields that belong to the field names of the backend.
-const FIELD_NAMES = { description: 'name', protein_g: 'protein', carbs_g: 'carbs', fats_g: 'fat' };
+// Backend field → form field, so a server error shows under the field it is about.
+const FIELD_NAMES = { description: 'name', meal_type: 'type', calories: 'calories', protein_g: 'protein', carbs_g: 'carbs', fats_g: 'fat' };
 
 // Read the first message of a field error, which the backend sends as a list of messages.
 function firstMessage(messages) {
@@ -44,7 +45,7 @@ export function useMealLog({ onChanged } = {}) {
     setSubmitting(true);
     setErrorMessage('');
     try {
-      await logMeal({ type: values.type, name: values.name, protein: values.protein, carbs: values.carbs, fats: values.fat });
+      await logMeal({ type: values.type, name: values.name, calories: values.calories, protein: values.protein, carbs: values.carbs, fats: values.fat });
       form.reset(EMPTY_VALUES);
       setFormOpen(false);
       onChanged?.();

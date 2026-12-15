@@ -403,24 +403,17 @@ const stops = {
     ],
     programs: [
       {
-        text: "Which service would you like? Strength, HIIT, Pilates, yoga or dance?",
+        text: "These are our real courses, coaches and nutritionists. Which one feels like you?",
         mood: "happy",
         gesture: "spread",
         side: "center",
         level: "top",
       },
       {
-        target: "#program-search",
+        target: '[aria-label="Filter offers"]',
         onlyWithTarget: true,
-        text: "Type here to search programs by name or goal.",
+        text: "Tap here to see only courses, 1-on-1 coaching or nutrition.",
         mood: "idle",
-        gesture: "point",
-      },
-      {
-        target: '[data-mascot="service-book"]',
-        onlyWithTarget: true,
-        text: "Found one you like? Tap Book Now.",
-        mood: "happy",
         gesture: "point",
       },
     ],

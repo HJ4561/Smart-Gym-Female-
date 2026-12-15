@@ -1,5 +1,5 @@
 // Import the HTTP helpers and the model builders.
-import { apiDelete, apiGet, apiPatchJson, apiPostJson } from './httpClient';
+import { apiDelete, apiGet, apiPatchJson, apiPostJson, apiPostForm } from './httpClient';
 import { buildAdminMachine, buildMachineBody, buildMachineCategories, buildMachineStats } from '../utils/buildAdminMachineModel';
 
 // Base path of the machine endpoints of the admin console.
@@ -32,6 +32,13 @@ export async function createAdminMachine({ values }) {
 // Change a machine with the body of changed fields and return the machine built from the answer.
 export async function updateAdminMachine({ id, changes }) {
   return buildAdminMachine(await apiPatchJson(`${BASE}/${encodeURIComponent(id)}/`, changes));
+}
+
+// Upload the machine photo (JPEG, PNG or WebP, under 4 MB); it is saved at once and members see it in the Machine Guide.
+export async function uploadAdminMachineImage({ id, file }) {
+  const form = new FormData();
+  form.append('image', file);
+  return buildAdminMachine(await apiPostForm(`${BASE}/${encodeURIComponent(id)}/image/`, form));
 }
 
 // Issue a new QR tag for a machine; the old printed QR stops working. The request has no body.

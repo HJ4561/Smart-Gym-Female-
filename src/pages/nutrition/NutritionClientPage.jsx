@@ -42,9 +42,9 @@ export default function NutritionClientPage() {
         {data && (
           <>
             <ClientStats summary={data.summary} />
+            <ClientMealsPanel days={data.meals} />
             <ClientPlansPanel plans={data.plans} onAdjust={page.openPlan} />
             <ClientScansPanel scans={data.scans} onAdd={page.openScan} />
-            <ClientMealsPanel days={data.meals} />
           </>
         )}
       </AsyncState>

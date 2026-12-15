@@ -100,8 +100,8 @@ export function buildExercise(raw) {
     defaultRestSeconds: Number.isInteger(raw.default_rest_seconds) && raw.default_rest_seconds > 0 ? raw.default_rest_seconds : null,
     cues: (Array.isArray(raw.technique_cues) ? raw.technique_cues : []).map(toText).filter(Boolean),
     videoUrl: videoUrl.startsWith('https://') ? videoUrl : '',
-    // The backend sends no photo, so the placeholder tile of the image component is shown.
-    image: '',
+    // The machine photo the gym uploaded (Admin → Machines & QR); empty shows the placeholder tile.
+    image: /^https?:\/\//.test(toText(raw.image_url)) ? toText(raw.image_url) : '',
   };
 }
 

@@ -57,6 +57,9 @@ export const paymentsText = {
       label: "Locker credit",
       icon: MdLock,
       caption: "Pay for courses, sessions and orders",
+      // Shown while locker credit is not open yet.
+      comingSoon: "Coming soon",
+      comingSoonCaption: "Top-ups and paying with credit open soon",
     },
     refunded: {
       label: "Refunded",

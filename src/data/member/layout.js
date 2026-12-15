@@ -103,7 +103,7 @@ export const memberLayoutText = {
       },
       {
         id: "top-up-credit",
-        label: "Top Up Credit",
+        label: "Locker Credit (coming soon)",
         icon: MdAccountBalanceWallet,
         to: MEMBER_ANCHORS.TOP_UP_CREDIT,
       },

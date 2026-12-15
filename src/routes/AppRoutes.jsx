@@ -270,6 +270,12 @@ export default function AppRoutes() {
           path={MEMBER_ROUTES.RESET_PASSWORD}
           element={<MemberResetPasswordPage />}
         />
+        {/* The password emails of the backend link to /reset-password (members, coaches, team) and
+            /admin/reset-password (admins); both open the reset page with the link's uid and token. */}
+        <Route path="/reset-password" element={<RedirectKeepQuery to={MEMBER_ROUTES.RESET_PASSWORD} />} />
+        <Route path="/admin/reset-password" element={<RedirectKeepQuery to={MEMBER_ROUTES.RESET_PASSWORD} />} />
+        <Route path="/forgot-password" element={<RedirectKeepQuery to={MEMBER_ROUTES.FORGOT_PASSWORD} />} />
+        <Route path="/admin/forgot-password" element={<RedirectKeepQuery to={MEMBER_ROUTES.FORGOT_PASSWORD} />} />
         {/* The change-password screen is open to every signed-in user and has its own full-screen layout. */}
         <Route
           path={MEMBER_ROUTES.CHANGE_PASSWORD}

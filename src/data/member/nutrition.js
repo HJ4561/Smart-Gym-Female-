@@ -181,7 +181,10 @@ export const nutritionText = {
     carbsLabel: "Carbs (g)",
     fatLabel: "Fat (g)",
     macroPlaceholder: "0",
-    kcalNote: "Calories are calculated from your macros.",
+    kcalNote: "Leave calories empty and we work them out from your macros.",
+    // Calories field of the meal form.
+    caloriesLabel: "Calories (kcal)",
+    caloriesPlaceholder: "e.g. 650",
     removeLabel: "Remove",
     removeIcon: MdClose,
     removeError: "We could not remove this meal. Please try again.",

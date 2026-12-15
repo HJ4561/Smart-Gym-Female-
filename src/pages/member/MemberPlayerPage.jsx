@@ -43,8 +43,8 @@ function PlayerContent({ player, courses }) {
   // Render the course switcher, the banner, the two columns and the training strip.
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
-      {/* A single course has nothing to switch to, so the switcher appears from two courses on. */}
-      {courses.length > 1 && (
+      {/* Every course the member joined is listed (also when there is only one), so it is clear which ones they have. */}
+      {courses.length > 0 && (
         <CourseSwitcher
           courses={courses}
           activeId={course.id}

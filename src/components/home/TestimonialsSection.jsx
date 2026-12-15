@@ -12,6 +12,12 @@ import TestimonialCard from "./TestimonialCard";
 import { useCoachCarousel } from "../../hooks/useCoachCarousel";
 import { cn } from "../../utils/cn";
 import { homeTestimonials } from "../../data/home";
+import { useApiResource } from "../../hooks/useApiResource";
+import { apiGet } from "../../api/httpClient";
+
+// The newest approved reviews (4★+ with a comment) members left for a coach or course.
+const fetchLiveReviews = ({ signal } = {}) =>
+  apiGet("/public/live/", { signal }).then((live) => (Array.isArray(live?.reviews) ? live.reviews : []));
 
 // Time, in milliseconds, that each story stays on screen before the carousel moves on.
 const AUTOPLAY_DELAY = 2000;
@@ -57,7 +63,18 @@ const arrowClass =
 // When the carousel advances, every portrait glides one step to its new place instead of jumping there.
 export default function TestimonialsSection() {
   // Read the content and the six stories.
-  const { controls: labels, items } = homeTestimonials;
+  const { controls: labels } = homeTestimonials;
+  const { data: reviews } = useApiResource(fetchLiveReviews);
+  // Real reviews fill the six places first (with their real stars); the curated stories fill the rest.
+  const items = homeTestimonials.items.map((story, i) => {
+    const r = Array.isArray(reviews) ? reviews[i] : null;
+    if (!r) return { ...story, key: `story-${i}` };
+    return {
+      key: `review-${i}`, name: r.name, quote: r.comment, rating: r.rating,
+      result: r.kind === "course" ? `Course: ${r.about}` : `Coach ${r.about}`,
+      meta: "Verified member review", image: null, imageAlt: `Review by ${r.name}`,
+    };
+  });
   // Read the state and the interaction handlers from the carousel hook.
   const { active, isRotating, next, previous, goTo, regionProps, stageProps } =
     useCoachCarousel(items.length, AUTOPLAY_DELAY);
@@ -108,7 +125,7 @@ export default function TestimonialsSection() {
                   // Buttons keep their place in the markup so keyboard focus is never lost; the grid places them visually.
                   return (
                     <motion.button
-                      key={item.name}
+                      key={item.key}
                       layout
                       type="button"
                       onClick={() => goTo(index)}
@@ -141,7 +158,7 @@ export default function TestimonialsSection() {
                   );
                 })}
                 {/* Keyed so the review animates in again for every story. */}
-                <TestimonialCard key={current.name} item={current} />
+                <TestimonialCard key={current.key} item={current} />
               </div>
             </MotionConfig>
 
@@ -167,7 +184,7 @@ export default function TestimonialsSection() {
 
               <ul aria-label={labels.dotsLabel} className="flex items-center">
                 {items.map((item, index) => (
-                  <li key={item.name} className="shrink-0">
+                  <li key={item.key} className="shrink-0">
                     <button
                       type="button"
                       aria-label={`${labels.showLabel} ${item.name}`}
