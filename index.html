@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Declare the document language so screen readers pronounce the content correctly. -->
+<html lang="en">
+  <head>
+    <!-- Use UTF-8 so Urdu and special characters render correctly. -->
+    <meta charset="UTF-8" />
+    <!-- Make the layout scale properly on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Colour the mobile browser address bar to match the brand gold. -->
+    <meta name="theme-color" content="#D4A72C" />
+    <!-- Search engines may index every page; the Seo component refines this per page. -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- Canonical address of the home page; the Seo component updates it on every other page. -->
+    <link rel="canonical" href="https://smartgym.pk/" />
+    <!-- Web app manifest with the brand colour and the large icons. -->
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Default meta description used until a page sets its own through the Seo component. -->
+    <meta
+      name="description"
+      content="SMARTGYM is a premium, 100% women-only fitness sanctuary with certified female coaches, private studios and transparent pricing."
+    />
+    <!-- Modern browsers use the scalable SVG icon. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Legacy browsers fall back to the multi-size ICO file. -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48" />
+    <!-- Sharp PNG icons for browser tabs and bookmarks. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <!-- Icon used when the site is added to an iPhone or iPad home screen. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- Open Graph tags control the preview card on WhatsApp, Facebook and LinkedIn. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SMARTGYM" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="SMARTGYM | Women-Only Fitness Sanctuary"
+    />
+    <meta
+      property="og:description"
+      content="SMARTGYM is a premium, 100% women-only fitness sanctuary with certified female coaches, private studios and transparent pricing."
+    />
+    <meta property="og:url" content="https://smartgym.pk/" />
+    <meta property="og:image" content="https://smartgym.pk/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="SMARTGYM logo with the tagline Strong. Private. Yours."
+    />
+    <!-- Twitter card tags control the preview card on X. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SMARTGYM | Women-Only Fitness Sanctuary"
+    />
+    <meta
+      name="twitter:description"
+      content="SMARTGYM is a premium, 100% women-only fitness sanctuary with certified female coaches, private studios and transparent pricing."
+    />
+    <meta name="twitter:image" content="https://smartgym.pk/og-image.jpg" />
+    <!-- Structured data that describes the business for Google. It is plain HTML, so it is read even by crawlers that do not run JavaScript.
+         Keep the address, phone, hours and social links identical to src/config/siteConfig.js. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://smartgym.pk/#website",
+            "url": "https://smartgym.pk/",
+            "name": "SMARTGYM",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://smartgym.pk/#gym" }
+          },
+          {
+            "@type": ["HealthClub", "ExerciseGym"],
+            "@id": "https://smartgym.pk/#gym",
+            "name": "SMARTGYM",
+            "slogan": "Strong. Private. Yours.",
+            "description": "A premium, 100% women-only fitness sanctuary with certified female coaches, private studios and transparent pricing.",
+            "url": "https://smartgym.pk/",
+            "logo": "https://smartgym.pk/icon-512.png",
+            "image": "https://smartgym.pk/og-image.jpg",
+            "email": "hello@smartgym.pk",
+            "telephone": "+966532021898",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Imam Muhammad bin Abdulwahhab Street, An-Nuzha",
+              "addressLocality": "Al Kharj",
+              "addressRegion": "Riyadh Province",
+              "postalCode": "16439",
+              "addressCountry": "SA"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 24.1649857,
+              "longitude": 47.3371751
+            },
+            "hasMap": "https://www.google.com/maps/dir/?api=1&destination=24.1649857%2C47.3371751",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Saturday"],
+                "opens": "11:00",
+                "closes": "23:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday"],
+                "opens": "07:00",
+                "closes": "23:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Thursday"],
+                "opens": "07:00",
+                "closes": "22:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Friday"],
+                "opens": "15:00",
+                "closes": "23:00"
+              }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/smartgym.pk",
+              "https://www.facebook.com/smartgym.pk",
+              "https://www.youtube.com/@smartgympk"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Default document title used before the React app mounts. -->
+    <title>SMARTGYM | Women-Only Fitness Sanctuary</title>
+  </head>
+  <body>
+    <!-- Mount point for the React application. -->
+    <div id="root"></div>
+    <!-- Plain content for crawlers and visitors without JavaScript; the React application replaces the empty root above. -->
+    <noscript>
+      <h1>SMARTGYM: Women-Only Fitness Sanctuary</h1>
+      <p>
+        A premium, 100% women-only gym with certified female coaches, private
+        studios and transparent pricing. Please enable JavaScript to use this
+        website.
+      </p>
+      <nav>
+        <a href="/facilities">Facilities</a> <a href="/services">Services</a>
+        <a href="/membership">Membership</a> <a href="/insights">Insights</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </noscript>
+    <!-- Entry script that boots the React application. -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

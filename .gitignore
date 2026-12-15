@@ -1,0 +1,8 @@
+# Dependencies installed by npm.
+node_modules
+# Production build output.
+dist
+# Local environment secrets. The example file .env.example is kept in the repository.
+.env
+.env.local
+.env.*.local

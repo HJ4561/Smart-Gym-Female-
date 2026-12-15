@@ -1,0 +1,1303 @@
+/* Load Tailwind CSS v4 (utilities, base reset and theme layers). */
+@import 'tailwindcss';
+
+/* Design tokens: every colour, font and shadow used by the project is defined once here. */
+@theme {
+  /* Typeface used across the whole interface; it is installed on every common operating system, so no web font has to be downloaded. */
+  --font-sans: 'Times New Roman', Times, ui-serif, Georgia, serif;
+  /* Typeface of the large display headline of the home hero and the card numbers; it matches the interface typeface. */
+  --font-display: 'Times New Roman', Times, ui-serif, Georgia, serif;
+
+  /* Primary brand gold used for CTAs, highlights and active states. */
+  --color-gold: #d4a72c;
+  /* Darker gold used for text that sits on light gold surfaces. */
+  --color-gold-dark: #775a00;
+  /* Deep saturated gold used for text on white surfaces where the base gold is too light. */
+  --color-gold-deep: #9a7000;
+  /* Soft gold used for tags, chips and subtle containers. */
+  --color-gold-soft: #efdfb0;
+  /* Deep charcoal used for hero panels, footer and primary text. */
+  --color-charcoal: #232323;
+  /* Warm cream page background. */
+  --color-cream: #f8f2e4;
+  /* Alabaster cream used for alternating section bands. */
+  --color-alabaster: #f2ead6;
+  /* Neutral body text colour with comfortable contrast on cream and white. */
+  --color-muted: #6b6b6b;
+  /* Warm brown used for the travelling light on the outlines of highlighted cards. */
+  --color-brown: #8a5524;
+  /* Bright lime used for the mascot body so that it stands out against the gold and cream surfaces. */
+  --color-sprout: #9ef01a;
+  /* Light lime used for the highlight of the mascot body and the bulb of its antenna. */
+  --color-sprout-light: #d6ff7f;
+  /* Deep green used for the outline and shading of the mascot. */
+  --color-sprout-dark: #4f9a00;
+
+  /* Official WhatsApp green used by the floating chat button and its pulsing rings. */
+  --color-whatsapp: #25d366;
+
+  /* Soft lime glow that surrounds the mascot. */
+  --drop-shadow-sprout: 0 0 6px rgb(158 240 26 / 0.8), 0 0 16px rgb(158 240 26 / 0.45);
+
+  /* Corner radii of the interface: a compact, almost square look; every rounded-* class of the project reads these values, so one change here reaches every card, input and button. */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.3125rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
+  --radius-4xl: 0.75rem;
+
+  /* Soft floating shadow for standard cards. */
+  --shadow-card: 0 12px 32px -4px rgba(78, 62, 23, 0.06), 0 4px 12px -2px rgba(78, 62, 23, 0.03);
+  /* Stronger shadow applied to cards on hover. */
+  --shadow-card-hover: 0 20px 40px -6px rgba(78, 62, 23, 0.12), 0 8px 16px -4px rgba(78, 62, 23, 0.04);
+  /* Deep shadow used by hero panels and large floating elements. */
+  --shadow-hero: 0 28px 56px -12px rgba(35, 35, 35, 0.18);
+  /* Warm glow used for gold buttons and the 404 badge. */
+  --shadow-gold: 0 10px 24px -6px rgba(212, 167, 44, 0.45);
+
+  /* Slow drifting motion applied to the glow orbs inside call-to-action banners. */
+  --animate-cta-float: cta-float 9s ease-in-out infinite;
+  /* Light sweep that travels across the main call-to-action button. */
+  --animate-cta-shine: cta-shine 3.4s ease-in-out infinite;
+  /* Wind-blown swing of a whole flag around the edge that is tied to the wire. */
+  --animate-flag-wave: flag-wave 4s ease-in-out infinite;
+  /* Fluttering of the swallow-tail edge of a flag. */
+  --animate-flag-flutter: flag-flutter 2.4s ease-in-out infinite;
+  /* Gentle floating motion of the mascot while it waits. */
+  --animate-mascot-bob: mascot-bob 2.8s ease-in-out infinite;
+  /* Occasional blink of the mascot eyes. */
+  --animate-mascot-blink: mascot-blink 5s ease-in-out infinite;
+  /* Small hop of the mascot when it is happy. */
+  --animate-mascot-hop: mascot-hop 0.6s ease-out;
+  /* Waving of the left arm when the mascot is happy. */
+  --animate-mascot-cheer-left: mascot-cheer-left 0.7s ease-in-out 3;
+  /* Waving of the right arm when the mascot is happy. */
+  --animate-mascot-cheer-right: mascot-cheer-right 0.7s ease-in-out 3;
+  /* Pulse of one dot of the thinking indicator. */
+  --animate-mascot-dot: mascot-dot 0.9s ease-in-out infinite;
+  /* Quick shake of the mascot when it is worried. */
+  --animate-mascot-shake: mascot-shake 0.5s ease-in-out;
+  /* Gentle sweep of an open arm while the mascot presents a section. */
+  --animate-mascot-arm-sweep: mascot-arm-sweep 1.6s ease-in-out infinite;
+  /* Mirror image of the sweep, used by the right arm. */
+  --animate-mascot-arm-sweep-mirror: mascot-arm-sweep-mirror 1.6s ease-in-out infinite;
+  /* Pop-in of the mascot when it appears next to a section that is far from its previous place. */
+  --animate-mascot-pop: mascot-pop 0.6s ease-out;
+  /* Gentle poke of the right pointing arm towards its target. */
+  --animate-mascot-poke-right: mascot-poke-right 0.9s ease-in-out infinite;
+  /* Gentle poke of the left pointing arm towards its target. */
+  --animate-mascot-poke-left: mascot-poke-left 0.9s ease-in-out infinite;
+
+  /* Ripple that expands from the floating WhatsApp button and fades away. */
+  --animate-wa-pulse: wa-pulse 2.1s ease-out infinite;
+
+  /* Keyframes of the floating motion: the body rises and sinks by a few pixels. */
+  @keyframes mascot-bob {
+    50% {
+      translate: 0 -3px;
+    }
+  }
+
+  /* Keyframes of the blink: the eyes stay open, close quickly near the end of the cycle and open again. */
+  @keyframes mascot-blink {
+    0%,
+    92%,
+    100% {
+      scale: 1 1;
+    }
+    96% {
+      scale: 1 0.1;
+    }
+  }
+
+  /* Keyframes of the hop: the body jumps up and lands with a small squash. */
+  @keyframes mascot-hop {
+    30% {
+      translate: 0 -10px;
+      scale: 0.96 1.06;
+    }
+    60% {
+      translate: 0 0;
+      scale: 1.06 0.94;
+    }
+  }
+
+  /* Keyframes of the left arm wave: the arm rises high and returns. */
+  @keyframes mascot-cheer-left {
+    50% {
+      rotate: 120deg;
+    }
+  }
+
+  /* Keyframes of the right arm wave: mirror image of the left arm. */
+  @keyframes mascot-cheer-right {
+    50% {
+      rotate: -120deg;
+    }
+  }
+
+  /* Keyframes of one thinking dot: it grows and brightens, then shrinks again. */
+  @keyframes mascot-dot {
+    0%,
+    100% {
+      opacity: 0.35;
+      scale: 0.7;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.15;
+    }
+  }
+
+  /* Keyframes of the arm sweep: the arm moves a few degrees up and down around its open pose. */
+  @keyframes mascot-arm-sweep {
+    50% {
+      rotate: 12deg;
+    }
+  }
+
+  /* Keyframes of the mirrored arm sweep. */
+  @keyframes mascot-arm-sweep-mirror {
+    50% {
+      rotate: -12deg;
+    }
+  }
+
+  /* Keyframes of the right pointing arm: the arm is turned towards the target by its parent, so moving along the horizontal axis moves it towards the target. */
+  @keyframes mascot-poke-right {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 3px 0;
+    }
+  }
+
+  /* Keyframes of the left pointing arm: the mirror image of the right arm. */
+  @keyframes mascot-poke-left {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: -3px 0;
+    }
+  }
+
+  /* Keyframes of the pop-in: the mascot grows from a small, transparent shape to its full size with a small overshoot. */
+  @keyframes mascot-pop {
+    0% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    70% {
+      opacity: 1;
+      scale: 1.12;
+    }
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* Keyframes of the shake: the body moves from side to side and settles. */
+  @keyframes mascot-shake {
+    20%,
+    60% {
+      translate: -3px 0;
+    }
+    40%,
+    80% {
+      translate: 3px 0;
+    }
+  }
+
+  /* Opening of the search field: it grows from the icon button to its full width while fading in. */
+  --animate-search-open: search-open 0.22s ease-out backwards;
+
+  /* Keyframes of the search field: start narrow and transparent, then settle at the full width. */
+  @keyframes search-open {
+    from {
+      max-width: 2.25rem;
+      opacity: 0;
+    }
+    to {
+      max-width: 100%;
+      opacity: 1;
+    }
+  }
+
+  /* Opening of a filter menu: it fades in while dropping a few pixels. */
+  --animate-menu-pop: menu-pop 0.14s ease-out backwards;
+
+  /* Keyframes of the filter menu: start transparent and slightly higher, then settle in place. */
+  @keyframes menu-pop {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  /* Blinking caret at the end of the typed hero word. */
+  --animate-caret-blink: caret-blink 1s step-end infinite;
+
+  /* Keyframes of the caret: visible for the first half of every second and hidden for the second half. */
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Entrance of the testimonial review: it fades in while rising a few pixels. */
+  --animate-story-in: story-in 0.5s ease-out backwards;
+
+  /* Keyframes of the testimonial entrance: start transparent and slightly lower, then settle in place. */
+  @keyframes story-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* Backdrop of a modal: it fades in and out while the page behind it blurs. */
+  --animate-modal-backdrop-in: modal-backdrop-in 0.22s ease-out backwards;
+  --animate-modal-backdrop-out: modal-backdrop-out 0.18s ease-in forwards;
+
+  /* Panel of a modal: it rises and scales into place on opening and sinks back on closing. */
+  --animate-modal-panel-in: modal-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-modal-panel-out: modal-panel-out 0.18s ease-in forwards;
+
+  /* Panel of a side drawer: it slides in from the right edge on opening and slides back out on closing. */
+  --animate-drawer-panel-in: drawer-panel-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-drawer-panel-out: drawer-panel-out 0.18s ease-in forwards;
+
+  /* Keyframes of the modal backdrop: start transparent and unblurred. */
+  @keyframes modal-backdrop-in {
+    from {
+      opacity: 0;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  /* Keyframes of the closing modal backdrop: end transparent and unblurred. */
+  @keyframes modal-backdrop-out {
+    to {
+      opacity: 0;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  /* Keyframes of the modal panel on opening: start transparent, slightly lower and a little smaller. */
+  @keyframes modal-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+
+  /* Keyframes of the modal panel on closing: end transparent, slightly lower and a little smaller. */
+  @keyframes modal-panel-out {
+    to {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+
+  /* Keyframes of the drawer panel on opening: start fully outside the right edge of the screen. */
+  @keyframes drawer-panel-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Keyframes of the drawer panel on closing: end fully outside the right edge of the screen. */
+  @keyframes drawer-panel-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Keyframes of the drifting glow: gentle diagonal movement with a slight scale change. */
+  @keyframes cta-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-14px, 16px, 0) scale(1.1);
+    }
+  }
+
+  /* Keyframes of the light sweep: crosses the button, then rests before repeating. */
+  @keyframes cta-shine {
+    0% {
+      transform: translateX(0);
+    }
+    60%,
+    100% {
+      transform: translateX(520%);
+    }
+  }
+
+  /* Keyframes of the wind-blown flag: the free edge swings in and out while the tied edge stays fixed. */
+  @keyframes flag-wave {
+    0%,
+    100% {
+      transform: perspective(500px) rotateY(0deg) skewY(0deg) scaleX(1);
+    }
+    20% {
+      transform: perspective(500px) rotateY(-14deg) skewY(2deg) scaleX(0.97);
+    }
+    45% {
+      transform: perspective(500px) rotateY(6deg) skewY(-1.5deg) scaleX(1.01);
+    }
+    70% {
+      transform: perspective(500px) rotateY(-10deg) skewY(1.5deg) scaleX(0.98);
+    }
+  }
+
+  /* Keyframes of the flag edge: the swallow-tail cut breathes in and out like cloth in a breeze. */
+  @keyframes flag-flutter {
+    0%,
+    100% {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+    }
+    35% {
+      clip-path: polygon(0 0, calc(100% - 3px) 0, calc(100% - 20px) 46%, calc(100% - 5px) 100%, 0 100%);
+    }
+    70% {
+      clip-path: polygon(0 0, calc(100% - 1px) 0, calc(100% - 13px) 54%, calc(100% - 2px) 100%, 0 100%);
+    }
+  }
+
+  /* Keyframes of the WhatsApp ripple: the ring starts bright at the size of the button and grows wide while it fades out. */
+  @keyframes wa-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+}
+
+/* Base layer: global element defaults. */
+@layer base {
+  /* Enable smooth in-page scrolling and offset anchors below the sticky header. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    /* Clipping on the root as well keeps off-screen entrance animations from widening the page, so the sticky header always stays in view. */
+    overflow-x: clip;
+  }
+
+  /* Apply the brand background, text colour and font to the whole document; content that enters from beyond the screen edge is clipped, so it never creates a horizontal scrollbar. */
+  body {
+    @apply overflow-x-clip bg-cream font-sans text-charcoal antialiased;
+  }
+
+  /* Provide a clear, branded keyboard focus ring for accessibility. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+
+  /* Respect users who prefer reduced motion by disabling smooth scrolling. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Component layer: named classes for styles that do not belong inline in JSX. */
+@layer components {
+  /* Placeholder bar shown while content loads: a soft band of light moves across it. */
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--color-alabaster) 25%, var(--color-cream) 50%, var(--color-alabaster) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+
+
+  /* Dark charcoal rounded panel used by hero sections. */
+  .hero-panel {
+    @apply relative overflow-hidden rounded-3xl bg-charcoal text-white shadow-hero;
+  }
+
+  /* Diagonal gold slice that frames hero imagery and evokes momentum. */
+  .hero-slice {
+    @apply pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-gold/90 md:block;
+    clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Soft decorative gold glow used behind hero content. */
+  .hero-glow {
+    @apply pointer-events-none absolute -left-16 -top-16 size-56 rounded-full bg-gold/15 blur-3xl;
+  }
+
+  /* Gradient placeholder shown whenever an image file has not been added yet. */
+  .img-placeholder {
+    @apply bg-linear-to-br from-gold-soft via-alabaster to-cream;
+  }
+
+  /* Hide the native scrollbar for horizontal carousels while keeping scrolling. */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Dark gradient that keeps text readable over photography. */
+  .image-fade {
+    @apply bg-linear-to-t from-charcoal/80 via-charcoal/20 to-transparent;
+  }
+
+
+  /* Huge numeric glyph used by the 404 illustration. */
+  .numeral-404 {
+    @apply text-8xl font-extrabold leading-none tracking-tighter sm:text-9xl;
+  }
+
+  /* Desktop navigation link with an underline that grows from the left on hover. */
+  .nav-link {
+    @apply relative py-1 text-sm font-semibold text-charcoal/80 transition-colors duration-200 hover:text-gold-dark motion-reduce:transition-none;
+  }
+
+  /* Gold underline drawn beneath every navigation link, collapsed until hovered or active. */
+  .nav-link::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-gold transition-transform duration-300 motion-reduce:transition-none;
+  }
+
+  /* Expand the underline fully while the link is hovered or keyboard focused. */
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    @apply scale-x-100;
+  }
+
+  /* Highlight the link of the current page with a permanent underline and stronger text. */
+  .nav-link-active {
+    @apply text-charcoal;
+  }
+
+  /* Keep the underline fully visible on the link of the current page. */
+  .nav-link-active::after {
+    @apply scale-x-100;
+  }
+
+  /* Mobile menu panel that scrolls internally when the screen is shorter than the menu. */
+  .mobile-menu-panel {
+    max-height: calc(100dvh - 3.5rem);
+    @apply overflow-y-auto overscroll-contain;
+  }
+
+  /* Number tab cut into the bottom-left corner of a photo card; set --notch-color to the colour of the section behind the card. */
+  .card-notch {
+    /* Colour of the tab and of the fillets; it defaults to the page background. */
+    --notch-color: var(--color-cream);
+    /* Corner radius shared by the tab itself and the two inverted corner fillets beside it. */
+    --notch-radius: var(--radius-2xl);
+    /* Keep the tab in the flow of the card footer and size it to hold a two-digit number. */
+    @apply relative flex h-8 min-w-12 shrink-0 items-center px-3 text-xs font-bold text-charcoal;
+    /* Fill the tab with the colour of the surrounding section. */
+    background-color: var(--notch-color);
+    /* Round only the top-right corner so the photo appears to curve around the tab. */
+    border-top-right-radius: var(--notch-radius);
+  }
+
+  /* Shared setup of the two fillets that smooth the places where the photo meets the tab. */
+  .card-notch::before,
+  .card-notch::after {
+    /* Pseudo elements need content to be rendered. */
+    content: '';
+    /* Position each fillet relative to the tab. */
+    position: absolute;
+    /* Size each fillet as a square equal to the corner radius. */
+    width: var(--notch-radius);
+    height: var(--notch-radius);
+    /* Let clicks and hovers pass through the decorative fillets. */
+    pointer-events: none;
+    /* Paint the section colour everywhere outside a quarter circle so the photo corner looks rounded. */
+    background: radial-gradient(
+      circle var(--notch-radius) at 100% 0,
+      transparent calc(100% - 0.5px),
+      var(--notch-color) 100%
+    );
+  }
+
+  /* Fillet that rounds the photo corner directly above the tab, against the card edge. */
+  .card-notch::before {
+    /* Align the fillet with the card edge. */
+    left: 0;
+    /* Place the fillet on top of the tab. */
+    bottom: 100%;
+  }
+
+  /* Fillet that rounds the photo corner directly to the right of the tab, against the card bottom. */
+  .card-notch::after {
+    /* Place the fillet right after the tab. */
+    left: 100%;
+    /* Align the fillet with the card bottom. */
+    bottom: 0;
+  }
+
+  /* Organic card outline with large rounded corners and gently waving sides; it stretches to any card size. */
+  .goal-card-shape {
+    /* Outline drawn on a 100 x 100 grid and allowed to stretch in both directions. */
+    --goal-card-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M12 0 H88 C95 0 100 5 100 13 C100 32 96 40 96 50 C96 62 100 72 100 87 C100 95 95 100 88 100 H12 C5 100 0 95 0 87 C0 72 4 62 4 50 C4 40 0 32 0 13 C0 5 5 0 12 0 Z'/%3E%3C/svg%3E");
+    /* Clip the card to the outline using the vendor-prefixed property for WebKit-based browsers. */
+    -webkit-mask-image: var(--goal-card-outline);
+    /* Clip the card to the outline in all modern browsers. */
+    mask-image: var(--goal-card-outline);
+    /* Stretch the outline over the whole card. */
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    /* Draw the outline once instead of tiling it. */
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* Component layer additions: organic photo card shapes used by the programs grid. */
+@layer components {
+  /* Organic blob outline A: wide, softly tilted shape. */
+  .blob-shape-a {
+    border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%;
+  }
+
+  /* Organic blob outline B: rounder on the left, flatter on the right. */
+  .blob-shape-b {
+    border-radius: 46% 54% 38% 62% / 58% 44% 56% 42%;
+  }
+
+  /* Organic blob outline C: full top-left curve with a tighter bottom edge. */
+  .blob-shape-c {
+    border-radius: 62% 38% 52% 48% / 44% 56% 44% 56%;
+  }
+
+  /* Organic blob outline D: leaning pebble with a heavier bottom-right curve. */
+  .blob-shape-d {
+    border-radius: 40% 60% 58% 42% / 60% 42% 58% 40%;
+  }
+
+  /* Organic blob outline E: gentle egg shape with a lighter top-left corner. */
+  .blob-shape-e {
+    border-radius: 54% 46% 44% 56% / 40% 58% 42% 60%;
+  }
+}
+
+/* Component layer additions: circular 3D coach carousel and its tilted info card. */
+@layer components {
+  /* Stage that holds the ring; every size below is a variable so only the breakpoints change them. */
+  .coach-stage {
+    /* Width of the coach at the front. */
+    --coach-w: 10.5rem;
+    /* Height of every portrait (2:3 ratio, the whole person is shown). */
+    --coach-h: 15.75rem;
+    /* Distance from the front coach to the neighbours on each side. */
+    --coach-x1: 6.5rem;
+    /* Distance from the front coach to the second neighbours on each side. */
+    --coach-x2: 10rem;
+    /* Depth step between the front coach, the neighbours and the second neighbours. */
+    --coach-depth: 7rem;
+    /* Easing used by every moving part of the ring. */
+    --coach-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+    /* Position context for the slides. */
+    position: relative;
+    /* Camera distance that gives the ring its depth. */
+    perspective: 1200px;
+    /* The stage is exactly as tall as one portrait. */
+    height: var(--coach-h);
+    /* Allow vertical page scrolling while horizontal drags rotate the ring. */
+    touch-action: pan-y;
+    /* Prevent text selection while dragging. */
+    user-select: none;
+  }
+
+  /* Tablet and large phone sizes. */
+  @media (min-width: 640px) {
+    .coach-stage {
+      --coach-w: 12rem;
+      --coach-h: 18rem;
+      --coach-x1: 9.5rem;
+      --coach-x2: 14.5rem;
+      --coach-depth: 8rem;
+    }
+  }
+
+  /* Desktop sizes: the ring lives in the right half of the section. */
+  @media (min-width: 1024px) {
+    .coach-stage {
+      --coach-w: 15rem;
+      --coach-h: 22.5rem;
+      --coach-x1: 9.5rem;
+      --coach-x2: 14.5rem;
+      --coach-depth: 9rem;
+    }
+  }
+
+  /* One slide of the ring: positioned from the centre and moved by the data-pos rules below. */
+  .coach-slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--coach-w);
+    height: var(--coach-h);
+    will-change: transform;
+    transition:
+      transform 0.8s var(--coach-ease),
+      visibility 0s linear 0s;
+  }
+
+  /* Front position: centred, full size. */
+  .coach-slide[data-pos='0'] {
+    transform: translate3d(-50%, 0, 0);
+    z-index: 30;
+  }
+
+  /* First neighbour on the left, turned slightly outward like a panel on a cylinder. */
+  .coach-slide[data-pos='-1'] {
+    transform: translate3d(calc(-50% - var(--coach-x1)), 0, calc(var(--coach-depth) * -1)) rotateY(-32deg) scale(0.88);
+    z-index: 20;
+  }
+
+  /* First neighbour on the right. */
+  .coach-slide[data-pos='1'] {
+    transform: translate3d(calc(-50% + var(--coach-x1)), 0, calc(var(--coach-depth) * -1)) rotateY(32deg) scale(0.88);
+    z-index: 20;
+  }
+
+  /* Second neighbour on the left, further back and smaller. */
+  .coach-slide[data-pos='-2'] {
+    transform: translate3d(calc(-50% - var(--coach-x2)), 0, calc(var(--coach-depth) * -2)) rotateY(-48deg) scale(0.76);
+    z-index: 10;
+  }
+
+  /* Second neighbour on the right. */
+  .coach-slide[data-pos='2'] {
+    transform: translate3d(calc(-50% + var(--coach-x2)), 0, calc(var(--coach-depth) * -2)) rotateY(48deg) scale(0.76);
+    z-index: 10;
+  }
+
+  /* Back of the ring: hidden behind the front coach until it rotates into view again. */
+  .coach-slide[data-pos='back'] {
+    transform: translate3d(-50%, 0, calc(var(--coach-depth) * -3)) scale(0.5);
+    visibility: hidden;
+    z-index: 0;
+    /* Hide only after the slide has finished travelling to the back. */
+    transition:
+      transform 0.8s var(--coach-ease),
+      visibility 0s linear 0.8s;
+  }
+
+  /* Portrait wrapper: carries the depth effects. */
+  .coach-figure {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition:
+      filter 0.8s var(--coach-ease),
+      opacity 0.8s var(--coach-ease);
+  }
+
+  /* Side portraits are clickable. */
+  button.coach-figure {
+    cursor: pointer;
+  }
+
+  /* Neighbours are slightly dimmed. */
+  .coach-slide[data-pos='-1'] .coach-figure,
+  .coach-slide[data-pos='1'] .coach-figure {
+    filter: brightness(0.93);
+    opacity: 1;
+  }
+
+  /* Second neighbours are dimmed, softly blurred and see-through to suggest distance. */
+  .coach-slide[data-pos='-2'] .coach-figure,
+  .coach-slide[data-pos='2'] .coach-figure {
+    filter: brightness(0.85) blur(1px);
+    opacity: 0.9;
+  }
+
+  /* The hidden slide fades out completely. */
+  .coach-slide[data-pos='back'] .coach-figure {
+    opacity: 0;
+  }
+
+  /* A neighbour lights up when hovered to show it can be selected. */
+  .coach-slide[data-pos='-1'] .coach-figure:hover,
+  .coach-slide[data-pos='1'] .coach-figure:hover {
+    filter: brightness(1) blur(0);
+  }
+
+  /* Keep the browser from dragging or selecting the portrait while the ring is dragged. */
+  .coach-figure img,
+  .coach-figure .img-placeholder {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* Info card: white panel, tilted back a little on small screens. */
+  .coach-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: min(100%, 21rem);
+    padding: 1rem;
+    border-top: 4px solid var(--color-gold);
+    border-radius: var(--radius-3xl);
+    background: #fff;
+    box-shadow: var(--shadow-hero);
+    transform: perspective(1200px) rotateX(6deg);
+    transform-origin: center top;
+    transition: transform 0.6s var(--coach-ease);
+    /* The entrance plays only before the card starts, so hover can still change the transform afterwards. */
+    animation: coach-info-in 0.7s var(--coach-ease) backwards;
+  }
+
+  /* Straighten the card when it is hovered or contains the focused button. */
+  .coach-info:hover,
+  .coach-info:focus-within {
+    transform: perspective(1200px) rotateX(0deg);
+  }
+
+  /* Desktop: the card stands on the left and is turned toward the coach in 3D. */
+  @media (min-width: 1024px) {
+    .coach-info {
+      padding: 1.25rem;
+      transform: perspective(1200px) rotateY(14deg);
+      transform-origin: right center;
+    }
+
+    .coach-info:hover,
+    .coach-info:focus-within {
+      transform: perspective(1200px) rotateY(3deg);
+    }
+  }
+
+  /* Entrance of a new card: it swings in from the side and fades in. */
+  @keyframes coach-info-in {
+    from {
+      opacity: 0;
+      transform: perspective(1200px) rotateY(-45deg) translateX(-2rem);
+    }
+  }
+
+  /* Respect users who prefer reduced motion: the ring still changes, but without travelling animations. */
+  @media (prefers-reduced-motion: reduce) {
+    .coach-slide,
+    .coach-figure,
+    .coach-info {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+/* Component layer additions: cinematic full-screen hero of the home page and the transparent header above it. */
+@layer components {
+  /* Display headline: its size follows the screen width and is tuned separately for upright and wide screens. */
+  .hero-title {
+    /* Upright screens: large but never wider than the narrowest phone can hold. */
+    font-size: clamp(2.75rem, 13vw, 4.5rem);
+    /* Medium weight keeps the thin serif strokes visible over video. */
+    font-weight: 500;
+    /* Tight leading makes the three lines read as one block. */
+    line-height: 1;
+    /* A little tracking gives the capitals the airy look of the design. */
+    letter-spacing: 0.02em;
+  }
+
+  /* Wide screens: the size is limited by both the width and the height so short laptop windows never overflow. */
+  @media (orientation: landscape) {
+    .hero-title {
+      /* Fallback for browsers that do not know the small viewport unit yet. */
+      font-size: clamp(2.25rem, min(0.9rem + 5.2vw, 1rem + 12vh), 6.25rem);
+      /* Preferred size that ignores the collapsing browser toolbar. */
+      font-size: clamp(2.25rem, min(0.9rem + 5.2vw, 1rem + 12svh), 6.25rem);
+    }
+  }
+
+  /* Supporting sentence: removed on very short screens, such as phones turned sideways or small upright phones. */
+  @media (orientation: landscape) and (max-height: 460px), (orientation: portrait) and (max-height: 700px) {
+    .hero-lead {
+      display: none;
+    }
+  }
+
+  /* Hero video framing: upright phones show the lower part of the picture so the athlete stays above the text. */
+  .hero-video {
+    object-position: 50% 100%;
+  }
+
+  /* Upright tablets and tall windows are wider, so the picture is lifted less to keep the athlete's head visible. */
+  @media (orientation: portrait) and (min-width: 640px) {
+    .hero-video {
+      object-position: 50% 68%;
+    }
+  }
+
+  /* Wide screens: the landscape video is already cropped around the athlete, so it is simply centred. */
+  @media (orientation: landscape) {
+    .hero-video {
+      object-position: 50% 50%;
+    }
+  }
+
+  /* Overlay on the hero video: dark at the top for the header and dark from the bottom upwards, so the text over the video stays readable and the hero merges into the charcoal band below. */
+  .hero-scrim {
+    background-image:
+      linear-gradient(to bottom, rgb(35 35 35 / 0.6) 0%, rgb(35 35 35 / 0) 26%),
+      linear-gradient(
+        to top,
+        rgb(35 35 35 / 1) 0%,
+        rgb(35 35 35 / 0.78) 22%,
+        rgb(35 35 35 / 0.4) 48%,
+        rgb(35 35 35 / 0) 75%
+      );
+  }
+
+  /* Wide screens: the video sits on the right, so its left edge dissolves into the charcoal background behind the text. */
+  @media (orientation: landscape) {
+    .hero-scrim {
+      background-image:
+        linear-gradient(to bottom, rgb(35 35 35 / 0.55) 0%, rgb(35 35 35 / 0) 24%),
+        linear-gradient(
+          to right,
+          rgb(35 35 35 / 1) 0%,
+          rgb(35 35 35 / 0.85) 12%,
+          rgb(35 35 35 / 0.35) 38%,
+          rgb(35 35 35 / 0) 60%
+        ),
+        linear-gradient(to top, rgb(35 35 35 / 0.7) 0%, rgb(35 35 35 / 0) 28%);
+    }
+  }
+
+  /* Navigation link shown in white while the header is transparent over the hero video. */
+  .nav-link-light {
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  /* Light navigation link turns gold on hover and keyboard focus. */
+  .nav-link-light:hover,
+  .nav-link-light:focus-visible {
+    color: var(--color-gold);
+  }
+
+  /* Light navigation link of the current page stays pure white. */
+  .nav-link-light.nav-link-active {
+    color: #fff;
+  }
+}
+
+/* Component layer additions: compact elliptical dial that places the reasons of the home page around a central needle. */
+@layer components {
+  /* Stage of the dial; the radius and tile variables drive the positions of the tiles, the ring and the needle. */
+  .dial-stage {
+    /* Horizontal distance from the centre of the dial to the centre of the tiles on the left and right. */
+    --dial-rx: 9.5rem;
+    /* Vertical distance from the centre of the dial to the centre of the tiles at the top and bottom. */
+    --dial-ry: 8rem;
+    /* Width of every reason tile; the horizontal radius is kept wide enough so neighbouring tiles never overlap. */
+    --dial-tile-w: 6.5rem;
+    /* Room reserved above the top tile and below the bottom tile, in total. */
+    --dial-pad: 6rem;
+    /* Direction of the diagonal tiles measured from the top; the needle turns by this angle so it always points at a tile. */
+    --dial-diag: atan2(var(--dial-rx), var(--dial-ry));
+    /* Width holds the full ellipse plus one tile width and never exceeds the available space. */
+    width: min(100%, calc(var(--dial-rx) * 2 + var(--dial-tile-w)));
+    /* Height holds the full ellipse plus the room for the top and bottom tiles. */
+    height: calc(var(--dial-ry) * 2 + var(--dial-pad));
+  }
+
+  /* Laptop screens: slightly larger tiles with a roomier ellipse. */
+  @media (min-width: 1024px) {
+    .dial-stage {
+      --dial-rx: 11rem;
+      --dial-ry: 8.5rem;
+      --dial-tile-w: 7rem;
+      --dial-pad: 6.5rem;
+    }
+  }
+
+  /* One position on the dial: it starts at the exact centre and is pushed outwards along its direction. */
+  .dial-slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+      translate(calc(var(--dial-rx) * var(--slot-x)), calc(var(--dial-ry) * var(--slot-y)));
+  }
+
+  /* Top of the dial. */
+  .dial-slot[data-slot='0'] {
+    --slot-x: 0;
+    --slot-y: -1;
+  }
+
+  /* Upper right, the first diagonal clockwise from the top. */
+  .dial-slot[data-slot='1'] {
+    --slot-x: 0.7071;
+    --slot-y: -0.7071;
+  }
+
+  /* Right side. */
+  .dial-slot[data-slot='2'] {
+    --slot-x: 1;
+    --slot-y: 0;
+  }
+
+  /* Lower right. */
+  .dial-slot[data-slot='3'] {
+    --slot-x: 0.7071;
+    --slot-y: 0.7071;
+  }
+
+  /* Bottom of the dial. */
+  .dial-slot[data-slot='4'] {
+    --slot-x: 0;
+    --slot-y: 1;
+  }
+
+  /* Lower left. */
+  .dial-slot[data-slot='5'] {
+    --slot-x: -0.7071;
+    --slot-y: 0.7071;
+  }
+
+  /* Left side. */
+  .dial-slot[data-slot='6'] {
+    --slot-x: -1;
+    --slot-y: 0;
+  }
+
+  /* Upper left. */
+  .dial-slot[data-slot='7'] {
+    --slot-x: -0.7071;
+    --slot-y: -0.7071;
+  }
+}
+
+/* Registered angle that lets the browser animate the position of the light travelling around a card outline. */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Component layer additions: card outline with a brown light that travels around the edge and fades out behind itself. */
+@layer components {
+  /* Card surface; the faint brown outline is always visible and the light runs on top of it. */
+  .beam-card {
+    /* Keep the light inside the stacking context of the card. */
+    position: relative;
+    isolation: isolate;
+    /* Faint resting outline drawn outside the card so the layout never shifts. */
+    box-shadow:
+      0 0 0 1px rgb(138 85 36 / 0.18),
+      var(--shadow-card);
+    /* Seconds taken by the light to travel once around the card. */
+    --beam-duration: 6s;
+    /* Phase shift of the light; negative values start the animation part way round, so neighbouring cards can be out of step. */
+    --beam-delay: 0s;
+  }
+
+  /* Ring-shaped layer that carries the light; only a thin band along the edge is painted. */
+  .beam-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    /* Width of the glowing outline. */
+    padding: 2px;
+    pointer-events: none;
+    /* Dark gap first, then a tail that fades in and a bright head that switches off sharply, so the light seems to run and go out. */
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0deg,
+      transparent 215deg,
+      rgb(138 85 36 / 0.35) 290deg,
+      rgb(138 85 36 / 0.85) 340deg,
+      #8a5524 358deg,
+      transparent 360deg
+    );
+    /* Cut out the middle of the layer so only the outline remains, using the prefixed property for WebKit-based browsers as well. */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: beam-run var(--beam-duration) linear var(--beam-delay) infinite;
+  }
+
+  /* Turn the light once around the card. */
+  @keyframes beam-run {
+    to {
+      --beam-angle: 360deg;
+    }
+  }
+
+  /* Respect users who prefer reduced motion: the outline stays still and the travelling light is hidden. */
+  @media (prefers-reduced-motion: reduce) {
+    .beam-card::before {
+      animation: none;
+      opacity: 0;
+    }
+  }
+}
+
+/* Component layer additions: animated backdrop of the dial on the home page. */
+@layer components {
+  /* Ring of fine tick marks that turns slowly; its size follows the height of the dial stage. */
+  .dial-bezel {
+    /* Place the ring exactly on the centre of the dial. */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    /* Make the ring a circle slightly smaller than the stage height. */
+    width: calc(var(--dial-ry) * 2 + var(--dial-pad) * 0.85);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    /* Minor ticks every six degrees. */
+    background: repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--color-gold-deep) 40%, transparent) 0deg 0.5deg,
+      transparent 0.5deg 6deg
+    );
+    /* Keep only a thin band along the edge so the ticks form a bezel, using the prefixed property for WebKit-based browsers as well. */
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 0.5rem), #000 calc(100% - 0.5rem));
+    mask-image: radial-gradient(circle closest-side, transparent calc(100% - 0.5rem), #000 calc(100% - 0.5rem));
+    /* One slow turn takes more than two minutes. */
+    animation: bezel-turn 140s linear infinite;
+  }
+
+  /* Longer, stronger ticks every thirty degrees, drawn on top of the minor ticks. */
+  .dial-bezel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--color-gold-deep) 65%, transparent) 0deg 0.9deg,
+      transparent 0.9deg 30deg
+    );
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 1rem), #000 calc(100% - 1rem));
+    mask-image: radial-gradient(circle closest-side, transparent calc(100% - 1rem), #000 calc(100% - 1rem));
+  }
+
+  /* Soft glow in the centre of the dial that beats like a heart. */
+  .dial-heartbeat {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    /* Glow diameter stays inside the tiles so their backgrounds never show against it. */
+    width: calc(var(--dial-ry) * 1.5);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle closest-side,
+      color-mix(in srgb, var(--color-gold) 32%, transparent),
+      transparent
+    );
+    animation: dial-heartbeat 2.4s ease-in-out infinite;
+  }
+
+  /* Turn the tick bezel once around. */
+  @keyframes bezel-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* Double beat followed by a rest, like a pulse. */
+  @keyframes dial-heartbeat {
+    0%,
+    40%,
+    100% {
+      scale: 1;
+      opacity: 0.55;
+    }
+    8% {
+      scale: 1.18;
+      opacity: 1;
+    }
+    16% {
+      scale: 1.02;
+      opacity: 0.7;
+    }
+    24% {
+      scale: 1.1;
+      opacity: 0.9;
+    }
+  }
+
+  /* Respect users who prefer reduced motion: the bezel and the glow stand still. */
+  @media (prefers-reduced-motion: reduce) {
+    .dial-bezel,
+    .dial-heartbeat {
+      animation: none;
+    }
+  }
+}
+
+/* Component layer additions: floating WhatsApp and scroll-to-top buttons. */
+@layer components {
+  /* Fixed stack in the bottom-right corner, lifted and moved inwards from the edges; the offsets respect device safe areas and keep the widest ripple ring inside the screen. */
+  .floating-actions {
+    position: fixed;
+    right: max(1.75rem, env(safe-area-inset-right));
+    bottom: max(2.25rem, env(safe-area-inset-bottom));
+  }
+
+  /* Even more room on tablets and desktops. */
+  @media (min-width: 640px) {
+    .floating-actions {
+      right: max(2.75rem, env(safe-area-inset-right));
+      bottom: max(3.25rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* Soft lime ring around the element that the mascot points at; it breathes while the mascot explains the element. */
+[data-mascot-pointed='true'] {
+  outline: 2px solid rgb(158 240 26 / 0.9);
+  outline-offset: 3px;
+  animation: mascot-target-ring 1.2s ease-in-out infinite;
+}
+
+/* Keyframes of the ring: it widens a little and fades, then returns. */
+@keyframes mascot-target-ring {
+  0%,
+  100% {
+    outline-color: rgb(158 240 26 / 0.95);
+    outline-offset: 3px;
+  }
+  50% {
+    outline-color: rgb(158 240 26 / 0.35);
+    outline-offset: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mascot-pointed='true'] {
+    animation: none;
+  }
+}
+/* Component layer additions: progress meters and the soft pulse used by the member area. */
+@layer components {
+  /* Thin progress bar built on the native progress element; the filled part uses the brand gold. */
+  .meter {
+    /* Remove the native look so the bar can be styled in every browser. */
+    appearance: none;
+    /* Stretch over the width of the container and keep the bar thin. */
+    @apply block h-1.5 w-full overflow-hidden rounded-full border-0 bg-charcoal/10;
+  }
+
+  /* Track of the bar in WebKit and Blink browsers. */
+  .meter::-webkit-progress-bar {
+    @apply rounded-full bg-charcoal/10;
+  }
+
+  /* Filled part of the bar in WebKit and Blink browsers, with a soft transition when the value changes. */
+  .meter::-webkit-progress-value {
+    @apply rounded-full bg-gold transition-all duration-500;
+  }
+
+  /* Filled part of the bar in Firefox. */
+  .meter::-moz-progress-bar {
+    @apply rounded-full bg-gold;
+  }
+
+  /* Variant for load that needs attention: the filled part uses the warm brown of the palette. */
+  .meter-alert::-webkit-progress-value {
+    @apply bg-brown;
+  }
+
+  .meter-alert::-moz-progress-bar {
+    @apply bg-brown;
+  }
+
+  /* Variant for healthy load or full coverage: the filled part is green. */
+  .meter-success::-webkit-progress-value {
+    @apply bg-emerald-500;
+  }
+
+  .meter-success::-moz-progress-bar {
+    @apply bg-emerald-500;
+  }
+
+  /* Variant for emphasised values: the filled part uses the deeper gold. */
+  .meter-deep::-webkit-progress-value {
+    @apply bg-gold-dark;
+  }
+
+  .meter-deep::-moz-progress-bar {
+    @apply bg-gold-dark;
+  }
+
+  /* Variant for dark surfaces such as the sidebar: the track is a light translucent white. */
+  .meter-on-dark,
+  .meter-on-dark::-webkit-progress-bar {
+    @apply bg-white/15;
+  }
+
+  /* Limit the width of the page content area so wide screens keep the compact look. */
+  .member-content {
+    @apply mx-auto w-full max-w-6xl;
+  }
+}
+
+/* Travel of the light across a loading placeholder. */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Toast progress bar: it starts full and shrinks to nothing over the time the toast stays; the duration is set inline on every toast. */
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* The bar shrinks from the right edge towards the left edge and stays empty at the end. */
+.toast-progress {
+  transform-origin: left center;
+  animation-name: toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* People who ask for reduced motion see a still bar; the toast still leaves on time. */
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress {
+    animation: none;
+  }
+}
