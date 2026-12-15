@@ -75,6 +75,8 @@ export const MEMBER_ROUTES = {
   MACHINE_QR_LINK: "/dashboard/machine-guide",
   // Recorded masterclasses and course library.
   COURSES: "/member/courses",
+  // Page of one course: what it is, the coach, the syllabus week by week, the reviews and the join button.
+  COURSE_DETAIL: "/member/courses/:courseId",
   // Video player for the courses of the member.
   PLAYER: "/member/player",
   // Weekly group classes the member can book.
@@ -108,6 +110,10 @@ export const MEMBER_ROUTES = {
 // Build the address of one coach page from the numeric identifier of the coach.
 export const buildMemberTrainerPath = (id) =>
   `${MEMBER_ROUTES.TRAINERS}/${encodeURIComponent(id)}`;
+
+// Build the address of the page of one course from its numeric identifier.
+export const buildMemberCoursePath = (id) =>
+  `${MEMBER_ROUTES.COURSES}/${encodeURIComponent(id)}`;
 
 // Build the address of the player for one course; the course travels in the query string.
 export const buildMemberPlayerPath = (courseId) =>

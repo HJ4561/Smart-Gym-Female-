@@ -60,6 +60,7 @@ const MemberCoursesPage = lazy(
   () => import("../pages/member/MemberCoursesPage"),
 );
 const MemberPlayerPage = lazy(() => import("../pages/member/MemberPlayerPage"));
+const MemberCourseDetailPage = lazy(() => import("../pages/member/MemberCourseDetailPage"));
 const MemberTrainersPage = lazy(
   () => import("../pages/member/MemberTrainersPage"),
 );
@@ -310,6 +311,7 @@ export default function AppRoutes() {
               path={MEMBER_ROUTES.COURSES}
               element={<MemberCoursesPage />}
             />
+            <Route path={MEMBER_ROUTES.COURSE_DETAIL} element={<MemberCourseDetailPage />} />
             <Route path={MEMBER_ROUTES.PLAYER} element={<MemberPlayerPage />} />
             <Route
               path={MEMBER_ROUTES.TRAINERS}

@@ -2,7 +2,7 @@
 import { apiGet, apiPostJson } from './httpClient';
 import { getMyMembership } from './memberMembership.api';
 // Import the model builders.
-import { buildCourses, buildEnrollments } from '../utils/buildCourseModel';
+import { buildCourse, buildCourses, buildEnrollments } from '../utils/buildCourseModel';
 
 // Run an optional request: a failure becomes the fallback value, but a cancelled request is passed on.
 async function optional(request, fallback) {
@@ -45,6 +45,34 @@ export async function getCourseList({ q, category, level, featured, sort, signal
 
 // Enroll the member in a course and return the new enrollment.
 // A paid course answers 402; that error is thrown on as it is, so the caller can switch the card to its payment state.
+// Load the page of one course: the course, its coach, its lessons (links only for enrolled members), the
+// approved reviews and the member's own review. The enrolment, when there is one, comes from the member's list.
+export async function getCourseDetail({ courseId, signal } = {}) {
+  const [raw, enrollments] = await Promise.all([
+    apiGet(`/catalog/courses/${encodeURIComponent(courseId)}/`, { signal }),
+    optional(apiGet('/catalog/enrollments/', { signal }), []),
+  ]);
+  const course = buildCourse(raw);
+  if (!course) return null;
+  const mine = buildEnrollments(enrollments).filter((e) => String(e.courseId) === String(course.id));
+  const trainer = raw.trainer && typeof raw.trainer === 'object' ? raw.trainer : {};
+  return {
+    course: { ...course, description: typeof raw.description === 'string' ? raw.description : '',
+      rating: Number(raw.rating) || 0, totalReviews: Number(raw.total_reviews) || 0, enrolledCount: Number(raw.total_enrolled) || 0 },
+    coach: trainer.id ? { id: trainer.id, name: trainer.user?.full_name || '', title: trainer.title || '',
+      photo: /^https?:\/\//.test(trainer.photo_url || '') ? trainer.photo_url : '', rating: Number(trainer.rating) || 0 } : null,
+    lessons: (Array.isArray(raw.modules) ? raw.modules : []).map((m) => ({
+      id: m.id, title: m.title || '', description: m.description || '', week: Number(m.week_number) || 0,
+      day: Number(m.day_number) || 0, minutes: Number(m.duration_minutes) || 0, hasVideo: Boolean(m.video_url),
+    })),
+    enrolled: raw.enrolled === true,
+    reviews: (Array.isArray(raw.reviews) ? raw.reviews : []).map((r) => ({
+      id: r.id, name: r.member_name || '', rating: Number(r.rating) || 0, comment: r.comment || '', date: r.created_at || '',
+    })),
+    enrollments: mine,
+  };
+}
+
 export async function enrollInCourse(courseId, { signal } = {}) {
   const answer = await apiPostJson('/catalog/enrollments/', { course_id: courseId }, { signal });
   return buildEnrollments([answer])[0] ?? null;

@@ -1,4 +1,5 @@
 // Import shared pieces.
+import { Link } from "react-router-dom";
 import SmartImage from "../ui/SmartImage";
 import Button from "../ui/Button";
 import StatusPill from "../member-shared/StatusPill";
@@ -7,6 +8,7 @@ import ProgressMeter from "../member-shared/ProgressMeter";
 import { coursesText } from "../../data/member/courses";
 import { formatPrice } from "../../utils/formatPrice";
 import {
+  buildMemberCoursePath,
   buildCheckoutPath,
   buildMemberPlayerPath,
 } from "../../constants/routes";
@@ -89,7 +91,10 @@ export default function CourseCard({
       <div className="flex flex-1 flex-col gap-2.5 p-3.5">
         <div>
           <h3 className="line-clamp-2 text-sm font-extrabold leading-snug sm:text-base">
-            {course.title}
+            {/* The title opens the course page: syllabus, coach and reviews. */}
+            <Link to={buildMemberCoursePath(course.id)} className="hover:text-gold-dark hover:underline">
+              {course.title}
+            </Link>
           </h3>
           {course.subtitle && (
             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted sm:text-xs">
@@ -172,6 +177,9 @@ export default function CourseCard({
             </Button>
           )}
         </div>
+        <Link to={buildMemberCoursePath(course.id)} className="w-fit text-[11px] font-semibold text-gold-dark hover:underline">
+          {coursesText.card.detailsLabel}
+        </Link>
         {error && (
           <p role="alert" className="text-[11px] font-medium text-red-700">
             {error}
