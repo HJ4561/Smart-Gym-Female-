@@ -9,6 +9,7 @@ import LookupBody from '../../components/admin-member-lookup/LookupBody';
 import { useMemberLookup } from '../../hooks/useMemberLookup';
 import { useLookupFromAddress } from '../../hooks/useLookupFromAddress';
 import { adminMemberLookupText } from '../../data/admin/memberLookup';
+import { t as tr } from '../../i18n/translate';
 
 // Reception desk: find a member by Iqama number or scanned pass, verify the membership, check the member in and out and run quick actions.
 export default function AdminMemberLookupPage() {
@@ -22,7 +23,7 @@ export default function AdminMemberLookupPage() {
   // Render the header, the form, the result of the last action and the state area.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Member lookup" noindex />
+      <Seo title={tr("Member lookup")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-member-lookup-title" className="print:hidden" />
       <LookupForm linkedText={linkedText} recent={lookup.recent} onLookup={lookup.lookup} canClear={lookup.status !== 'idle'} onClear={handleClear} />
       <div className="print:hidden">

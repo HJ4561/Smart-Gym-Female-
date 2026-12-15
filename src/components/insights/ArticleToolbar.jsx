@@ -3,12 +3,13 @@ import FilterToolbar from "../ui/FilterToolbar";
 import Reveal from "../ui/Reveal";
 // Import the toolbar content.
 import { insightsGrid } from "../../data/insights";
+import { t as tr } from '../../i18n/translate';
 
 // Search, category filter and sort order shown directly above the article cards.
 export default function ArticleToolbar({ filters }) {
   // Category options: one that clears the filter and shows the total number of articles, then one per article category.
   const categoryOptions = [
-    { value: "all", label: `All Articles (${filters.counts.all})` },
+    { value: "all", label: tr(`All Articles (${filters.counts.all})`) },
     ...insightsGrid.categories.map((name) => ({ value: name, label: name })),
   ];
 

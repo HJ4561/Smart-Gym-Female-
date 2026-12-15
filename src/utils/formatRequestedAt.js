@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n/translate';
 // Time zone of the branch; requests are dated in it so "today" means the same day for every administrator.
 const ZONE = 'Asia/Riyadh';
 
@@ -11,8 +12,8 @@ export function formatRequestedAt(isoDate) {
   const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
   // Recent requests also show the time of day.
   const time = moment.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
-  if (dayOf(moment) === dayOf(now)) return `Today, ${time}`;
-  if (dayOf(moment) === dayOf(yesterday)) return `Yesterday, ${time}`;
+  if (dayOf(moment) === dayOf(now)) return tr(`Today, ${time}`);
+  if (dayOf(moment) === dayOf(yesterday)) return tr(`Yesterday, ${time}`);
   return moment.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: ZONE });
 }
 

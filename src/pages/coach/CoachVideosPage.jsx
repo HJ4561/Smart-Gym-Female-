@@ -14,6 +14,7 @@ import CoachVideoCard from '../../components/coach-videos/CoachVideoCard';
 import CoachVideoDrawer from '../../components/coach-videos/CoachVideoDrawer';
 import { useCoachVideos } from '../../hooks/useCoachVideos';
 import { coachVideosText } from '../../data/coach/videos';
+import { t as tr } from '../../i18n/translate';
 
 // Machine videos of the coach: the four tiles, the level tabs with the approval filter and the search, the cards and the add and edit panel.
 export default function CoachVideosPage() {
@@ -26,7 +27,7 @@ export default function CoachVideosPage() {
   // Render the header, the tiles, the toolbar, the notice, the cards and the panel.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Machine Videos" noindex />
+      <Seo title={tr("Machine Videos")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-videos-title">
         <Button type="button" size="sm" onClick={videos.openAdd}>
           {header.addLabel}

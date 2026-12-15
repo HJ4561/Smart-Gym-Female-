@@ -7,6 +7,7 @@ import PlansGrid from "../shared/PlansGrid";
 import BillingToggle from "./BillingToggle";
 // Import data.
 import { membershipPlans } from "../../data/membership";
+import { t as tr } from '../../i18n/translate';
 
 // Billing toggle followed by the plan cards loaded from the API; the selected period decides the price on every card.
 export default function PlansSection() {
@@ -22,7 +23,7 @@ export default function PlansSection() {
     <section
       id="plans"
       data-guide="plans"
-      aria-label="Membership plans"
+      aria-label={tr("Membership plans")}
       className="scroll-mt-20 py-6 md:py-8"
     >
       <Container>

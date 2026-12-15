@@ -8,6 +8,7 @@ import { paymentsText } from "../../data/member/payments";
 import { cn } from "../../utils/cn";
 // Import the shared table styles.
 import { tableHeadRowClass } from "../../constants/tableStyles";
+import { t as tr_ } from '../../i18n/translate';
 
 // Shared look of the previous and next buttons.
 const stepClass =
@@ -122,7 +123,7 @@ export default function InvoiceList({ invoices }) {
                   <button
                     key={number}
                     type="button"
-                    aria-label={`Invoice page ${number}`}
+                    aria-label={tr_(`Invoice page ${number}`)}
                     aria-current={number === list.page ? "page" : undefined}
                     onClick={() => list.setPage(number)}
                     className={cn(

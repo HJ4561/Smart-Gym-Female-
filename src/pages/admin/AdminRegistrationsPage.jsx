@@ -10,6 +10,7 @@ import RegistrationsTable from '../../components/admin-registrations/Registratio
 // Import hooks and texts.
 import { useRegistrationQueue } from '../../hooks/useRegistrationQueue';
 import { adminRegistrationsText } from '../../data/admin/registrations';
+import { t as tr } from '../../i18n/translate';
 
 // Signups of the public website: statistics, the review queue with approve, reject and bulk approve actions.
 export default function AdminRegistrationsPage() {
@@ -22,7 +23,7 @@ export default function AdminRegistrationsPage() {
   // Render the header, the statistics, the toolbar, the result of the last action and the table.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Registrations" noindex />
+      <Seo title={tr("Registrations")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-registrations-title" />
       <RegistrationStats stats={queue.stats} />
       <RegistrationFilters queue={queue} />

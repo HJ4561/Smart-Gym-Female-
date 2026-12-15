@@ -3,6 +3,7 @@ import { MdFormatQuote, MdTrendingUp, MdVerified } from "react-icons/md";
 // Import shared pieces.
 import Rating from "../ui/Rating";
 import SmartImage from "../ui/SmartImage";
+import { t as tr } from '../../i18n/translate';
 
 // Review of the active member: result badge, rating, quote and a verified author line with a small portrait.
 export default function TestimonialCard({
@@ -53,7 +54,7 @@ export default function TestimonialCard({
             {item.name}
             <MdVerified
               role="img"
-              aria-label="Verified member"
+              aria-label={tr("Verified member")}
               className="size-3.5 shrink-0 text-gold"
             />
           </span>

@@ -3,9 +3,10 @@ import { useCallback, useRef, useState } from 'react';
 // Import the API calls and the shared notice hook.
 import { emailReceipt, getAdminTransaction } from '../api/adminFinance.api';
 import { useActionNotice } from './useActionNotice';
+import { t as tr } from '../i18n/translate';
 
 // Message shown when the backend gives no readable reason.
-const RECEIPT_FALLBACK = 'The receipt could not be sent. Please try again.';
+const RECEIPT_FALLBACK = tr('The receipt could not be sent. Please try again.');
 
 // Own the detail drawer of the ledger: which transaction is open, the detail that was loaded for each one, and the receipt button.
 export function useFinanceTransactionDetail() {
@@ -55,7 +56,7 @@ export function useFinanceTransactionDetail() {
       setSending(true);
       try {
         const detail = await emailReceipt({ id: transaction.id, reference: transaction.reference });
-        show('success', detail || 'The receipt was sent.');
+        show('success', detail || tr('The receipt was sent.'));
       } catch (error) {
         show('error', error?.detail || RECEIPT_FALLBACK);
       } finally {

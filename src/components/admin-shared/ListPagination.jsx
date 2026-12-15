@@ -2,6 +2,7 @@
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
 // Import the class merging helper.
 import { cn } from '../../utils/cn';
+import { t as tr } from '../../i18n/translate';
 
 // Shared look of the previous and next buttons.
 const stepClass = 'inline-flex items-center gap-0.5 rounded-full bg-alabaster px-3 py-1.5 text-[11px] font-semibold transition-colors hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-50';
@@ -40,7 +41,7 @@ export default function ListPagination({ summary, page, pageCount, onPageChange,
               <button
                 key={item}
                 type="button"
-                aria-label={`Page ${item}`}
+                aria-label={tr(`Page ${item}`)}
                 aria-current={item === page ? 'page' : undefined}
                 onClick={() => onPageChange(item)}
                 className={cn('size-7 rounded-full text-[11px] font-semibold transition-colors', item === page ? 'bg-gold text-charcoal' : 'bg-alabaster hover:bg-gold-soft')}

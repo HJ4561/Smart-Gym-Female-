@@ -1,5 +1,6 @@
 // Import the number reader shared by the other models.
 import { toNumber } from './buildDashboardModel';
+import { isAr } from '../i18n/lang';
 
 // Check that a value is a plain object, which is the only shape that can carry named fields.
 function isPlainObject(value) {
@@ -12,6 +13,8 @@ function readEnglishText(value) {
   // A plain text is already the final text, so only the surrounding whitespace is removed.
   if (typeof value === 'string') return value.trim();
   // An object carries its English text in the "en" field.
+  // In Arabic the Arabic text is shown when staff filled it in; English otherwise.
+  if (isAr && isPlainObject(value) && typeof value.ar === 'string' && value.ar.trim()) return value.ar.trim();
   if (isPlainObject(value) && typeof value.en === 'string') return value.en.trim();
   // Null, undefined, numbers and arrays carry no readable text.
   return '';

@@ -9,6 +9,7 @@ import ResetPasswordForm from '../../components/member-login/ResetPasswordForm';
 // Import texts and constants.
 import { memberLoginText } from '../../data/member/login';
 import { ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Reset-password page opened from the emailed link: a centred card on the brand background, outside the dashboard shell.
 // It reads the identifier and the token from the query string and does not redirect signed-in visitors.
@@ -21,7 +22,7 @@ export default function MemberResetPasswordPage() {
   // Render the logo, the form card and the link back to the website.
   return (
     <>
-      <Seo title="Reset Password" description="Choose a new SMARTGYM password." noindex />
+      <Seo title={tr("Reset Password")} description={tr("Choose a new SMARTGYM password.")} noindex />
       <main className="grid min-h-screen place-items-center px-4 py-8">
         <div className="flex w-full max-w-sm flex-col items-center gap-4">
           <Reveal from="down" distance={40} duration={0.6}>

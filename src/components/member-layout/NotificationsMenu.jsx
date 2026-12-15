@@ -15,6 +15,7 @@ import {
   topbarPanelClass,
 } from "../../constants/topbarStyles";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Bell button of the top bar with a dropdown that previews the latest notifications and links to the full notification centre.
 // The optional "viewAllPath" is the notification centre that the "View all" link and a notification without an action open; it defaults to the member page.
@@ -53,7 +54,7 @@ export default function NotificationsMenu({ viewAllPath = MEMBER_ROUTES.NOTIFICA
     <div ref={containerRef} className="sm:relative">
       <button
         type="button"
-        aria-label={`${memberLayoutText.notificationsLabel}: ${unreadCount} unread`}
+        aria-label={tr(`${memberLayoutText.notificationsLabel}: ${unreadCount} unread`)}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={toggle}

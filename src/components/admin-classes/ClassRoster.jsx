@@ -13,6 +13,7 @@ import { adminClassesText } from '../../data/admin/classes';
 import { formatSessionMoment } from '../../utils/formatSessionMoment';
 import { formatDate } from '../../utils/formatDate';
 import { formatAdminPrice } from '../../utils/buildAdminClassModel';
+import { t as tr } from '../../i18n/translate';
 
 // Shared look of the remove button of a roster row.
 const removeClass = 'rounded-full bg-white px-3 py-1 text-[11px] font-semibold transition-colors hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-50';

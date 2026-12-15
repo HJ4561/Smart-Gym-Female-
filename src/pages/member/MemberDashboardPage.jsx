@@ -18,6 +18,7 @@ import RecentLogsSection from "../../components/member-dashboard/RecentLogsSecti
 import { useAuthSession } from "../../hooks/useAuthSession";
 import { useMemberDashboard } from "../../hooks/useMemberDashboard";
 import { dashboardText } from "../../data/member/dashboard";
+import { t as tr } from '../../i18n/translate';
 
 // Member dashboard page: loads the data and assembles the sections only.
 export default function MemberDashboardPage() {
@@ -31,7 +32,7 @@ export default function MemberDashboardPage() {
   // Render the page; the loading and error states are handled by the shared component.
   return (
     <>
-      <Seo title="Member Dashboard" noindex />
+      <Seo title={tr("Member Dashboard")} noindex />
       <AsyncState
         loading={loading}
         error={error}

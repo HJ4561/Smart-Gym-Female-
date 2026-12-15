@@ -15,6 +15,7 @@ import ClassRoster from '../../components/admin-classes/ClassRoster';
 import { useClassTimetable } from '../../hooks/useClassTimetable';
 import { adminClassesText } from '../../data/admin/classes';
 import { deskPagesText } from '../../data/desk/pages';
+import { t as tr } from '../../i18n/translate';
 
 // Weekly class timetable of the front desk: the same statistics, grid and rosters as the admin area, without any control that changes a class or its members.
 export default function DeskClassesPage() {
@@ -29,7 +30,7 @@ export default function DeskClassesPage() {
   // Render the header, the tiles, the open roster and the schedule.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Classes" noindex />
+      <Seo title={tr("Classes")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="desk-classes-title" className="print:hidden">
         <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold shadow-card">

@@ -1,11 +1,13 @@
 // Import the API configuration and the session store that holds the tokens.
 import { apiConfig } from '../config/apiConfig';
+import { isAr, lang } from '../i18n/lang';
+import { t } from '../i18n/translate';
 import { clearSession, getAccessToken, getRefreshToken, getSession, setSignInNotice, updateSession } from '../utils/authSession';
 
 // Generic message used when the backend does not send a readable one.
-const GENERIC_MESSAGE = 'The request could not be completed.';
+const GENERIC_MESSAGE = t('The request could not be completed.');
 // Message shown when the refresh token is no longer accepted.
-const SESSION_EXPIRED_MESSAGE = 'Your session has expired. Please sign in again.';
+const SESSION_EXPIRED_MESSAGE = t('Your session has expired. Please sign in again.');
 // Paths that never carry a token and never start a refresh, besides everything below /public/.
 // The sign-in completion calls and the password reset calls run before a session exists.
 const PUBLIC_PATHS = [
@@ -22,7 +24,28 @@ const PUBLIC_PATHS = [
 ];
 
 // Tell whether a 401 answer says that the account belongs to the other gym; such a token is never renewable on this website.
-const isOtherGymMessage = (body) => typeof body?.detail === 'string' && /other gym/i.test(body.detail);
+const isOtherGymMessage = (body) => typeof body?.detail === 'string' && /other gym|النادي الآخر/i.test(body.detail);
+
+// Member and public answers carry staff-entered Arabic next to the English (title / title_ar …): in Arabic the
+// Arabic one is shown. Staff portals are left alone, because their forms edit both languages.
+const STAFF_PATHS = /^\/(admin|coach|nutritionist|desk|staff)\//;
+function preferArabic(value, seen = new WeakSet()) {
+  if (!value || typeof value !== 'object' || seen.has(value)) return value;
+  seen.add(value);
+  if (Array.isArray(value)) {
+    value.forEach((item) => preferArabic(item, seen));
+    return value;
+  }
+  for (const key of Object.keys(value)) {
+    const ar = value[`${key}_ar`];
+    if (!key.endsWith('_ar') && ((typeof ar === 'string' && ar.trim()) || (Array.isArray(ar) && ar.length))) {
+      value[key] = ar;
+    } else if (value[key] && typeof value[key] === 'object') {
+      preferArabic(value[key], seen);
+    }
+  }
+  return value;
+}
 
 // Error thrown for every failed request so callers can handle all failures in one way.
 export class ApiError extends Error {
@@ -94,7 +117,8 @@ function toApiError(status, body) {
 // Describe the request that is sent to the network, with an optional bearer token.
 function buildFetchOptions({ method, json, formData, signal }, token) {
   // Multipart bodies must not get a manual Content-Type header, the browser adds the boundary.
-  const options = { method, signal, headers: { Accept: 'application/json' } };
+  // Accept-Language: the backend answers errors, notifications and messages in the reader's language.
+  const options = { method, signal, headers: { Accept: 'application/json', 'Accept-Language': lang } };
   if (json !== undefined) {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(json);
@@ -199,7 +223,9 @@ async function request(path, { method = 'GET', query, json, formData, signal, sk
 
   // Return the raw response for downloads; an error is still converted below.
   if (response.ok) {
-    return raw ? response : readJson(response);
+    if (raw) return response;
+    const body = await readJson(response);
+    return isAr && method === 'GET' && !STAFF_PATHS.test(path) ? preferArabic(body) : body;
   }
 
   // Parse the body once and convert the failure into an ApiError.

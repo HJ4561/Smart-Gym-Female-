@@ -12,6 +12,7 @@ import StaffForm from '../../components/admin-staff/StaffForm';
 // Import the hook and the texts.
 import { useStaffRoster } from '../../hooks/useStaffRoster';
 import { adminStaffText } from '../../data/admin/staff';
+import { t as tr } from '../../i18n/translate';
 
 // Staff directory: statistics, the roster with filters, the staff form and the row actions.
 export default function AdminStaffPage() {
@@ -24,7 +25,7 @@ export default function AdminStaffPage() {
   // Render the header, the statistics, the toolbar, the form and the roster.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Staff" noindex />
+      <Seo title={tr("Staff")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-staff-title">
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="light" size="sm" onClick={roster.exportRoster} icon={<ExportIcon aria-hidden="true" className="size-4" />} className="shadow-card">

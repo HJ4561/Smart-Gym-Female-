@@ -7,6 +7,7 @@ import { nutritionText } from "../../data/member/nutrition";
 import { formatPrice } from "../../utils/formatPrice";
 import { buildMemberNutritionistPath } from "../../constants/routes";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // One nutrition specialist: portrait, name with the verified mark, title, credentials, short biography, specialties, rating, rate and two actions.
 // The spotlight layout is the large horizontal card of the featured specialist; the default layout is the compact card of the grid.

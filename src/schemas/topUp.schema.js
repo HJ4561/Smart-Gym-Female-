@@ -1,13 +1,14 @@
 // Import zod for declarative form validation.
 import { z } from 'zod';
+import { t as tr } from '../i18n/translate';
 
 // Build the validation rules of the custom top-up field for a given free room (the amount the locker can still take, in riyals).
 // The field is text: digits only, a whole number from 1 up to the room.
 export function topUpSchema(room) {
   // Message for text that is not a whole amount of at least one riyal.
-  const wholeMessage = 'Enter a whole amount in SAR.';
+  const wholeMessage = tr('Enter a whole amount in SAR.');
   // Message for an amount that is larger than the free room.
-  const roomMessage = `The most you can add now is SAR ${room}.`;
+  const roomMessage = tr(`The most you can add now is SAR ${room}.`);
   return z.object({
     amount: z
       .string()

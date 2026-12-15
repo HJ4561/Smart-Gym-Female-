@@ -13,6 +13,7 @@ import ConciergeBanner from "../../components/member-trainers/ConciergeBanner";
 import { useTrainers } from "../../hooks/useTrainers";
 import { useMemberTrainerDirectory } from "../../hooks/useMemberTrainerDirectory";
 import { trainersText } from "../../data/member/trainers";
+import { t as tr } from '../../i18n/translate';
 
 // Content of the page once the coaches are loaded; it owns the filters, the search and the sort order.
 function TrainersContent({ trainers }) {
@@ -71,7 +72,7 @@ export default function MemberTrainersPage() {
   // Render the header, then the content.
   return (
     <>
-      <Seo title="Trainers" noindex />
+      <Seo title={tr("Trainers")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <header className="flex min-w-0 flex-col gap-1">
           <Reveal

@@ -11,6 +11,7 @@ import { useActionNotice } from './useActionNotice';
 import { useCollectionItemForm } from './useCollectionItemForm';
 import { useDebouncedValue } from './useDebouncedValue';
 import { useRefreshableResource } from './useRefreshableResource';
+import { t as tr } from '../i18n/translate';
 
 // Texts of the board.
 const { messages, collection: COLLECTION } = adminFacilitiesText;
@@ -88,7 +89,7 @@ export function useFacilityBoard() {
     if (schemaRef.current) return schemaRef.current;
     const schemas = await getWebsiteCollections();
     const found = schemas.find((entry) => entry.name === COLLECTION);
-    if (!found) throw new Error('The facility collection is not available.');
+    if (!found) throw new Error(tr('The facility collection is not available.'));
     schemaRef.current = found;
     setSchema(found);
     return found;
@@ -116,7 +117,7 @@ export function useFacilityBoard() {
       const [loadedSchema, items] = await Promise.all([loadSchema(), getCollectionItems({ name: COLLECTION })]);
       const raw = items.find((entry) => Number(entry.id) === Number(facility.id));
       const item = buildCollectionItem(raw, loadedSchema);
-      if (!item) throw new Error('The facility was not found.');
+      if (!item) throw new Error(tr('The facility was not found.'));
       editor.openForm('edit', item);
     } catch {
       show('error', messages.editorUnavailable);

@@ -11,6 +11,7 @@ import ContentList from '../../components/admin-site-content/ContentList';
 // Import the hook and texts.
 import { useSiteContent } from '../../hooks/useSiteContent';
 import { adminSiteContentText } from '../../data/admin/siteContent';
+import { t as tr } from '../../i18n/translate';
 
 // Texts and images of the public website: choose a group, change a value and save it.
 export default function AdminSiteContentPage() {
@@ -24,7 +25,7 @@ export default function AdminSiteContentPage() {
   // Render the header, then the group list next to the editor once the groups are loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Site content" noindex />
+      <Seo title={tr("Site content")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-site-content-title">
         <Button href={`${window.location.origin}/`} variant="light" size="sm" icon={<PreviewIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">
           {header.previewLabel}

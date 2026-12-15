@@ -1,6 +1,7 @@
 // Import the HTTP helpers, the error class and the model builders.
 import { ApiError, apiDelete, apiDownload, apiGet, apiPatchJson, apiPostForm, apiPostJson } from './httpClient';
 import { buildRetryResult, buildZatcaCompanies, buildZatcaCompany, buildZatcaDocument, buildZatcaDocumentDetail, buildZatcaDocuments, buildZatcaEvents, buildZatcaStatus } from '../utils/buildZatcaModel';
+import { t as tr } from '../i18n/translate';
 
 // Base path of the e-invoicing endpoints of the admin console.
 const BASE = '/admin/zatca';
@@ -67,7 +68,7 @@ export async function getZatcaDocuments({ page = 1, q = '', status = '', type = 
 // Load one document with its lines, totals and the messages of ZATCA; an answer that is not a document is treated as "not found".
 export async function getZatcaDocument(id, { signal } = {}) {
   const detail = buildZatcaDocumentDetail(await apiGet(documentPath(id), { signal }));
-  if (detail === null) throw new ApiError({ status: 404, detail: 'The document could not be found.' });
+  if (detail === null) throw new ApiError({ status: 404, detail: tr('The document could not be found.') });
   return detail;
 }
 

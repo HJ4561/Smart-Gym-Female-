@@ -11,6 +11,7 @@ import ApprovalRow from '../../components/admin-approvals/ApprovalRow';
 import ApprovalDrawer from '../../components/admin-approvals/ApprovalDrawer';
 import { useAdminApprovals } from '../../hooks/useAdminApprovals';
 import { adminApprovalsText } from '../../data/admin/approvals';
+import { t as tr } from '../../i18n/translate';
 
 // Queue of the changes that the staff sent: tabs for the four states, the search with the type and request filters behind the "Filters" button, the list with server pages and the review drawer.
 export default function AdminApprovalsPage() {
@@ -24,7 +25,7 @@ export default function AdminApprovalsPage() {
   // Render the header, the toolbar, the list and the drawer.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Approvals" noindex />
+      <Seo title={tr("Approvals")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-approvals-title" />
       <FilterToolbar
         leading={<AdminTabs label={tabs.label} tabs={tabItems} active={approvals.status} onChange={approvals.setStatus} />}

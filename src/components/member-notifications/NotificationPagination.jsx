@@ -1,6 +1,7 @@
 // Import the class merging helper and the texts.
 import { cn } from '../../utils/cn';
 import { notificationsText } from '../../data/member/notifications';
+import { t as tr } from '../../i18n/translate';
 
 // Shared look of the previous and next buttons.
 const stepClass = 'rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50';
@@ -26,7 +27,7 @@ export default function NotificationPagination({ page, pageCount, pageSize, tota
           <button
             key={number}
             type="button"
-            aria-label={`Page ${number}`}
+            aria-label={tr(`Page ${number}`)}
             aria-current={number === page ? 'page' : undefined}
             onClick={() => onPageChange(number)}
             className={cn('size-7 rounded-full text-[11px] font-semibold transition-colors', number === page ? 'bg-gold text-charcoal' : 'bg-alabaster hover:bg-gold-soft')}

@@ -15,6 +15,8 @@ import { ROUTES } from "../../constants/routes";
 import { useAuthSession } from "../../hooks/useAuthSession";
 import { getHomeRoute } from "../../utils/getHomeRoute";
 import { cn } from "../../utils/cn";
+import LangSwitch from '../ui/LangSwitch';
+import { t as tr } from '../../i18n/translate';
 
 // Media query that matches the viewport width where the desktop navigation becomes visible.
 const DESKTOP_QUERY = "(min-width: 1024px)";
@@ -42,7 +44,7 @@ export default function Navbar() {
     ? getHomeRoute(session.user)
     : ROUTES.LOGIN;
   // The label follows the same rule.
-  const accountLabel = session ? "Dashboard" : "Login";
+  const accountLabel = tr(session ? "Dashboard" : "Login");
   // Detect whether the visitor has scrolled away from the top of the page.
   const hasScrolled = useSyncExternalStore(
     subscribeToScroll,
@@ -119,7 +121,7 @@ export default function Navbar() {
           as="nav"
           from="down"
           delay={0.1}
-          aria-label="Primary"
+          aria-label={tr("Primary")}
           className="hidden items-center gap-5 lg:flex xl:gap-7"
         >
           {NAV_LINKS.map((link) => (
@@ -137,6 +139,7 @@ export default function Navbar() {
         {/* Right side actions: join button on larger screens and the mobile menu toggle. */}
         <Reveal from="right" delay={0.15} className="flex items-center gap-2">
           {/* The login button moves into the mobile panel on the smallest screens to save space. */}
+          <LangSwitch />
           <Button
             to={accountPath}
             size="sm"
@@ -160,11 +163,11 @@ export default function Navbar() {
                 "rounded-sm hover:border-gold hover:bg-gold hover:text-charcoal",
             )}
           >
-            Join Now
+            {tr("Join Now")}
           </Button>
           <button
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? tr("Close menu") : tr("Open menu")}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
@@ -183,7 +186,7 @@ export default function Navbar() {
       {open && (
         <nav
           id="mobile-menu"
-          aria-label="Mobile"
+          aria-label={tr("Mobile")}
           className="mobile-menu-panel border-t border-gold-soft/60 bg-cream lg:hidden"
         >
           <Container className="flex flex-col gap-1 py-2">
@@ -215,7 +218,7 @@ export default function Navbar() {
               className="w-full sm:hidden"
               onClick={() => setOpen(false)}
             >
-              Join Now
+              {tr("Join Now")}
             </Button>
           </Container>
         </nav>

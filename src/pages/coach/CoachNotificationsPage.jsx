@@ -16,6 +16,7 @@ import { useNotificationFeed } from '../../hooks/useNotificationFeed';
 import { useNotificationPreferences } from '../../hooks/useNotificationPreferences';
 import { coachLayoutText } from '../../data/coach/layout';
 import { notificationsText } from '../../data/member/notifications';
+import { t as tr } from '../../i18n/translate';
 
 // Notification centre of the coach area: reads the shared notifications and assembles the sections only.
 export default function CoachNotificationsPage() {
@@ -36,7 +37,7 @@ export default function CoachNotificationsPage() {
   // Render the header, the summary, the toolbar, the feed and the preferences.
   return (
     <>
-      <Seo title="Notifications" noindex />
+      <Seo title={tr("Notifications")} noindex />
       <div className="flex flex-col gap-2.5 sm:gap-3">
         <MemberPageHeader title={title} highlight={highlight} description={description} titleId="coach-notifications-title">
           <Button type="button" variant="light" size="sm" onClick={markAllRead} disabled={unreadCount === 0} icon={<MarkIcon aria-hidden="true" />}>

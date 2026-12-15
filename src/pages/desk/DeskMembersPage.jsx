@@ -13,6 +13,7 @@ import { adminMembersText } from '../../data/admin/members';
 import { deskPagesText } from '../../data/desk/pages';
 import { DESK_MODULES } from '../../constants/deskModules';
 import { buildDeskGatePath } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Directory of members at the front desk: search, status chips and the member file, without selection, bulk actions or any action that changes a member.
 export default function DeskMembersPage() {
@@ -31,7 +32,7 @@ export default function DeskMembersPage() {
   // Render the header, the toolbar and the table.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Members" noindex />
+      <Seo title={tr("Members")} noindex />
       <MemberPageHeader title={header.title} description={header.description} titleId="desk-members-title">
         <div className="flex flex-wrap items-center gap-2">
           {stats && <StatusPill tone="neutral" className="normal-case tracking-normal">{`${stats.total} ${sharedHeader.totalSuffix}`}</StatusPill>}

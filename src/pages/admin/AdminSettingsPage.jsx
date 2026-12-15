@@ -18,6 +18,7 @@ import { useSystemHealth } from '../../hooks/useSystemHealth';
 import { getAdminSettings } from '../../api/adminSettings.api';
 import { getEnvironment } from '../../utils/buildSettingsModel';
 import { adminSettingsText } from '../../data/admin/settings';
+import { t as tr } from '../../i18n/translate';
 
 // Header of the page; the environment pill and the health button are only passed once the settings exist.
 function SettingsHeader({ environment, health }) {
@@ -78,7 +79,7 @@ export default function AdminSettingsPage() {
   // Render a plain header while loading, and the full page once the data is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Settings" noindex />
+      <Seo title={tr("Settings")} noindex />
       {!data && <SettingsHeader />}
       <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {data && <SettingsLoaded data={data} refresh={refresh} />}

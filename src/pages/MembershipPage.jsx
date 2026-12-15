@@ -19,6 +19,7 @@ import {
 } from "../data/membership";
 import { siteConfig } from "../config/siteConfig";
 import { useLiveScore } from "../hooks/useLiveScore";
+import { t as tr } from '../i18n/translate';
 
 // Membership page: assembles the sections only.
 export default function MembershipPage() {
@@ -28,8 +29,8 @@ export default function MembershipPage() {
   return (
     <>
       <Seo
-        title="Membership"
-        description="Transparent women-only gym membership plans in Al Kharj, Saudi Arabia. No hidden fees, no lock-in contracts and a 7-day money-back promise."
+        title={tr("Membership")}
+        description={tr("Transparent women-only gym membership plans in Al Kharj, Saudi Arabia. No hidden fees, no lock-in contracts and a 7-day money-back promise.")}
         faq={membershipFaq.items}
       />
       <PageHero

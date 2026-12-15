@@ -13,6 +13,7 @@ import CoachClassComposer from '../../components/coach-classes/CoachClassCompose
 import { useCoachClasses } from '../../hooks/useCoachClasses';
 import { COACH_CLASS_SCOPES } from '../../utils/buildCoachClassModel';
 import { coachClassesText } from '../../data/coach/classes';
+import { t as tr } from '../../i18n/translate';
 
 // Classes of the coach: the upcoming and past tabs, the search and the category filter, one row per class that opens to show its dates, posts and roster,
 // and a side panel that sends the class a message or a video for one date or for every week. The gym sets times, rooms and prices.
@@ -24,7 +25,7 @@ export default function CoachClassesPage() {
   // Render the header, the tabs with the search, the notice, the rows and the side panel.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="My Classes" noindex />
+      <Seo title={tr("My Classes")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-classes-title" />
       <FilterToolbar
         leading={<AdminTabs tabs={COACH_CLASS_SCOPES.map((scope) => ({ id: scope.id, label: tabs.labels[scope.id] }))} active={classes.scope} onChange={classes.setScope} label={tabs.label} />}

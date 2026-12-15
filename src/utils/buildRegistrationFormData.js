@@ -1,8 +1,9 @@
+import { t as tr } from '../i18n/translate';
 // Build the multipart body of POST /public/register/ from the collected signup data.
 export function buildRegistrationFormData({ details, photo, planId, months, livenessToken }) {
   // A signup without the token of the live check is always refused, so it is never built.
   if (typeof livenessToken !== 'string' || livenessToken.trim() === '') {
-    throw new Error('The liveness token of the checked photo is required to build the signup.');
+    throw new Error(tr('The liveness token of the checked photo is required to build the signup.'));
   }
   const formData = new FormData();
   // Identity and contact fields.

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { MdArrowUpward } from "react-icons/md";
 // Import the class merging helper.
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Scroll distance in pixels after which the button fades in.
 const SHOW_AFTER_PX = 400;
@@ -44,7 +45,7 @@ export default function ScrollTopButton() {
     <button
       type="button"
       onClick={handleClick}
-      aria-label="Scroll back to the top of the page"
+      aria-label={tr("Scroll back to the top of the page")}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={cn(

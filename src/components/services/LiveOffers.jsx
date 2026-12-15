@@ -13,6 +13,7 @@ import { useApiResource } from '../../hooks/useApiResource';
 import { apiGet } from '../../api/httpClient';
 import { servicesPrograms } from '../../data/services';
 import { buildJoinPath } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // One request per list; a list that fails comes back empty so the others still show.
 async function fetchOffers({ signal } = {}) {
@@ -42,7 +43,7 @@ const fallbackImage = (i) => servicesPrograms.items[i % servicesPrograms.items.l
 // Real rating from approved reviews, or "New" when nobody has reviewed yet.
 function RatingLine({ rating, reviews }) {
   const value = Number(rating);
-  if (!(value > 0) || !(Number(reviews) > 0)) return <span className="text-[11px] font-semibold text-muted">New</span>;
+  if (!(value > 0) || !(Number(reviews) > 0)) return <span className="text-[11px] font-semibold text-muted">{tr("New")}</span>;
   return (
     <span className="inline-flex items-center gap-1 text-[11px] font-bold" aria-label={`${value.toFixed(1)} out of 5 from ${reviews} reviews`}>
       <MdStar aria-hidden="true" className="size-3.5 text-gold" />
@@ -61,8 +62,8 @@ export default function LiveOffers() {
       id: `c${c.id}`, kind: 'course', badge: c.category || 'Course',
       title: c.title, by: c.trainer_name ? `with ${c.trainer_name}` : '',
       text: c.subtitle || c.description || '',
-      meta: [c.duration_weeks ? `${c.duration_weeks} weeks` : null, c.level ? c.level.replace('_', ' ') : null].filter(Boolean).join(' · '),
-      price: Number(c.price) > 0 ? sar(c.price) : 'Free with membership',
+      meta: [c.duration_weeks ? tr(`${c.duration_weeks} weeks`) : null, c.level ? c.level.replace('_', ' ') : null].filter(Boolean).join(' · '),
+      price: Number(c.price) > 0 ? sar(c.price) : tr('Free with membership'),
       rating: c.rating, reviews: c.total_reviews,
       image: c.cover_image_url || fallbackImage(i),
     }));
@@ -71,16 +72,16 @@ export default function LiveOffers() {
       title: t.user?.full_name || 'Coach', by: t.title || '',
       text: t.bio || (t.specialties || []).join(' · '),
       meta: (t.specialties || []).slice(0, 3).join(' · '),
-      price: Number(t.hourly_rate) > 0 ? `${sar(t.hourly_rate)} / session` : 'Free sessions',
+      price: Number(t.hourly_rate) > 0 ? `${sar(t.hourly_rate)} / session` : tr('Free sessions'),
       rating: t.rating, reviews: t.total_reviews,
       image: t.photo_url || fallbackImage(i + 2),
     }));
     const nutrition = data.nutritionists.map((n, i) => ({
-      id: `n${n.id}`, kind: 'nutrition', badge: 'Nutrition plan',
+      id: `n${n.id}`, kind: 'nutrition', badge: tr('Nutrition plan'),
       title: n.user?.full_name || 'Nutritionist', by: n.title || '',
       text: n.bio || (n.specialties || []).join(' · '),
       meta: (n.specialties || []).slice(0, 3).join(' · '),
-      price: Number(n.hourly_rate) > 0 ? `${sar(n.hourly_rate)} plan fee` : 'Included',
+      price: Number(n.hourly_rate) > 0 ? tr(`${sar(n.hourly_rate)} plan fee`) : 'Included',
       rating: n.rating, reviews: n.total_reviews,
       image: n.photo_url || fallbackImage(i + 4),
     }));
@@ -95,15 +96,15 @@ export default function LiveOffers() {
       <Container>
         <SectionHeading
           id="offers-title"
-          tag="Courses, coaching & nutrition"
-          title="Everything you can join today."
-          highlight="join today."
-          subtitle="Live from our gym: the courses our coaches teach, 1-on-1 coaching and personal nutrition plans. Join to book any of them from your member portal."
+          tag={tr("Courses, coaching & nutrition")}
+          title={tr("Everything you can join today.")}
+          highlight={tr("join today.")}
+          subtitle={tr("Live from our gym: the courses our coaches teach, 1-on-1 coaching and personal nutrition plans. Join to book any of them from your member portal.")}
           className="mb-4"
         />
-        <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel="Loading what we offer…"
-          empty={!loading && !error && offers.length === 0} emptyMessage="New courses, coaches and nutritionists are on their way — check back soon.">
-          <div role="toolbar" aria-label="Filter offers" className="scrollbar-none mb-4 flex gap-2 overflow-x-auto pb-1">
+        <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={tr("Loading what we offer…")}
+          empty={!loading && !error && offers.length === 0} emptyMessage={tr("New courses, coaches and nutritionists are on their way — check back soon.")}>
+          <div role="toolbar" aria-label={tr("Filter offers")} className="scrollbar-none mb-4 flex gap-2 overflow-x-auto pb-1">
             {FILTERS.filter((f) => f.id === 'all' || counts[f.id]).map((f) => (
               <FilterChip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)}>
                 {f.label} ({f.id === 'all' ? offers.length : counts[f.id]})
@@ -133,7 +134,7 @@ export default function LiveOffers() {
                         {o.meta && <p className="text-[11px] capitalize text-muted">{o.meta}</p>}
                         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                           <span className="text-xs font-extrabold">{o.price}</span>
-                          <Button to={buildJoinPath()} size="sm">Join to book</Button>
+                          <Button to={buildJoinPath()} size="sm">{tr("Join to book")}</Button>
                         </div>
                       </div>
                     </article>

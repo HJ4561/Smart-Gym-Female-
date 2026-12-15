@@ -1,6 +1,7 @@
 // Import React helpers and the QR code generator.
 import { useMemo } from 'react';
 import QRCode from 'qrcode';
+import { t as tr } from '../../i18n/translate';
 
 // Empty border around the code, measured in modules; scanners need this quiet zone to read the code.
 const QUIET_ZONE = 2;
@@ -16,7 +17,7 @@ export default function PassQr({ value, label, className }) {
     for (let row = 0; row < modules.size; row += 1) {
       for (let column = 0; column < modules.size; column += 1) {
         // Add one square for every dark module.
-        if (modules.get(row, column)) d += `M${column + QUIET_ZONE} ${row + QUIET_ZONE}h1v1h-1z`;
+        if (modules.get(row, column)) d += tr(`M${column + QUIET_ZONE} ${row + QUIET_ZONE}h1v1h-1z`);
       }
     }
     return { size: modules.size + QUIET_ZONE * 2, path: d };

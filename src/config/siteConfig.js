@@ -1,9 +1,10 @@
+import { t as tr } from '../i18n/translate';
 // Digits-only business number in international format (country code first, no plus sign or spaces); it feeds the WhatsApp link and the call link.
 const BUSINESS_NUMBER = "966532021898";
 
 // Build a WhatsApp chat URL with an optional pre-filled message.
 export const getWhatsAppLink = (
-  message = "Hello SMARTGYM, I would like to know more.",
+  message = tr("Hello SMARTGYM, I would like to know more."),
 ) =>
   // Encode the message so spaces and punctuation are safe inside the query string.
   `https://wa.me/${BUSINESS_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -21,21 +22,21 @@ export const siteConfig = {
   // Preview image used by WhatsApp, Facebook, LinkedIn and X when a page does not set its own (file in the public folder, 1200 x 630).
   ogImage: "/og-image.jpg",
   // Description of the preview image for accessibility.
-  ogImageAlt: "SMARTGYM logo with the tagline Strong. Private. Yours.",
+  ogImageAlt: tr("SMARTGYM logo with the tagline Strong. Private. Yours."),
   // Language and region of the content, used by the Open Graph locale tag.
   locale: "en_US",
   // Short brand tagline shown in the footer.
-  tagline: "Strong. Private. Yours.",
+  tagline: tr("Strong. Private. Yours."),
   // Longer brand description used in the footer and default SEO description.
   description:
     "An elevated fitness sanctuary engineered exclusively for women's physiological strength, privacy, and long-term wellness.",
   // Compact certified badge text shown in the footer.
   safeSpaceBadge: "100% Women-Only Space",
   // Short location line used in the footer and hero.
-  locationShort: "An-Nuzha District, Al Kharj, Saudi Arabia",
+  locationShort: tr("An-Nuzha District, Al Kharj, Saudi Arabia"),
   // Full street address shown on the contact page.
   addressFull:
-    "Imam Muhammad bin Abdulwahhab Street, next to Al-Birr Charity Society, An-Nuzha, Al Kharj 16439",
+    tr("Imam Muhammad bin Abdulwahhab Street, next to Al-Birr Charity Society, An-Nuzha, Al Kharj 16439"),
   // Business number shown to visitors; it is the same number that receives the WhatsApp chats.
   phone: "+966 53 202 1898",
   // Clickable tel: link built from the same business number.
@@ -45,11 +46,11 @@ export const siteConfig = {
   // Opening hours shown in the footer, the contact page and the FAQ.
   hours: {
     // Short line used where there is no room for the full timetable.
-    summary: "Open 7 days a week",
+    summary: tr("Open 7 days a week"),
     // Opening window of each group of days, in the order shown to visitors.
     schedule: [
       { days: "Saturday", time: "11:00 AM – 11:00 PM" },
-      { days: "Sunday – Wednesday", time: "7:00 AM – 11:00 PM" },
+      { days: tr("Sunday – Wednesday"), time: "7:00 AM – 11:00 PM" },
       { days: "Thursday", time: "7:00 AM – 10:00 PM" },
       { days: "Friday", time: "3:00 PM – 11:00 PM" },
     ],
@@ -66,11 +67,11 @@ export const siteConfig = {
   // Structured postal address used by Google (the schema.org markup). Keep it identical to the address shown on the contact page.
   address: {
     // Street line.
-    street: "Imam Muhammad bin Abdulwahhab Street, An-Nuzha",
+    street: tr("Imam Muhammad bin Abdulwahhab Street, An-Nuzha"),
     // City of the studio.
-    city: "Al Kharj",
+    city: tr("Al Kharj"),
     // Province of the studio.
-    region: "Riyadh Province",
+    region: tr("Riyadh Province"),
     // Postal code of the studio.
     postalCode: "16439",
     // Two-letter country code.

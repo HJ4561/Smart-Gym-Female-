@@ -12,6 +12,7 @@ import { dashboardText } from "../../data/member/dashboard";
 // Import the shared table styles.
 import { tableHeadRowClass } from "../../constants/tableStyles";
 import { cn } from "../../utils/cn";
+import { t as tr_ } from '../../i18n/translate';
 
 // Table of recent sessions that can be limited to the last 7 days, the last 30 days or all time.
 export default function RecentLogsSection({ logs }) {
@@ -51,7 +52,7 @@ export default function RecentLogsSection({ logs }) {
             {/* Period chips. */}
             <div
               role="group"
-              aria-label="Choose a period"
+              aria-label={tr_("Choose a period")}
               className="scrollbar-none flex gap-1 overflow-x-auto"
             >
               {ranges.map((range) => (
@@ -80,7 +81,7 @@ export default function RecentLogsSection({ logs }) {
                 {/* Table layout for tablets and desktops. */}
                 <div className="hidden overflow-x-auto md:block">
                   <table className="w-full text-left">
-                    <caption className="sr-only">Recent training logs</caption>
+                    <caption className="sr-only">{tr_("Recent training logs")}</caption>
                     <thead>
                       <tr className={tableHeadRowClass}>
                         {columns.map((column, index) => (

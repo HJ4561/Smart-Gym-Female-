@@ -7,6 +7,7 @@ import { trainerDetailText } from "../../data/member/trainerDetail";
 import { formatMoney } from "../../utils/formatMoney";
 import { getInitials } from "../../utils/getInitials";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // One figure tile next to the portrait: a small label with its icon, the value with an optional suffix and a caption.
 function StatTile({ label, icon: Icon, value, suffix, caption }) {

@@ -5,6 +5,7 @@ import PanelCard from '../member-shared/PanelCard';
 import StatusPill from '../member-shared/StatusPill';
 // Import the texts.
 import { machineGuideText } from '../../data/member/machineGuide';
+import { t as tr } from '../../i18n/translate';
 
 // Panel that shows the selected exercise with its technique cues, or an invitation to select one.
 export default function ExercisePlayer({ machine }) {
@@ -38,7 +39,7 @@ export default function ExercisePlayer({ machine }) {
             {/* Image tile of the selected exercise; with a tutorial the whole tile is a large play link that opens it. */}
             <div className="flex flex-col gap-2">
               <div className="relative aspect-video overflow-hidden rounded-2xl bg-alabaster sm:aspect-auto sm:min-h-40 sm:flex-1">
-                <SmartImage src={machine.image} alt={`${machine.name} machine`} />
+                <SmartImage src={machine.image} alt={tr(`${machine.name} machine`)} />
                 {machine.videoUrl && (
                   <a href={machine.videoUrl} target="_blank" rel="noopener noreferrer" className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-charcoal/35 text-white transition-colors hover:bg-charcoal/50">
                     <PlayIcon aria-hidden="true" className="size-10 drop-shadow" />

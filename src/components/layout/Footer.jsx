@@ -28,6 +28,7 @@ import {
   footerText,
   FOOTER_TRAINING_LINKS,
 } from "../../data/footer";
+import { t as tr } from '../../i18n/translate';
 
 // Social profiles rendered as round icon buttons. The URLs come from the central configuration.
 const SOCIAL_LINKS = [
@@ -197,8 +198,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center gap-1 py-3 text-center text-[11px] text-white/60 sm:flex-row sm:justify-between sm:text-left">
           <Reveal as="p" from="left">
-            © {new Date().getFullYear()} {siteConfig.brandName}. All rights
-            reserved.
+            © {new Date().getFullYear()} {siteConfig.brandName}. {tr("All rights reserved.")}
           </Reveal>
           <Reveal as="p" from="right" delay={0.1}>
             {footerText.bottomNote}

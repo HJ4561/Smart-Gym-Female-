@@ -9,6 +9,7 @@ import AdminField, { adminControlClass } from '../admin-shared/AdminField';
 import { adminShopPromosText } from '../../data/admin/shopPromos';
 import { adminSharedText } from '../../data/admin/adminShared';
 import { PROMO_FIELD_KEYS, buildPromoDraft, parsePromoDraft } from '../../utils/buildShopPromoModel';
+import { t as tr } from '../../i18n/translate';
 
 // Form panel that adds a promo code or edits one; the code itself can only be typed when a code is added.
 export default function PromoForm({ mode, promo, busy, error, fieldErrors, onSubmit, onCancel, approvalNotes }) {
@@ -62,7 +63,7 @@ export default function PromoForm({ mode, promo, busy, error, fieldErrors, onSub
         <AdminField id="promo-valid-from" rule="date" label={text.fields.validFrom} error={errorOf('validFrom')}>
           <input type="date" value={draft.validFrom} onChange={change('validFrom')} disabled={busy} className={adminControlClass} />
         </AdminField>
-        <AdminField id="promo-valid-until" rule={{ kind: 'date', min: draft.validFrom || undefined, minMessage: 'The end date cannot be before the start date.' }} label={text.fields.validUntil} error={errorOf('validUntil')}>
+        <AdminField id="promo-valid-until" rule={{ kind: 'date', min: draft.validFrom || undefined, minMessage: tr('The end date cannot be before the start date.') }} label={text.fields.validUntil} error={errorOf('validUntil')}>
           <input type="date" value={draft.validUntil} onChange={change('validUntil')} disabled={busy} className={adminControlClass} />
         </AdminField>
         <label className="flex items-center gap-2 text-xs font-semibold sm:col-span-2 lg:col-span-3">

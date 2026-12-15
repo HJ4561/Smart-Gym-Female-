@@ -13,6 +13,7 @@ import { formatPrice } from "../../utils/formatPrice";
 import { cn } from "../../utils/cn";
 import { durationOptions, planStep } from "../../data/join";
 import { plansStates } from "../../data/membership";
+import { t as tr } from '../../i18n/translate';
 
 // Third step of the signup: choose a plan and a duration. The price shown is an estimate; the backend decides the amount charged.
 export default function PlanStep({ planId, months, submitting, serverErrors, onSelectPlan, onChangeMonths, onSubmit, onBack }) {
@@ -41,7 +42,7 @@ export default function PlanStep({ planId, months, submitting, serverErrors, onS
           emptyMessage={plansStates.empty}
         >
           {/* Radio group of plans: exactly one can be selected. */}
-          <div role="radiogroup" aria-label="Membership plan" className="grid gap-2">
+          <div role="radiogroup" aria-label={tr("Membership plan")} className="grid gap-2">
             {plans?.map((plan) => {
               const active = plan.id === planId;
               return (

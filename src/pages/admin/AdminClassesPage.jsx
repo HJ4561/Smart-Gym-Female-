@@ -16,6 +16,7 @@ import ClassRoster from '../../components/admin-classes/ClassRoster';
 // Import the hook and the texts.
 import { useClassTimetable } from '../../hooks/useClassTimetable';
 import { adminClassesText } from '../../data/admin/classes';
+import { t as tr } from '../../i18n/translate';
 
 // Weekly class timetable: statistics, the grid of the repeating week, the class form and the roster dialog of a class.
 export default function AdminClassesPage() {
@@ -31,7 +32,7 @@ export default function AdminClassesPage() {
   // Render the header, the tiles, the notice, the open panel and the schedule.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Classes" noindex />
+      <Seo title={tr("Classes")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-classes-title" className="print:hidden">
         <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold shadow-card">

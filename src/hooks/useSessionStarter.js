@@ -6,6 +6,7 @@ import { addWorkoutExercise, completeWorkout, startWorkout } from '../api/workou
 import { ApiError } from '../api/httpClient';
 import { dashboardText } from '../data/member/dashboard';
 import { MEMBER_ROUTES } from '../constants/routes';
+import { t as tr } from '../i18n/translate';
 
 // Own the actions of the session starter card: start a blank workout, start one from a template and finish the one in progress.
 export function useSessionStarter({ onChanged } = {}) {
@@ -42,7 +43,7 @@ export function useSessionStarter({ onChanged } = {}) {
     () =>
       run(async () => {
         const workout = await startWorkout(dashboardText.session.defaultName);
-        if (!workout) throw new Error('The workout could not be read.');
+        if (!workout) throw new Error(tr('The workout could not be read.'));
         navigate(MEMBER_ROUTES.MACHINE_GUIDE);
       }),
     [run, navigate],
@@ -53,7 +54,7 @@ export function useSessionStarter({ onChanged } = {}) {
     (template) =>
       run(async () => {
         const workout = await startWorkout(template.name);
-        if (!workout) throw new Error('The workout could not be read.');
+        if (!workout) throw new Error(tr('The workout could not be read.'));
         // The exercises are added one after another so they keep the order of the template.
         for (const exercise of template.exercises) {
           try {

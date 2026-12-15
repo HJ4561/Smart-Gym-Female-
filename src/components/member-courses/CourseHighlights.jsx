@@ -2,12 +2,13 @@
 import Reveal from '../ui/Reveal';
 // Import the texts.
 import { coursesText } from '../../data/member/courses';
+import { t as tr } from '../../i18n/translate';
 
 // Three short cards that explain the benefits of the courses; each has a gold edge on top.
 export default function CourseHighlights() {
   // Render the cards; they rise into place one after another.
   return (
-    <section aria-label="Course benefits" className="grid gap-2.5 md:grid-cols-3">
+    <section aria-label={tr("Course benefits")} className="grid gap-2.5 md:grid-cols-3">
       {coursesText.highlights.map(({ icon: Icon, title, text }, index) => (
         <Reveal key={title} from="up" distance={40} duration={0.6} delay={index * 0.08}>
           <article className="h-full rounded-2xl border-t-4 border-gold bg-white p-3.5 shadow-card">

@@ -17,6 +17,7 @@ import { MEMBER_ROUTES } from '../../constants/routes';
 import { useMemberClasses } from '../../hooks/useMemberClasses';
 import { classesText } from '../../data/member/classes';
 import { cn } from '../../utils/cn';
+import { t as tr } from '../../i18n/translate';
 
 // Weekly classes page: loads the timetable and assembles the sections only.
 export default function MemberClassesPage() {
@@ -31,7 +32,7 @@ export default function MemberClassesPage() {
   // Render the header, the notice, the tiles, the day chips, the classes and the footnote.
   return (
     <>
-      <Seo title="Classes" noindex />
+      <Seo title={tr("Classes")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} />
         <AsyncState loading={classes.loading} error={classes.error} onRetry={classes.reload} loadingLabel={classesText.loadingLabel} errorMessage={classesText.errorMessage}>

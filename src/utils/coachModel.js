@@ -1,5 +1,6 @@
 // Import the words used when the backend leaves a coach detail empty.
 import { coachFallbackText } from '../data/home';
+import { t as tr } from '../i18n/translate';
 
 // Maximum number of credential and specialty tags shown on the card of a coach.
 const MAX_TAGS = 3;
@@ -44,6 +45,6 @@ export function toCoachModel(trainer) {
     // Address of the portrait photo.
     image: toText(trainer?.photo_url),
     // Portrait description for assistive technology.
-    imageAlt: `Portrait of Coach ${name}`,
+    imageAlt: tr(`Portrait of Coach ${name}`),
   };
 }

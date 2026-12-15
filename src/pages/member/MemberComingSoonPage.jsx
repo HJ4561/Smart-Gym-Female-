@@ -10,6 +10,7 @@ import MemberPageHeader from '../../components/member-shared/MemberPageHeader';
 import { MEMBER_NAV_LINKS } from '../../data/member/navigation';
 import { memberLayoutText } from '../../data/member/layout';
 import { MEMBER_ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Neutral page shown for member sections whose design is not added yet; it keeps every sidebar link working.
 export default function MemberComingSoonPage() {
@@ -17,7 +18,7 @@ export default function MemberComingSoonPage() {
   const { pathname } = useLocation();
   const entry = MEMBER_NAV_LINKS.find((link) => pathname === link.to || pathname.startsWith(`${link.to}/`));
   const isDetail = Boolean(entry) && pathname !== entry.to;
-  const label = (isDetail ? entry.detailLabel : entry?.label) ?? 'This page';
+  const label = (isDetail ? entry.detailLabel : entry?.label) ?? tr('This page');
   const description = (isDetail ? entry.detailDescription : entry?.description) ?? '';
 
   // Render the header and a short explanation.

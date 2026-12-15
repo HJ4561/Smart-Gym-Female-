@@ -6,6 +6,7 @@ import Select from '../ui/Select';
 // Import the texts.
 import { nutritionText } from '../../data/member/nutrition';
 import { kcalFromMacros } from '../../schemas/mealLog.schema';
+import { t as tr } from '../../i18n/translate';
 
 // Compact form that logs one meal; empty calories are worked out from the macros.
 export default function MealForm({ form, onSubmit, onCancel, submitting }) {
@@ -30,7 +31,7 @@ export default function MealForm({ form, onSubmit, onCancel, submitting }) {
           <Input id="meal-fat" label={fatLabel} rule={{ kind: 'decimal', decimals: 1, maxLength: 6 }} placeholder={macroPlaceholder} error={errors.fat?.message} {...register('fat')} />
         </div>
         <p className="text-[10px] text-muted">
-          {String(calories ?? '').trim() === '' && worked > 0 ? `${kcalNote} ≈ ${worked} kcal` : kcalNote}
+          {String(calories ?? '').trim() === '' && worked > 0 ? tr(`${kcalNote} ≈ ${worked} kcal`) : kcalNote}
         </p>
         <div className="flex gap-2">
           <Button type="submit" size="sm" disabled={submitting} className="flex-1">

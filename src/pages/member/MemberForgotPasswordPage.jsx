@@ -11,6 +11,7 @@ import { useAuthSession } from '../../hooks/useAuthSession';
 import { memberLoginText } from '../../data/member/login';
 import { getHomeRoute } from '../../utils/getHomeRoute';
 import { ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Forgot-password page: a centred card on the brand background, outside the dashboard shell, shared by members and staff.
 export default function MemberForgotPasswordPage() {
@@ -23,7 +24,7 @@ export default function MemberForgotPasswordPage() {
   // Render the logo, the form card and the link back to the website.
   return (
     <>
-      <Seo title="Forgot Password" description="Request a link to choose a new SMARTGYM password." noindex />
+      <Seo title={tr("Forgot Password")} description={tr("Request a link to choose a new SMARTGYM password.")} noindex />
       <main className="grid min-h-screen place-items-center px-4 py-8">
         <div className="flex w-full max-w-sm flex-col items-center gap-4">
           <Reveal from="down" distance={40} duration={0.6}>

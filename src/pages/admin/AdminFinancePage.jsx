@@ -19,6 +19,7 @@ import { useFinanceTransactions } from '../../hooks/useFinanceTransactions';
 import { useFinanceTransactionDetail } from '../../hooks/useFinanceTransactionDetail';
 import { useFinanceStatement } from '../../hooks/useFinanceStatement';
 import { adminFinanceText } from '../../data/admin/finance';
+import { t as tr } from '../../i18n/translate';
 
 // Currency of every amount; the backend sends plain numbers.
 const CURRENCY = 'SAR';
@@ -39,7 +40,7 @@ export default function AdminFinancePage() {
   // Render the header and the period control at once, then the sections.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Finance" noindex />
+      <Seo title={tr("Finance")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-finance-title" className="print:hidden">
         <Button type="button" variant="light" size="sm" disabled={statement.busy} onClick={statement.download} icon={<StatementIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">
           {statement.busy ? header.statementBusyLabel : header.statementLabel}

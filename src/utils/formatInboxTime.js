@@ -1,6 +1,7 @@
 // Import the gym clock helpers: the calendar day and the clock time are always read on the time zone of the gym.
 import { GYM_TIME_ZONE } from '../constants/gymTime';
 import { formatGymClock, getGymDateText } from './formatSessionTime';
+import { t as tr } from '../i18n/translate';
 
 // Number of minutes in one hour and one day, and of milliseconds in one day.
 const MINUTES_PER_HOUR = 60;
@@ -30,14 +31,14 @@ export function formatInboxAge(isoString, now = new Date()) {
   const moment = toDate(isoString);
   if (!moment) return '';
   const minutes = Math.max(0, Math.round((now - moment) / 60000));
-  if (minutes < MINUTES_PER_HOUR) return `${minutes} ${minutes === 1 ? 'min' : 'mins'} ago`;
+  if (minutes < MINUTES_PER_HOUR) return tr(`${minutes} ${minutes === 1 ? 'min' : 'mins'} ago`);
   if (minutes < MINUTES_PER_DAY) {
     const hours = Math.floor(minutes / MINUTES_PER_HOUR);
-    return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+    return tr(`${hours} ${hours === 1 ? 'hour' : 'hours'} ago`);
   }
   const days = gymDaysBetween(moment, now);
-  if (days <= 1) return `Yesterday, ${formatGymClock(isoString)}`;
-  if (days < DAYS_AS_COUNT) return `${days} days ago`;
+  if (days <= 1) return tr(`Yesterday, ${formatGymClock(isoString)}`);
+  if (days < DAYS_AS_COUNT) return tr(`${days} days ago`);
   return dateFormatter.format(moment);
 }
 

@@ -6,6 +6,7 @@ import { getActiveWorkout, startWorkout } from "../api/workouts.api";
 import { ApiError } from "../api/httpClient";
 import { playerText } from "../data/member/player";
 import { MEMBER_ROUTES } from "../constants/routes";
+import { t as tr } from '../i18n/translate';
 
 // Longest workout name sent to the backend.
 const MAX_NAME_LENGTH = 100;
@@ -47,7 +48,7 @@ export function usePlayerWorkout(courseTitle) {
     setError("");
     try {
       const workout = await startWorkout(courseTitle.slice(0, MAX_NAME_LENGTH));
-      if (!workout) throw new Error("The workout could not be read.");
+      if (!workout) throw new Error(tr("The workout could not be read."));
       navigate(MEMBER_ROUTES.MACHINE_GUIDE);
     } catch (failure) {
       setError(

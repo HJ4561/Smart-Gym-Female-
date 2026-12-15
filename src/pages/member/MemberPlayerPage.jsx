@@ -24,6 +24,7 @@ import { usePlayerWorkout } from "../../hooks/usePlayerWorkout";
 import { countWeeks } from "../../utils/buildPlayerModel";
 import { playerText } from "../../data/member/player";
 import { MEMBER_ROUTES } from "../../constants/routes";
+import { t as tr } from '../../i18n/translate';
 
 // Content of the page once the course is loaded; it owns the progress through the lessons shared by the video, the list and the progress card, and the workout actions shared by the banner and the training strip.
 function PlayerContent({ player, courses }) {
@@ -150,7 +151,7 @@ export default function MemberPlayerPage() {
   // Render the content that fits the result; the loading and error states are handled by the shared component.
   return (
     <>
-      <Seo title="Player" noindex />
+      <Seo title={tr("Player")} noindex />
       <AsyncState
         loading={loading}
         error={error}

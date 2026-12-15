@@ -6,6 +6,7 @@ import StatusPill from "../member-shared/StatusPill";
 // Import texts and helpers.
 import { nutritionistDetailText } from "../../data/member/nutritionistDetail";
 import { formatPrice } from "../../utils/formatPrice";
+import { t as tr } from '../../i18n/translate';
 
 // Profile header of one specialist: portrait, name, title, credentials, booking status and specialties, followed by four figure tiles (rating, experience, clients and rate).
 export default function NutritionistProfileCard({ nutritionist }) {

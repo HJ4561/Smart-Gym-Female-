@@ -6,6 +6,7 @@ import Container from "../components/ui/Container";
 import PaymentResult from "../components/join/PaymentResult";
 // Import the verification hook.
 import { usePaymentVerification } from "../hooks/usePaymentVerification";
+import { t as tr } from '../i18n/translate';
 
 // Page Moyasar sends the member back to after paying (/join/payment-callback?id=<payment id>&status=...).
 // The status in the address is ignored on purpose; the backend verifies the payment itself.
@@ -19,8 +20,8 @@ export default function PaymentCallbackPage() {
   // Render the result card; the page is never indexed.
   return (
     <>
-      <Seo title="Payment" noindex />
-      <section data-guide="payment-result" aria-label="Payment result" className="py-10 md:py-14">
+      <Seo title={tr("Payment")} noindex />
+      <section data-guide="payment-result" aria-label={tr("Payment result")} className="py-10 md:py-14">
         <Container>
           <PaymentResult phase={phase} result={result} error={error} onRetry={retry} onCheckStatus={checkStatus} />
         </Container>

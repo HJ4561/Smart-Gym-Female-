@@ -9,6 +9,7 @@ import FacilityAddonsCard from '../../components/member-membership/FacilityAddon
 // Import the hook and the texts.
 import { useMembershipPage } from '../../hooks/useMembershipPage';
 import { membershipText } from '../../data/member/membership';
+import { t as tr } from '../../i18n/translate';
 
 // Membership page: loads the plan, the plans and the facilities, and assembles the cards only.
 export default function MemberMembershipPage() {
@@ -20,7 +21,7 @@ export default function MemberMembershipPage() {
   // Render the header, then the cards; a member without a membership sees one card only.
   return (
     <>
-      <Seo title="Membership" noindex />
+      <Seo title={tr("Membership")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} />
         <AsyncState loading={page.loading} error={page.error} onRetry={page.retry} loadingLabel={membershipText.loadingLabel} errorMessage={membershipText.errorMessage}>

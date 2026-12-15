@@ -19,6 +19,7 @@ import { useNutritionTracker } from "../../hooks/useNutritionTracker";
 import { useMyPlans } from "../../hooks/useMyPlans";
 import { useLatestBodyScan } from "../../hooks/useLatestBodyScan";
 import { nutritionText } from "../../data/member/nutrition";
+import { t as tr } from '../../i18n/translate';
 
 // List used while the directory is still loading; one shared array keeps the hooks stable between renders.
 const NO_SPECIALISTS = [];
@@ -52,7 +53,7 @@ export default function MemberNutritionistsPage() {
   // Render the heading, then the two columns.
   return (
     <>
-      <Seo title="Nutritionists" noindex />
+      <Seo title={tr("Nutritionists")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <header className="flex min-w-0 flex-col gap-1">
           <Reveal

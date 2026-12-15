@@ -12,6 +12,7 @@ import TeamSection from "../components/about/TeamSection";
 import HygieneSection from "../components/about/HygieneSection";
 // Import data and constants.
 import { facilitiesHero, facilitiesCta } from "../data/facilities";
+import { t as tr } from '../i18n/translate';
 
 // Facilities page: assembles the sections only.
 export default function FacilitiesPage() {
@@ -19,8 +20,8 @@ export default function FacilitiesPage() {
   return (
     <>
       <Seo
-        title="About & Facilities"
-        description="Explore SMARTGYM's private women-only studio: 8 dedicated zones, female-calibrated equipment and certified female specialists."
+        title={tr("About & Facilities")}
+        description={tr("Explore SMARTGYM's private women-only studio: 8 dedicated zones, female-calibrated equipment and certified female specialists.")}
       />
       <PageHero
         tag={facilitiesHero.tag}

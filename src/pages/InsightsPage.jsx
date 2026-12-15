@@ -12,6 +12,7 @@ import { useArticleFeed } from "../hooks/useArticleFeed";
 import { useArticleFilters } from "../hooks/useArticleFilters";
 import { insightsHero, insightsCta } from "../data/insights";
 import { siteConfig } from "../config/siteConfig";
+import { t as tr } from '../i18n/translate';
 
 // Insights page: the hook owns the filter state and passes it to the grid section.
 export default function InsightsPage() {
@@ -23,8 +24,8 @@ export default function InsightsPage() {
   return (
     <>
       <Seo
-        title="Insights"
-        description="Evidence-based training science, nutrition, recovery and women's health articles from SMARTGYM's female specialists."
+        title={tr("Insights")}
+        description={tr("Evidence-based training science, nutrition, recovery and women's health articles from SMARTGYM's female specialists.")}
       />
       {/* Hero shared with every other inner page. */}
       <PageHero

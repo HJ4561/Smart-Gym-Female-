@@ -10,6 +10,7 @@ import ReviewList from '../../components/admin-shop/ReviewList';
 // Import the hook and the texts.
 import { useShopOrders } from '../../hooks/useShopOrders';
 import { adminShopOrdersText } from '../../data/admin/shopOrders';
+import { t as tr } from '../../i18n/translate';
 
 // Shop orders: the orders with status chips, search and period, the fulfilment actions, the refunds and the payments to review.
 export default function AdminShopOrdersPage() {
@@ -22,7 +23,7 @@ export default function AdminShopOrdersPage() {
   // Render the header, the toolbar, the notice and either the orders or the payments in review.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Shop Orders" noindex />
+      <Seo title={tr("Shop Orders")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-shop-orders-title">
         <Button type="button" variant="light" size="sm" onClick={shop.exportOrders} icon={<ExportIcon aria-hidden="true" className="size-4" />} className="shadow-card">
           {header.exportLabel}

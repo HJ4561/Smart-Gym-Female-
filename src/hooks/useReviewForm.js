@@ -53,7 +53,7 @@ export function useReviewForm(submitReview, { initial, onSaved } = {}) {
       setResult({ status: 'success', message });
       onSaved?.(message);
     } catch (error) {
-      if (error instanceof ApiError && error.status === 400 && /already reviewed/i.test(error.detail)) {
+      if (error instanceof ApiError && error.status === 400 && /already reviewed|قيّمت هذه الدورة مسبقًا/i.test(error.detail)) {
         // The member reviewed before: a calm message replaces the form.
         setResult({ status: 'info', message: error.detail });
       } else if (error instanceof ApiError && error.status === 400 && Object.keys(error.fieldErrors).length > 0) {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { addToCart, clearCart, getCart, removeCartLine, setCartLineQuantity } from '../api/shop.api';
 import { EMPTY_CART, getShopErrorMessage } from '../utils/buildShopModel';
 import { shopText } from '../data/member/shop';
+import { t as tr } from '../i18n/translate';
 
 // Own the cart of the member: it lives on the server, so every answer replaces the local copy.
 export function useShopCart() {
@@ -32,7 +33,7 @@ export function useShopCart() {
       const next = await getCart({ signal: controller.signal });
       if (controller.signal.aborted) return false;
       // An answer that is not a cart counts as a failed load.
-      if (!next) throw new Error('The cart answer is not readable.');
+      if (!next) throw new Error(tr('The cart answer is not readable.'));
       loadedRef.current = true;
       setCart(next);
       setStatus('ready');

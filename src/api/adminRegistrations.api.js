@@ -2,6 +2,7 @@
 import { apiGet, apiPostJson } from './httpClient';
 import { getPlans } from './plans.api';
 import { buildBulkApproveResult, buildRegistration, buildRegistrationDetail, buildRegistrationStats } from '../utils/buildRegistrationModel';
+import { t as tr } from '../i18n/translate';
 
 // Base path of the registration endpoints of the admin console.
 const BASE = '/admin/registrations-api/registrations';
@@ -11,7 +12,7 @@ async function loadPlanNames(signal) {
   try {
     const plans = await getPlans({ signal });
     const list = Array.isArray(plans) ? plans : Array.isArray(plans?.results) ? plans.results : [];
-    return Object.fromEntries(list.filter((plan) => plan && plan.id !== undefined && plan.id !== null).map((plan) => [plan.id, plan.display_name || plan.name || `Plan ${plan.id}`]));
+    return Object.fromEntries(list.filter((plan) => plan && plan.id !== undefined && plan.id !== null).map((plan) => [plan.id, plan.display_name || plan.name || tr(`Plan ${plan.id}`)]));
   } catch (error) {
     // A cancelled request must stay cancelled.
     if (error?.name === 'AbortError') throw error;

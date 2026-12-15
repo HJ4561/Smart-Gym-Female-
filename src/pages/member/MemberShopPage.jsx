@@ -22,6 +22,7 @@ import { useShopCatalog } from '../../hooks/useShopCatalog';
 import { useShopCart } from '../../hooks/useShopCart';
 import { useShopCheckout } from '../../hooks/useShopCheckout';
 import { shopText } from '../../data/member/shop';
+import { t as tr } from '../../i18n/translate';
 
 // Product list used while the real products are still loading; one shared array keeps the hooks stable between renders.
 const NO_PRODUCTS = [];
@@ -70,7 +71,7 @@ export default function MemberShopPage() {
   // Render the header, the view switch and the active view.
   return (
     <>
-      <Seo title="Shop" noindex />
+      <Seo title={tr("Shop")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description}>
           {view === 'shop' && data && <LockerSummary count={cart.cart.itemCount} subtotal={cart.cart.subtotal} status={cart.status} open={cartOpen} onToggle={() => setCartOpen((value) => !value)} />}

@@ -12,6 +12,7 @@ import CoachEnrolmentRow from '../../components/coach-students/CoachEnrolmentRow
 import CoachClientRow from '../../components/coach-students/CoachClientRow';
 import { useCoachStudents } from '../../hooks/useCoachStudents';
 import { coachStudentsText } from '../../data/coach/students';
+import { t as tr } from '../../i18n/translate';
 
 // Students of the coach: the members who follow her courses with their progress, and her 1-on-1 clients, with a search, course and status filters and browser pagination.
 export default function CoachStudentsPage() {
@@ -31,7 +32,7 @@ export default function CoachStudentsPage() {
   // Render the header, the tabs with the search and the filters, the rows and the pagination.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Students" noindex />
+      <Seo title={tr("Students")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-students-title" />
       <FilterToolbar
         leading={

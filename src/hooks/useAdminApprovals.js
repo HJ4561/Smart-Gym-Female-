@@ -8,6 +8,7 @@ import { useActionNotice } from './useActionNotice';
 import { useAdminMutation } from './useAdminMutation';
 import { useDebouncedValue } from './useDebouncedValue';
 import { useRefreshableResource } from './useRefreshableResource';
+import { t as tr } from '../i18n/translate';
 
 // Delay of the search in milliseconds.
 const SEARCH_DELAY_MS = 300;
@@ -49,7 +50,7 @@ export function useAdminApprovals() {
     async ({ decision, id, payload, note }) => {
       // A note usually explains a rejection: make sure "Approve" with a note is meant.
       if (decision === 'approve' && String(note ?? '').trim()
-        && !window.confirm('You wrote a note. Approve anyway? To refuse this request with your note, press Reject instead.')) return false;
+        && !window.confirm(tr('You wrote a note. Approve anyway? To refuse this request with your note, press Reject instead.'))) return false;
       const result = await mutation.run(() => (decision === 'approve' ? approveApproval({ id, payload, note }) : rejectApproval({ id, note })));
       if (!result.ok) return false;
       setSelected(null);

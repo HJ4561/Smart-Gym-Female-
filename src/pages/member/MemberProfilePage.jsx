@@ -20,6 +20,7 @@ import { useProfile } from "../../hooks/useProfile";
 import { useDossierExport } from "../../hooks/useDossierExport";
 import { useProfileEdit } from "../../hooks/useProfileEdit";
 import { profileText } from "../../data/member/profile";
+import { t as tr } from '../../i18n/translate';
 
 // Content of the page once the profile is loaded; it owns the dossier export and the profile edit panel.
 function ProfileContent({ member, profile }) {
@@ -88,7 +89,7 @@ export default function MemberProfilePage() {
   // Render the header, then the content.
   return (
     <>
-      <Seo title="Profile" noindex />
+      <Seo title={tr("Profile")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader
           title={header.title}

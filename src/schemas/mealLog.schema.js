@@ -1,5 +1,6 @@
 // Import zod for declarative form validation.
 import { z } from 'zod';
+import { t as tr } from '../i18n/translate';
 
 // Meal types a member can pick; they are the types the backend accepts.
 export const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack', 'pre_workout', 'post_workout'];
@@ -20,8 +21,8 @@ const macroField = (label, max) =>
 const caloriesField = z
   .string()
   .trim()
-  .refine((v) => v === '' || /^\d{1,4}$/.test(v), 'Calories: enter a whole number.')
-  .refine((v) => v === '' || (Number(v) >= 1 && Number(v) <= MAX_KCAL), `Calories: enter 1–${MAX_KCAL} kcal.`);
+  .refine((v) => v === '' || /^\d{1,4}$/.test(v), tr('Calories: enter a whole number.'))
+  .refine((v) => v === '' || (Number(v) >= 1 && Number(v) <= MAX_KCAL), tr(`Calories: enter 1–${MAX_KCAL} kcal.`));
 
 // Calories worked out from the macros (4 kcal per gram of protein or carbs, 9 per gram of fat).
 export const kcalFromMacros = ({ protein, carbs, fat }) =>
@@ -31,9 +32,9 @@ export const kcalFromMacros = ({ protein, carbs, fat }) =>
 export const mealLogSchema = z
   .object({
     // What the member ate.
-    name: z.string().trim().min(2, 'Say what you ate (at least 2 characters).').max(200, 'Keep it under 200 characters.'),
+    name: z.string().trim().min(2, tr('Say what you ate (at least 2 characters).')).max(200, tr('Keep it under 200 characters.')),
     // Type of the meal.
-    type: z.enum(MEAL_TYPES, { error: 'Choose which meal this is.' }),
+    type: z.enum(MEAL_TYPES, { error: tr('Choose which meal this is.') }),
     // Energy of the meal; optional when the macros are filled in.
     calories: caloriesField,
     // Macronutrients in grams.
@@ -43,10 +44,10 @@ export const mealLogSchema = z
   })
   // Without calories the macros must add up to something, otherwise the meal would count as 0 kcal.
   .refine((meal) => meal.calories !== '' || kcalFromMacros(meal) > 0, {
-    message: 'Enter the calories, or the protein, carbs and fat so we can work them out.',
+    message: tr('Enter the calories, or the protein, carbs and fat so we can work them out.'),
     path: ['calories'],
   })
   .refine((meal) => meal.calories !== '' || kcalFromMacros(meal) <= MAX_KCAL, {
-    message: `Those macros add up to more than ${MAX_KCAL} kcal — check the numbers.`,
+    message: tr(`Those macros add up to more than ${MAX_KCAL} kcal — check the numbers.`),
     path: ['calories'],
   });

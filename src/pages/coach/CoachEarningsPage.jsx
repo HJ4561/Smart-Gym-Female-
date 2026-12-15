@@ -8,6 +8,7 @@ import CoachEarningsTiles from '../../components/coach-earnings/CoachEarningsTil
 import CoachAllTimeCard from '../../components/coach-earnings/CoachAllTimeCard';
 import { useCoachEarnings } from '../../hooks/useCoachEarnings';
 import { coachEarningsText } from '../../data/coach/earnings';
+import { t as tr } from '../../i18n/translate';
 
 // Earnings of the coach: the four tiles of the last 30 days, the bar chart of the last six months and the card of all time.
 export default function CoachEarningsPage() {
@@ -20,7 +21,7 @@ export default function CoachEarningsPage() {
   // Render the header, the tiles, and the chart next to the all-time card.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Earnings" noindex />
+      <Seo title={tr("Earnings")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-earnings-title" />
       <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {data && (

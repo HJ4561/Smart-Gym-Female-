@@ -1,5 +1,6 @@
 // Import the class merging helper.
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Compact segmented control used to switch the billing cycle (monthly, quarterly, yearly).
 export default function BillingToggle({ cycles, value, onChange }) {
@@ -7,7 +8,7 @@ export default function BillingToggle({ cycles, value, onChange }) {
   return (
     <div
       role="radiogroup"
-      aria-label="Billing cycle"
+      aria-label={tr("Billing cycle")}
       className="inline-flex max-w-full rounded-full bg-white p-0.5 shadow-card"
     >
       {cycles.map((cycle) => {

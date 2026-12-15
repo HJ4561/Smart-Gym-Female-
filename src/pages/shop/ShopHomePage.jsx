@@ -8,6 +8,7 @@ import StaffQuickLinks from '../../components/staff-shell/StaffQuickLinks';
 import ShopCounters from '../../components/shop-today/ShopCounters';
 import { useShopToday } from '../../hooks/useShopToday';
 import { shopTodayText } from '../../data/shop/today';
+import { t as tr } from '../../i18n/translate';
 
 // Home page of the shop portal: the figures of the shop and shortcuts to the pages of the portal.
 export default function ShopHomePage() {
@@ -20,7 +21,7 @@ export default function ShopHomePage() {
   // Render the header, the counters and the shortcuts.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Shop" noindex />
+      <Seo title={tr("Shop")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="shop-home-title">
         <Button type="button" variant="light" size="sm" onClick={today.refresh} icon={<RefreshIcon aria-hidden="true" className="size-4" />}>
           {header.refreshLabel}

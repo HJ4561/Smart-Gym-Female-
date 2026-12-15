@@ -12,6 +12,7 @@ import CoachReviewRow from '../../components/coach-reviews/CoachReviewRow';
 import CoachReviewDateRange from '../../components/coach-reviews/CoachReviewDateRange';
 import { useCoachReviews } from '../../hooks/useCoachReviews';
 import { coachReviewsText } from '../../data/coach/reviews';
+import { t as tr } from '../../i18n/translate';
 
 // Reviews of the coach: the average rating, the number of reviews, the search and the rating and day filters behind the "Filters" button, and the list with browser pagination.
 export default function CoachReviewsPage() {
@@ -22,7 +23,7 @@ export default function CoachReviewsPage() {
   // Render the header, the two tiles, the toolbar and the list.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Reviews" noindex />
+      <Seo title={tr("Reviews")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-reviews-title" />
       <AsyncState loading={reviews.overallLoading} error={reviews.overallError} onRetry={reviews.reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {reviews.overall && (

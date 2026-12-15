@@ -9,6 +9,7 @@ import StaffActivityRow, { staffActivityGridClass } from '../../components/admin
 import StaffActivityDateRange from '../../components/admin-staff-activity/StaffActivityDateRange';
 import { useAdminStaffActivity } from '../../hooks/useAdminStaffActivity';
 import { adminStaffActivityText } from '../../data/admin/staffActivity';
+import { t as tr } from '../../i18n/translate';
 
 // Log of every change the staff made: the search, the person, role, area and day filters behind the "Filters" button, and the list with server pages.
 export default function AdminStaffActivityPage() {
@@ -19,7 +20,7 @@ export default function AdminStaffActivityPage() {
   // Render the header, the toolbar and the list.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Staff activity" noindex />
+      <Seo title={tr("Staff activity")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-staff-activity-title" />
       <FilterToolbar
         search={{ value: activity.query, onChange: activity.setQuery, placeholder: search.placeholder, label: search.label }}

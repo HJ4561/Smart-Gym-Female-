@@ -8,6 +8,7 @@ import UserMenu from "./UserMenu";
 import { memberLayoutText } from "../../data/member/layout";
 import { useAuthSession } from "../../hooks/useAuthSession";
 import { topbarButtonClass } from "../../constants/topbarStyles";
+import LangSwitch from '../ui/LangSwitch';
 
 // Shared look of the white pills in the top bar.
 const chipClass =
@@ -67,6 +68,7 @@ export default function MemberTopbar({ onMenuClick, menuOpen, facility }) {
 
         {/* Notification dropdown, quick actions dropdown and the account dropdown. */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <LangSwitch />
           <NotificationsMenu />
           <QuickActionsMenu />
           {member && <UserMenu member={member} email={session?.user?.email} />}

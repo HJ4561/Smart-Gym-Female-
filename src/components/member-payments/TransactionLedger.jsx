@@ -11,6 +11,7 @@ import { paymentsText } from "../../data/member/payments";
 import { cn } from "../../utils/cn";
 // Import the shared table styles.
 import { tableHeadRowClass } from "../../constants/tableStyles";
+import { t as tr_ } from '../../i18n/translate';
 
 // Shared look of the previous and next buttons.
 const stepClass =
@@ -210,7 +211,7 @@ export default function TransactionLedger({ transactions }) {
               <button
                 key={number}
                 type="button"
-                aria-label={`Page ${number}`}
+                aria-label={tr_(`Page ${number}`)}
                 aria-current={number === ledger.page ? "page" : undefined}
                 onClick={() => ledger.setPage(number)}
                 className={cn(

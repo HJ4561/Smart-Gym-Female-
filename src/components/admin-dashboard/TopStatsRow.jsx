@@ -4,6 +4,7 @@ import StatCard from '../member-shared/StatCard';
 // Import texts and helpers.
 import { adminDashboardText } from '../../data/admin/dashboard';
 import { formatMoney } from '../../utils/formatMoney';
+import { t as tr } from '../../i18n/translate';
 
 // Top row of four statistic tiles: check-ins, active members, revenue of the period and content waiting for approval; every number comes from the backend.
 export default function TopStatsRow({ currency, checkInsToday, members, content, figures }) {
@@ -12,7 +13,7 @@ export default function TopStatsRow({ currency, checkInsToday, members, content,
 
   // Render the tiles; they rise into place one after another.
   return (
-    <section aria-label="Key figures" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+    <section aria-label={tr("Key figures")} className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       <Reveal from="up" distance={30} duration={0.6}>
         <StatCard label={checkIns.label} icon={checkIns.icon} value={checkInsToday} unit={checkIns.unit} caption={checkIns.caption} className="h-full" />
       </Reveal>

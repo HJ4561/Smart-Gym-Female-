@@ -71,7 +71,7 @@ export function useShopCheckout({ cart, busy = false, onPlaced, onStockChanged }
       if (failure?.name === 'AbortError') return;
       setError(getShopErrorMessage(failure, shopText.order.error));
       // A rejected promo code is dropped so the order is never sent with it again.
-      if (failure?.status === 400 && promo && /promo/i.test(failure?.detail ?? '')) removePromo();
+      if (failure?.status === 400 && promo && /promo|رمز الخصم/i.test(failure?.detail ?? '')) removePromo();
       // A stock problem means the catalogue and the cart are out of date.
       if (failure?.status === 409) onStockChanged?.();
     } finally {

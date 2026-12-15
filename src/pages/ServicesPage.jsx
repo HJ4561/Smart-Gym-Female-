@@ -13,6 +13,7 @@ import PersonalTraining from "../components/services/PersonalTraining";
 import { useLiveScore } from "../hooks/useLiveScore";
 // Import data and constants.
 import { servicesHero, servicesCta } from "../data/services";
+import { t as tr } from '../i18n/translate';
 
 // Services page: the real courses, 1-on-1 coaching and nutrition plans of the gym (from the backend, as on the male
 // website), the weekly timetable and personal training. The old fixed "programs" list is gone.
@@ -24,8 +25,8 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Services"
-        description="Courses, 1-on-1 coaching and personal nutrition plans at SMARTGYM, the women-only gym in Al Kharj."
+        title={tr("Services")}
+        description={tr("Courses, 1-on-1 coaching and personal nutrition plans at SMARTGYM, the women-only gym in Al Kharj.")}
       />
       <PageHero
         tag={servicesHero.tag}

@@ -7,6 +7,7 @@ import { formatDate } from '../../utils/formatDate';
 import { formatKg } from '../../utils/formatKg';
 import { formatPrice } from '../../utils/formatPrice';
 import { cn } from '../../utils/cn';
+import { t as tr } from '../../i18n/translate';
 
 // Compact number such as "126K" for the lifetime tonnage.
 const compact = (value) => (value >= 1000 ? `${Math.round(value / 1000)}K` : formatPrice(value));
@@ -47,7 +48,7 @@ export default function BiometricMetrics({ scan, changes, totalTonnageKg }) {
 
   // Render the tiles; they rise into place one after another.
   return (
-    <section aria-label="Body metrics" className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+    <section aria-label={tr("Body metrics")} className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
       <Reveal from="up" distance={30} duration={0.6}>
         <StatCard
           label={weight.label}

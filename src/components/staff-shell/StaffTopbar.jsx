@@ -6,6 +6,7 @@ import StaffUserMenu from './StaffUserMenu';
 // Import hooks, data and constants.
 import { useAuthSession } from '../../hooks/useAuthSession';
 import { topbarButtonClass } from '../../constants/topbarStyles';
+import LangSwitch from '../ui/LangSwitch';
 
 // Read the first name of the signed-in staff member: the stored first name, otherwise the first word of the full name, otherwise an empty text.
 function readFirstName(user) {
@@ -44,6 +45,7 @@ export default function StaffTopbar({ id, text, notificationsPath, onMenuClick, 
 
         {/* Notification dropdown and the account dropdown. */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <LangSwitch />
           <NotificationsMenu viewAllPath={notificationsPath} />
           {user && <StaffUserMenu user={user} text={text} />}
         </div>

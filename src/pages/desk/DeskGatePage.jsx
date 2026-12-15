@@ -11,6 +11,7 @@ import { useLookupFromAddress } from '../../hooks/useLookupFromAddress';
 import { useDeskAccess } from '../../hooks/useDeskAccess';
 import { deskGateText } from '../../data/desk/gate';
 import { DESK_MODULES } from '../../constants/deskModules';
+import { t as tr } from '../../i18n/translate';
 
 // Entrance of the front desk: find a member by Iqama number or scanned pass, confirm the identity on the first visit and check the member in and out.
 // The quick actions that change memberships are not part of the front desk.
@@ -25,7 +26,7 @@ export default function DeskGatePage() {
   // Render the header, the form, the result of the last action and the state area.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Entrance" noindex />
+      <Seo title={tr("Entrance")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="desk-gate-title" className="print:hidden" />
       <LookupForm linkedText={linkedText} recent={lookup.recent} onLookup={lookup.lookup} canClear={lookup.status !== 'idle'} onClear={clear} />
       <div className="print:hidden">

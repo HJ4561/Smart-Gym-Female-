@@ -15,6 +15,7 @@ import { useMemberNotifications } from '../../hooks/useMemberNotifications';
 import { useNotificationFeed } from '../../hooks/useNotificationFeed';
 import { useNotificationPreferences } from '../../hooks/useNotificationPreferences';
 import { notificationsText } from '../../data/member/notifications';
+import { t as tr } from '../../i18n/translate';
 
 // Notification centre page: reads the shared notifications and assembles the sections only.
 export default function MemberNotificationsPage() {
@@ -34,7 +35,7 @@ export default function MemberNotificationsPage() {
   // Render the header, the summary, the toolbar, the feed and the preferences.
   return (
     <>
-      <Seo title="Notifications" noindex />
+      <Seo title={tr("Notifications")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description}>
           <Button type="button" variant="light" size="sm" onClick={markAllRead} disabled={unreadCount === 0} icon={<MarkIcon aria-hidden="true" />}>

@@ -16,6 +16,7 @@ import ContactMapCard from "../components/contact/ContactMapCard";
 // Import data and configuration.
 import { contactHero, contactFaq, contactCta } from "../data/contact";
 import { siteConfig } from "../config/siteConfig";
+import { t as tr } from '../i18n/translate';
 
 // Contact page: assembles the sections only.
 export default function ContactPage() {
@@ -23,8 +24,8 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact"
-        description="Book a free trial at SMARTGYM, call our female concierge team or chat on WhatsApp. Find us in An-Nuzha, Al Kharj, Saudi Arabia."
+        title={tr("Contact")}
+        description={tr("Book a free trial at SMARTGYM, call our female concierge team or chat on WhatsApp. Find us in An-Nuzha, Al Kharj, Saudi Arabia.")}
         faq={contactFaq.items}
       />
       <PageHero
@@ -50,7 +51,7 @@ export default function ContactPage() {
       {/* Main block: booking form on one side and the waving contact chips on the other. */}
       <section
         data-guide="form"
-        aria-label="Book a trial and contact details"
+        aria-label={tr("Book a trial and contact details")}
         className="py-8"
       >
         <Container>
@@ -68,7 +69,7 @@ export default function ContactPage() {
       {/* Wide studio map below the main block. */}
       <section
         data-guide="map"
-        aria-label="Studio location"
+        aria-label={tr("Studio location")}
         className="bg-alabaster py-8 md:py-10"
       >
         <Container>

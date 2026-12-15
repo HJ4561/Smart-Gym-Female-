@@ -12,6 +12,7 @@ import PreviewBanner from '../../components/admin-website-lists/PreviewBanner';
 // Import the hook and texts.
 import { useWebsiteLists } from '../../hooks/useWebsiteLists';
 import { adminWebsiteListsText } from '../../data/admin/websiteLists';
+import { t as tr } from '../../i18n/translate';
 
 // Editable lists of the public website, such as facilities and articles: add, edit, order, visibility and removal of every item.
 export default function AdminWebsiteListsPage() {
@@ -24,7 +25,7 @@ export default function AdminWebsiteListsPage() {
   // Render the header with the add button, then the toolbar, the form, the list and the banner once the collections are loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Website lists" noindex />
+      <Seo title={tr("Website lists")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-website-lists-title">
         {lists.hasCollections && (
           <Button type="button" size="sm" onClick={lists.openAdd} icon={<AddIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">

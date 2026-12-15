@@ -14,6 +14,7 @@ import SessionsPanel from '../../components/admin-trainer-hours/SessionsPanel';
 // Import the hook and the texts.
 import { useTrainerHours } from '../../hooks/useTrainerHours';
 import { adminTrainerHoursText } from '../../data/admin/trainerHours';
+import { t as tr } from '../../i18n/translate';
 
 // Trainer hours: statistics, the weekly hours of every trainer with an editor, and the booked 1:1 sessions.
 export default function AdminTrainerHoursPage() {
@@ -35,7 +36,7 @@ export default function AdminTrainerHoursPage() {
   // Render the header, then the content once the hours are loaded; the PDF button opens the print dialog, where "Save as PDF" is offered.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Trainer Hours" noindex />
+      <Seo title={tr("Trainer Hours")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-trainer-hours-title">
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Button type="button" variant="dark" size="sm" onClick={() => window.print()} icon={<DownloadIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">

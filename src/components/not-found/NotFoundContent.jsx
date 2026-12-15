@@ -10,6 +10,7 @@ import Reveal from '../ui/Reveal';
 // Import data and constants.
 import { notFoundContent } from '../../data/notFound';
 import { ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Centered 404 illustration, message and quick links.
 export default function NotFoundContent() {
@@ -57,14 +58,14 @@ export default function NotFoundContent() {
 
         <Reveal from="up" delay={0.25} className="flex flex-wrap justify-center gap-2">
           <Button to={ROUTES.HOME} icon={<MdArrowBack aria-hidden="true" className="order-first" />}>
-            Back to Home
+            {tr("Back to Home")}
           </Button>
           <Button to={ROUTES.CONTACT} variant="dark" icon={<MdSupportAgent aria-hidden="true" />}>
-            Contact Us
+            {tr("Contact Us")}
           </Button>
         </Reveal>
 
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-muted">Or explore popular destinations:</p>
+        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-muted">{tr("Or explore popular destinations:")}</p>
         <ul className="flex flex-wrap justify-center gap-2">
           {notFoundContent.destinations.map(({ label, to, icon: Icon }) => (
             <li key={label}>

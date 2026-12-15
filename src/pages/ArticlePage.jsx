@@ -9,6 +9,7 @@ import NotFoundContent from "../components/not-found/NotFoundContent";
 // Import the data hook and the page texts.
 import { useArticle } from "../hooks/useArticle";
 import { articleDetail } from "../data/insights";
+import { t as tr } from '../i18n/translate';
 
 // Article page: loads one article by its slug and assembles the reading layout.
 export default function ArticlePage() {
@@ -21,7 +22,7 @@ export default function ArticlePage() {
   if (error?.status === 404) {
     return (
       <>
-        <Seo title="Article not found" noindex />
+        <Seo title={tr("Article not found")} noindex />
         <NotFoundContent />
       </>
     );
@@ -38,7 +39,7 @@ export default function ArticlePage() {
       {article ? (
         <ArticleDetail article={article} />
       ) : (
-        <section aria-label="Article" className="py-10">
+        <section aria-label={tr("Article")} className="py-10">
           <Container className="max-w-3xl">
             <AsyncState
               loading={loading}

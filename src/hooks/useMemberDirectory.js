@@ -12,6 +12,7 @@ import { buildCsv, downloadTextFile } from '../utils/downloadCsv';
 import { humanizeStatus } from '../utils/buildMemberModel';
 import { formatCalendarDate } from '../utils/formatTimeRemaining';
 import { buildAdminMemberLookupPath } from '../constants/routes';
+import { t as tr } from '../i18n/translate';
 
 // Texts and options of the directory.
 const { export: exportText, notices, statuses, table } = adminMembersText;
@@ -187,7 +188,7 @@ export function useMemberDirectory({ readOnly = false, lookupPathBuilder = build
     } catch (error) {
       if (error?.name === 'AbortError') return false;
       const fieldErrors = error instanceof ApiError ? Object.fromEntries(Object.entries(error.fieldErrors ?? {}).map(([field, messages]) => [field, Array.isArray(messages) ? String(messages[0] ?? '') : String(messages ?? '')])) : {};
-      setBulkState({ busy: false, error: error instanceof ApiError ? error.detail || (Object.keys(fieldErrors).length ? '' : error.message) : 'The request could not be completed.', fieldErrors });
+      setBulkState({ busy: false, error: error instanceof ApiError ? error.detail || (Object.keys(fieldErrors).length ? '' : error.message) : tr('The request could not be completed.'), fieldErrors });
       return false;
     } finally {
       bulkRunning.current = false;

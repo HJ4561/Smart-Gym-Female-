@@ -9,6 +9,7 @@ import { getPlans as getNutritionPlans } from './nutrition.api';
 import { getMachineVideos } from './machineVideos.api';
 // Import the builders that turn backend answers into the shapes the pages use.
 import { buildInvoices, buildMethods, buildPayable, buildSummary, buildTransaction, buildTransactions } from '../utils/buildPaymentsModel';
+import { t as tr } from '../i18n/translate';
 
 // Run an optional request: a failure becomes the fallback value, but a cancelled request is passed on.
 async function optional(request, fallback) {
@@ -54,7 +55,7 @@ export async function getTransactionReceipt(reference, { signal } = {}) {
   const answer = await apiGet(`/payments/transactions/${encodeURIComponent(reference)}/`, { signal });
   const transaction = buildTransaction(answer);
   // An answer without a transaction reference counts as a missing transaction.
-  if (!transaction) throw new ApiError({ status: 404, detail: 'Transaction not found.' });
+  if (!transaction) throw new ApiError({ status: 404, detail: tr('Transaction not found.') });
   return transaction;
 }
 

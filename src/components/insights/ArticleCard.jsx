@@ -14,6 +14,7 @@ import { categoryIcons } from "../../data/insights";
 // Import helpers.
 import { formatDate } from "../../utils/formatDate";
 import { buildArticlePath } from "../../constants/routes";
+import { t as tr } from '../../i18n/translate';
 
 // Outline of the whole card on a 100 x 100 grid: large rounded corners and gently waving left and right sides.
 const CARD_SHAPE =
@@ -115,7 +116,7 @@ export default function ArticleCard({ article }) {
           {/* Publishing details are shown only when the article provides them. */}
           {article.date && article.readTime && (
             <p className="text-[10px] text-gold">
-              {formatDate(article.date)} • {article.readTime} min read
+              {formatDate(article.date)} • {tr(`${article.readTime} min read`)}
             </p>
           )}
 
@@ -124,17 +125,17 @@ export default function ArticleCard({ article }) {
             {/* Published articles open their own page; curated articles have no page yet. */}
             {article.slug ? (
               <Link to={buildArticlePath(article.slug)} className={readClasses}>
-                Read Article
+                {tr("Read Article")}
                 {readIcon}
               </Link>
             ) : (
               <button
                 type="button"
                 disabled
-                title="Full articles are coming soon"
+                title={tr("Full articles are coming soon")}
                 className={`${readClasses} disabled:cursor-not-allowed`}
               >
-                Read Article
+                {tr("Read Article")}
                 {readIcon}
               </button>
             )}
@@ -146,7 +147,7 @@ export default function ArticleCard({ article }) {
                 </span>
               )}
               {article.readTime && (
-                <span title={`${article.readTime} min read`} className={badgeClasses}>
+                <span title={tr(`${article.readTime} min read`)} className={badgeClasses}>
                   <MdSchedule className="size-4" />
                 </span>
               )}

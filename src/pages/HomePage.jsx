@@ -10,6 +10,7 @@ import GallerySection from "../components/home/GallerySection";
 // Import shared building blocks and data.
 import CTABanner from "../components/shared/CTABanner";
 import { homeConsult } from "../data/home";
+import { t as tr } from '../i18n/translate';
 
 // Home page: only assembles the sections, all logic lives in the components.
 export default function HomePage() {
@@ -17,8 +18,8 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Women-Only Fitness Sanctuary"
-        description="Train in a private, safe and powerful women-only gym in Al Kharj, Saudi Arabia with elite certified female coaches."
+        title={tr("Women-Only Fitness Sanctuary")}
+        description={tr("Train in a private, safe and powerful women-only gym in Al Kharj, Saudi Arabia with elite certified female coaches.")}
       />
       <HomeHero />
       <WhyChooseUs />

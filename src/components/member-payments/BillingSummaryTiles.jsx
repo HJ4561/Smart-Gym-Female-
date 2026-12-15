@@ -6,6 +6,7 @@ import { paymentsText } from "../../data/member/payments";
 import { formatPrice } from "../../utils/formatPrice";
 import { formatDate } from "../../utils/formatDate";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Describe the time left on a membership in words, for example "6 months 1 day"; the answer is a placeholder when nothing can be said.
 function describeTimeLeft(membership, texts) {
@@ -48,7 +49,7 @@ export default function BillingSummaryTiles({ summary, membership }) {
   // Render the tiles; they rise into place one after another.
   return (
     <section
-      aria-label="Billing summary"
+      aria-label={tr("Billing summary")}
       className={cn(
         "grid grid-cols-2 gap-2",
         showMembership ? "lg:grid-cols-5" : "lg:grid-cols-4",
@@ -77,7 +78,7 @@ export default function BillingSummaryTiles({ summary, membership }) {
         />
       </Reveal>
       <Reveal from="up" distance={30} duration={0.6} delay={0.16}>
-        {/* Locker credit is not open yet: the tile says "Coming soon" instead of a balance (the code stays for launch). */}
+        {/* Locker credit is not open yet: the tile says tr("Coming soon") instead of a balance (the code stays for launch). */}
         <StatCard
           label={credit.label}
           icon={credit.icon}

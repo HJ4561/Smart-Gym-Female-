@@ -12,6 +12,7 @@ import { resolveCoachPath } from "../utils/resolveCoachPath";
 import { resolveDeskPath } from "../utils/resolveDeskPath";
 import { resolveShopPath } from "../utils/resolveShopPath";
 import { resolveNutritionPath } from "../utils/resolveNutritionPath";
+import { t as tr } from '../i18n/translate';
 
 // Build the query of the notification list; the backend narrows the notifications by the search text (title and message), the category, the unread state and the first and last day (YYYY-MM-DD, both included).
 // An empty filter is not sent.
@@ -36,7 +37,7 @@ export async function loadNotificationFeed(resolvePath, options = {}) {
   const [listResult, countResult] = await Promise.allSettled([
     apiGet("/notifications/", { query, signal }),
     filtered
-      ? Promise.reject(new Error("The unread count is not part of a filtered list."))
+      ? Promise.reject(new Error(tr("The unread count is not part of a filtered list.")))
       : apiGet("/notifications/unread-count/", { signal }),
   ]);
   // Without the list there is nothing to show, so its failure (including a cancellation) is passed on.

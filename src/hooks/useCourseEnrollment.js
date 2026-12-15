@@ -14,7 +14,7 @@ function toStateMap(enrollments) {
 }
 
 // Tell whether an error says that the member is already enrolled in the course.
-const isAlreadyEnrolled = (error) => error?.status === 400 && /already enrolled/i.test(error.detail ?? '');
+const isAlreadyEnrolled = (error) => error?.status === 400 && /already enrolled|مشترك في هذه الدورة مسبقًا/i.test(error.detail ?? '');
 
 // Own the enrollment state of the marketplace: which courses are enrolled, which need a payment, the request that is running and the failures.
 export function useCourseEnrollment(enrollments = []) {

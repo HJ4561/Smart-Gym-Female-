@@ -14,6 +14,7 @@ import CoachSessionDateRange from '../../components/coach-sessions/CoachSessionD
 // Import the hook and the texts.
 import { useCoachSessions } from '../../hooks/useCoachSessions';
 import { coachSessionsText } from '../../data/coach/sessions';
+import { t as tr } from '../../i18n/translate';
 
 // 1-on-1 sessions of the coach: the upcoming and the past sessions with a search and filters, where the coach marks a session as completed or no-show after it has started, delays, moves or edits it, or cancels it.
 export default function CoachSessionsPage() {
@@ -25,7 +26,7 @@ export default function CoachSessionsPage() {
   // Render the header, the tabs with the search and filters, the notice, the list of the open tab and the change drawer.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="1-on-1 Sessions" noindex />
+      <Seo title={tr("1-on-1 Sessions")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-sessions-title" />
       <FilterToolbar
         leading={<AdminTabs tabs={tabs.items} active={sessions.tab} onChange={sessions.setTab} label={tabs.label} />}

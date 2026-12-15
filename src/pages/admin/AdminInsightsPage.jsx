@@ -11,6 +11,7 @@ import MonthlyBarChart from '../../components/admin-insights/MonthlyBarChart';
 import { useAdminInsights } from '../../hooks/useAdminInsights';
 import { adminInsightsText } from '../../data/admin/insights';
 import { formatClockTime } from '../../utils/formatClockTime';
+import { t as tr } from '../../i18n/translate';
 
 // Membership health report: headline figures, the work that waits for an administrator and the monthly trends.
 export default function AdminInsightsPage() {
@@ -23,7 +24,7 @@ export default function AdminInsightsPage() {
   // Render the header, then the sections once the data is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Insights" noindex />
+      <Seo title={tr("Insights")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-insights-title">
         {data && (
           <div className="flex flex-wrap items-center gap-2">

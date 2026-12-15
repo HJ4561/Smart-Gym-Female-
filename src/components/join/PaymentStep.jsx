@@ -8,6 +8,7 @@ import { useMoyasarForm } from "../../hooks/useMoyasarForm";
 import { halalasToRiyals } from "../../utils/planPricing";
 import { formatPrice } from "../../utils/formatPrice";
 import { paymentStep } from "../../data/join";
+import { t as tr } from '../../i18n/translate';
 
 // Last step of the signup: the Moyasar payment form. The amount comes from the register response, never from the browser.
 export default function PaymentStep({ registration, onBack }) {
@@ -49,7 +50,7 @@ export default function PaymentStep({ registration, onBack }) {
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted">
         <MdLock aria-hidden="true" className="size-3.5 shrink-0" />
-        Payments are processed by Moyasar.
+        {tr("Payments are processed by Moyasar.")}
       </p>
       <Button type="button" size="sm" variant="dark" className="mt-3 w-full" onClick={onBack} icon={<MdArrowBack aria-hidden="true" />}>
         {paymentStep.backLabel}

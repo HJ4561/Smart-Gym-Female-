@@ -17,6 +17,7 @@ import SectionUnavailable from '../../components/admin-dashboard/SectionUnavaila
 import { useAdminDashboard } from '../../hooks/useAdminDashboard';
 import { adminDashboardText } from '../../data/admin/dashboard';
 import { ADMIN_ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Executive overview: live figures, check-ins per hour, revenue, busy zones, recent events and facility load.
 export default function AdminDashboardPage() {
@@ -28,7 +29,7 @@ export default function AdminDashboardPage() {
   // Render the header and the toolbar at once, then the sections once the data is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Dashboard" noindex />
+      <Seo title={tr("Dashboard")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-dashboard-title">
         {/* The number of people inside is hidden when the heatmap could not be loaded. */}
         {typeof data?.activeNow === 'number' && (

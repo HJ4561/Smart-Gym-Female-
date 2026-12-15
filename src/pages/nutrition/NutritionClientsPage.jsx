@@ -9,6 +9,7 @@ import MemberPageHeader from '../../components/member-shared/MemberPageHeader';
 import ClientsTable from '../../components/nutrition-portal/ClientsTable';
 import { useNutritionClients } from '../../hooks/useNutritionClients';
 import { nutritionClientsText } from '../../data/nutritionPortal/clients';
+import { t as tr } from '../../i18n/translate';
 
 // List of the clients of the nutritionist with the status tabs and the search; the chosen tab lives in the address so the counters of the home page can link to it.
 export default function NutritionClientsPage() {
@@ -25,7 +26,7 @@ export default function NutritionClientsPage() {
   // Render the header, the tabs with the search and the table.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Clients" noindex />
+      <Seo title={tr("Clients")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="nutrition-clients-title" />
       <FilterToolbar
         leading={<AdminTabs tabs={tabs.items} active={tabId} onChange={changeTab} label={tabs.label} />}

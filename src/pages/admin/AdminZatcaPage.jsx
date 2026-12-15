@@ -21,6 +21,7 @@ import ZatcaActivityTab from '../../components/admin-zatca/ZatcaActivityTab';
 import { useZatcaAccess } from '../../hooks/useZatcaAccess';
 import { useZatcaStatus } from '../../hooks/useZatcaStatus';
 import { adminZatcaText } from '../../data/admin/zatca';
+import { t as tr } from '../../i18n/translate';
 
 // Ids of the tabs; the first one is the default.
 const TAB_IDS = adminZatcaText.tabs.map((tab) => tab.id);
@@ -84,7 +85,7 @@ export default function AdminZatcaPage() {
   // Render the header and, once the status is loaded, the note, the tabs and the active tab.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="E-invoicing" noindex />
+      <Seo title={tr("E-invoicing")} noindex />
       <ZatcaHeader status={zatca.status} onRefresh={zatca.refresh} />
       <AsyncState loading={zatca.loading} error={zatca.error} onRetry={zatca.reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {zatca.status && (

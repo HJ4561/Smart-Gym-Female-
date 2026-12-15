@@ -7,6 +7,7 @@ import ProgressRing from '../member-shared/ProgressRing';
 // Import the hook, texts and helpers.
 import { machineGuideText } from '../../data/member/machineGuide';
 import { formatTimerClock } from '../../utils/formatClock';
+import { t as tr } from '../../i18n/translate';
 
 // Rest timer with a progress ring, start and pause, reset and three quick extensions.
 // The timer state belongs to the page, so logging a set can start the rest.
@@ -27,8 +28,8 @@ export default function RestTimerCard({ timer }) {
         <h2 className="-mt-1.5 text-base font-extrabold sm:text-lg">{title}</h2>
 
         {/* Progress ring with the remaining time in the middle. */}
-        <ProgressRing progress={timer.progress} label="Rest time progress" smooth className="mx-auto">
-          <p role="timer" aria-label="Rest time remaining" className="text-2xl font-extrabold leading-none">
+        <ProgressRing progress={timer.progress} label={tr("Rest time progress")} smooth className="mx-auto">
+          <p role="timer" aria-label={tr("Rest time remaining")} className="text-2xl font-extrabold leading-none">
             {formatTimerClock(timer.remaining)}
           </p>
           <StatusPill tone="neutral" className="text-[9px]">

@@ -12,6 +12,7 @@ import { adminSharedText } from '../../data/admin/adminShared';
 import { MACHINE_FIELD_KEYS, buildMachineDraft, parseMachineDraft } from '../../utils/buildAdminMachineModel';
 import { uploadAdminMachineImage } from '../../api/adminMachines.api';
 import { ApiError } from '../../api/httpClient';
+import { t as tr } from '../../i18n/translate';
 
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const PHOTO_MAX = 4 * 1024 * 1024;
@@ -24,8 +25,8 @@ function MachinePhoto({ machineId, url, disabled, onUploaded }) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    if (!PHOTO_TYPES.includes(file.type)) return setError('Use a JPEG, PNG or WebP image.');
-    if (file.size > PHOTO_MAX) return setError('Image must be under 4 MB.');
+    if (!PHOTO_TYPES.includes(file.type)) return setError(tr('Use a JPEG, PNG or WebP image.'));
+    if (file.size > PHOTO_MAX) return setError(tr('Image must be under 4 MB.'));
     setError('');
     setBusy(true);
     try {
@@ -33,23 +34,23 @@ function MachinePhoto({ machineId, url, disabled, onUploaded }) {
       onUploaded(machine.imageUrl);
     } catch (err) {
       const fieldMessage = err instanceof ApiError ? [err.fieldErrors?.image].flat().find(Boolean) : '';
-      setError(fieldMessage || (err instanceof ApiError && err.detail) || 'Could not upload the photo. Please try again.');
+      setError(fieldMessage || (err instanceof ApiError && err.detail) || tr('Could not upload the photo. Please try again.'));
     } finally {
       setBusy(false);
     }
   };
   return (
     <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-3">
-      <span className="text-[11px] font-bold">Machine photo</span>
+      <span className="text-[11px] font-bold">{tr("Machine photo")}</span>
       <div className="flex items-center gap-3">
         <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-alabaster">
-          {url ? <img src={url} alt="Machine photo" className="size-full object-cover" /> : <div className="img-placeholder size-full" aria-hidden="true" />}
+          {url ? <img src={url} alt={tr("Machine photo")} className="size-full object-cover" /> : <div className="img-placeholder size-full" aria-hidden="true" />}
         </div>
         <label className={`inline-flex cursor-pointer items-center rounded-full bg-gold-soft px-3 py-1.5 text-xs font-semibold ${disabled || busy ? 'pointer-events-none opacity-60' : 'hover:bg-gold/60'}`}>
-          {busy ? 'Uploading…' : url ? 'Change photo' : 'Upload photo'}
+          {busy ? 'Uploading…' : url ? tr('Change photo') : tr('Upload photo')}
           <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pick} disabled={disabled || busy} />
         </label>
-        <span className="text-[10px] text-muted">JPEG, PNG or WebP, under 4 MB. Members see it in the Machine Guide.</span>
+        <span className="text-[10px] text-muted">{tr("JPEG, PNG or WebP, under 4 MB. Members see it in the Machine Guide.")}</span>
       </div>
       {error && <p role="alert" className="text-[11px] text-red-600">{error}</p>}
     </div>
@@ -154,7 +155,7 @@ export default function MachineForm({ mode, machine, categories, muscles, busy, 
           <MachinePhoto machineId={machine?.id} url={draft.imageUrl} disabled={locked}
             onUploaded={(url) => setDraft((current) => ({ ...current, imageUrl: url }))} />
         ) : (
-          <p className="text-[11px] text-muted sm:col-span-2 lg:col-span-3">You can add a photo after the machine is saved.</p>
+          <p className="text-[11px] text-muted sm:col-span-2 lg:col-span-3">{tr("You can add a photo after the machine is saved.")}</p>
         )}
         <AdminField id="machine-description" rule={{ kind: 'multiline', maxLength: limits.description }} label={fields.description} error={errorOf('description')} className="sm:col-span-2 lg:col-span-3">
           <textarea rows={2} value={draft.description} onChange={change('description')} placeholder={placeholders.description} disabled={locked} className={adminTextareaClass} />

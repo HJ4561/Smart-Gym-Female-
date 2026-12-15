@@ -14,6 +14,7 @@ import { useApiResource } from '../../hooks/useApiResource';
 import { usePlanCatalog } from '../../hooks/usePlanCatalog';
 import { getAdminPlans } from '../../api/adminPlans.api';
 import { adminPlansText } from '../../data/admin/plans';
+import { t as tr } from '../../i18n/translate';
 
 // Header of the page; the add button is only passed once the catalog state exists.
 function PlansHeader({ catalog }) {
@@ -66,7 +67,7 @@ export default function AdminPlansPage() {
   // Render a plain header while loading, and the full page once the data is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Membership plans" noindex />
+      <Seo title={tr("Membership plans")} noindex />
       {!data && <PlansHeader />}
       <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {data && <PlansLoaded data={data} />}

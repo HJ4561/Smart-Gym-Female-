@@ -10,6 +10,7 @@ import ListPagination from '../../components/admin-shared/ListPagination';
 import ReviewRow from '../../components/admin-reviews/ReviewRow';
 import { useAdminReviews } from '../../hooks/useAdminReviews';
 import { adminReviewsText } from '../../data/admin/reviews';
+import { t as tr } from '../../i18n/translate';
 
 // Reviews of courses and coaches: tabs for the two kinds with their numbers, the search with the status and rating filters behind the "Filters" button, the list with server pages and the removal of a review.
 export default function AdminReviewsPage() {
@@ -22,7 +23,7 @@ export default function AdminReviewsPage() {
   // Render the header, the toolbar and the list.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Reviews" noindex />
+      <Seo title={tr("Reviews")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-reviews-title" />
       <FilterToolbar
         leading={<AdminTabs label={tabs.label} tabs={tabItems} active={reviews.type} onChange={reviews.setType} />}

@@ -21,6 +21,7 @@ import { useMachineGuide } from '../../hooks/useMachineGuide';
 import { useRestTimer } from '../../hooks/useRestTimer';
 import { useActiveWorkout } from '../../hooks/useActiveWorkout';
 import { machineGuideText } from '../../data/member/machineGuide';
+import { t as tr } from '../../i18n/translate';
 
 // Content of the page once the catalogue is loaded; it owns the selection state shared by the player, the catalogue and the set logger.
 function MachineGuideContent({ machines, initialTag, initialMachine, activeWorkout }) {
@@ -89,7 +90,7 @@ export default function MemberMachineGuidePage() {
   // Render the header with the exercise count, then the content.
   return (
     <>
-      <Seo title="Machine Guide" noindex />
+      <Seo title={tr("Machine Guide")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description}>
           {data && (

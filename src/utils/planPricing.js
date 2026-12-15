@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n/translate';
 // Currency of every price returned by the backend.
 export const PLAN_CURRENCY = 'SAR';
 
@@ -32,5 +33,5 @@ export function describePeriod(months) {
 
 // Describe the longest single visit allowed by a plan; null means the visit length is unlimited.
 export function describeSessionLimit(minutes) {
-  return minutes === null || minutes === undefined ? 'Unlimited visit length' : `Visits up to ${minutes} minutes`;
+  return minutes === null || minutes === undefined ? tr('Unlimited visit length') : tr(`Visits up to ${minutes} minutes`);
 }

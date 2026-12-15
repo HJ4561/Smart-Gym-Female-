@@ -14,6 +14,7 @@ import { cn } from "../../utils/cn";
 import { homeTestimonials } from "../../data/home";
 import { useApiResource } from "../../hooks/useApiResource";
 import { apiGet } from "../../api/httpClient";
+import { t as tr } from '../../i18n/translate';
 
 // The newest approved reviews (4★+ with a comment) members left for a coach or course.
 const fetchLiveReviews = ({ signal } = {}) =>
@@ -71,8 +72,8 @@ export default function TestimonialsSection() {
     if (!r) return { ...story, key: `story-${i}` };
     return {
       key: `review-${i}`, name: r.name, quote: r.comment, rating: r.rating,
-      result: r.kind === "course" ? `Course: ${r.about}` : `Coach ${r.about}`,
-      meta: "Verified member review", image: null, imageAlt: `Review by ${r.name}`,
+      result: r.kind === "course" ? tr(`Course: ${r.about}`) : tr(`Coach ${r.about}`),
+      meta: tr("Verified member review"), image: null, imageAlt: tr(`Review by ${r.name}`),
     };
   });
   // Read the state and the interaction handlers from the carousel hook.

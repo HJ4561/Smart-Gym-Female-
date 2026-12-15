@@ -12,6 +12,7 @@ import { useDeskToday } from '../../hooks/useDeskToday';
 import { useDeskAccess } from '../../hooks/useDeskAccess';
 import { deskTodayText } from '../../data/desk/today';
 import { DESK_MODULES } from '../../constants/deskModules';
+import { t as tr } from '../../i18n/translate';
 
 // Home page of the front desk: the counters of the day for the ticked modules, a quick member search and shortcuts to the pages of the desk.
 export default function DeskHomePage() {
@@ -25,7 +26,7 @@ export default function DeskHomePage() {
   // Render the header, the counters, the member search and the shortcuts.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Front desk" noindex />
+      <Seo title={tr("Front desk")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="desk-home-title">
         <Button type="button" variant="light" size="sm" onClick={today.refresh} icon={<RefreshIcon aria-hidden="true" className="size-4" />}>
           {header.refreshLabel}

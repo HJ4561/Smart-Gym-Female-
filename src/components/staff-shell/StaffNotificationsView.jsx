@@ -13,6 +13,7 @@ import NotificationFeed from "../../components/member-notifications/Notification
 import { useMemberNotifications } from "../../hooks/useMemberNotifications";
 import { useNotificationFeed } from "../../hooks/useNotificationFeed";
 import { notificationsText } from "../../data/member/notifications";
+import { t as tr } from '../../i18n/translate';
 
 // Notification centre of a staff portal: reads the shared notifications and assembles the sections only.
 // "text" holds the header texts of the portal and "titleId" names the heading for assistive technology.
@@ -45,7 +46,7 @@ export default function StaffNotificationsView({ text, titleId }) {
   // Render the header, the summary, the toolbar and the feed.
   return (
     <>
-      <Seo title="Notifications" noindex />
+      <Seo title={tr("Notifications")} noindex />
       <div className="flex flex-col gap-2.5 sm:gap-3">
         <MemberPageHeader
           title={title}

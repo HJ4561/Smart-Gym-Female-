@@ -24,6 +24,7 @@ import {
 import { formatMoney } from "../../utils/formatMoney";
 import { weekdayNames } from "../../utils/buildTrainerModel";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Number of days ahead that a slot can be booked.
 const BOOKING_WINDOW_DAYS = 60;
@@ -184,7 +185,7 @@ export default function BookingPanel({ trainer }) {
                 label={dayGroupLabel}
               />
               <Input
-                id="booking-date" rule={{ kind: 'date', min: today, max: addDaysToDateText(today, BOOKING_WINDOW_DAYS), minMessage: 'A date in the past cannot be booked.', maxMessage: 'This date is too far ahead to book.' }}
+                id="booking-date" rule={{ kind: 'date', min: today, max: addDaysToDateText(today, BOOKING_WINDOW_DAYS), minMessage: tr('A date in the past cannot be booked.'), maxMessage: tr('This date is too far ahead to book.') }}
                 type="date"
                 label={otherDateLabel}
                 value={date}

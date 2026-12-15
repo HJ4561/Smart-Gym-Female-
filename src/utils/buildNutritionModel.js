@@ -2,11 +2,12 @@
 import { toNumber } from "./buildDashboardModel";
 import { GYM_TIME_ZONE } from "../constants/gymTime";
 import { buildCheckoutPath } from "../constants/routes";
+import { t as tr } from '../i18n/translate';
 
 // Name used when the backend sends a specialist without a readable name.
 const FALLBACK_NAME = "Specialist";
 // Name used when the backend sends a plan without a readable name.
-const FALLBACK_PLAN_NAME = "Nutrition plan";
+const FALLBACK_PLAN_NAME = tr("Nutrition plan");
 // Status of a plan that was requested and waits for its payment.
 const PENDING_PAYMENT_STATUS = "pending_payment";
 // Milliseconds in one minute, used to measure how long ago a meal was logged.
@@ -14,9 +15,9 @@ const MINUTE_MS = 60000;
 
 // Goals a member can choose when requesting a plan, in the order they are offered.
 export const GOALS = [
-  { value: "hypertrophy", label: "Muscle gain" },
-  { value: "fat_loss", label: "Fat loss" },
-  { value: "recomp", label: "Body recomposition" },
+  { value: "hypertrophy", label: tr("Muscle gain") },
+  { value: "fat_loss", label: tr("Fat loss") },
+  { value: "recomp", label: tr("Body recomposition") },
   { value: "maintenance", label: "Maintenance" },
   { value: "endurance", label: "Endurance" },
 ];

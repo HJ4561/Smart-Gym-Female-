@@ -2,6 +2,7 @@
 import { FaWhatsapp } from "react-icons/fa";
 // Import the central configuration that owns the WhatsApp link.
 import { siteConfig } from "../../config/siteConfig";
+import { t as tr } from '../../i18n/translate';
 
 // Round green button that opens a WhatsApp chat with the business number; three strong rings pulse outwards one after another to draw the visitor's attention.
 export default function WhatsAppButton() {
@@ -28,7 +29,7 @@ export default function WhatsAppButton() {
         href={siteConfig.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with SMARTGYM on WhatsApp"
+        aria-label={tr("Chat with SMARTGYM on WhatsApp")}
         className="relative grid size-12 place-items-center rounded-full bg-whatsapp text-white shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-charcoal motion-reduce:transition-none sm:size-14"
       >
         <FaWhatsapp aria-hidden="true" className="size-7 sm:size-8" />

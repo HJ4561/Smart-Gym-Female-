@@ -5,6 +5,7 @@ import { getPayable } from '../api/billing.api';
 import { createCheckout } from '../api/payments.api';
 import { getCheckoutErrorMessage } from '../utils/buildPaymentsModel';
 import { paymentsText } from '../data/member/payments';
+import { t as tr } from '../i18n/translate';
 
 // State of a closed panel.
 const IDLE_STATE = { phase: 'idle', target: null, payable: null, intent: null, errorMessage: '' };
@@ -148,7 +149,7 @@ export function useCheckout({ onPaid, lockerEnabled = false } = {}) {
       });
       // Ignore the answer when the panel was closed or replaced in the meantime.
       if (sessionRef.current !== session) return;
-      if (!intent) throw new Error('Empty checkout answer');
+      if (!intent) throw new Error(tr('Empty checkout answer'));
       if (intent.status === 'paid') {
         // Locker credit payments, and cards that settle at once, finish here.
         setState((current) => ({ ...current, phase: 'paid', intent }));

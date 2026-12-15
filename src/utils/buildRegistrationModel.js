@@ -2,6 +2,7 @@
 import { toNumber } from './buildDashboardModel';
 import { toFailureTexts } from './buildMemberModel';
 import { toReceiptUrl } from './buildPaymentsModel';
+import { t as tr } from '../i18n/translate';
 
 // Tell whether a value is a plain object (not null and not a list).
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -29,7 +30,7 @@ export function buildRegistration(raw, planNames = {}) {
     age: asAmount(source.age),
     gender: asText(source.gender),
     photoUrl: asText(source.photo_url),
-    planName: hasPlan ? planNames[planId] ?? `Plan ${planId}` : '',
+    planName: hasPlan ? planNames[planId] ?? tr(`Plan ${planId}`) : '',
     status: asText(source.status) || 'pending',
     amount: asAmount(source.payment_amount),
     receiptUrl: toReceiptUrl(source.receipt_url),

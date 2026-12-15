@@ -14,6 +14,7 @@ import PaymentStep from "../components/join/PaymentStep";
 import { useJoinFlow } from "../hooks/useJoinFlow";
 import { sanitizeInput } from "../utils/fieldRules";
 import { joinHero } from "../data/join";
+import { t as tr } from '../i18n/translate';
 
 // Read a positive whole number from the address, or return the fallback.
 function readPositiveInt(value, fallback) {
@@ -36,8 +37,8 @@ export default function JoinPage() {
   return (
     <>
       <Seo
-        title="Join"
-        description="Join SMARTGYM online: enter your details, take a live selfie, choose a plan and pay securely with Mada, Visa, Mastercard or STC Pay."
+        title={tr("Join")}
+        description={tr("Join SMARTGYM online: enter your details, take a live selfie, choose a plan and pay securely with Mada, Visa, Mastercard or STC Pay.")}
       />
       <PageHero
         tag={joinHero.tag}
@@ -49,7 +50,7 @@ export default function JoinPage() {
         image={joinHero.image}
         imageAlt={joinHero.imageAlt}
       />
-      <section data-guide="join" aria-label="Membership signup" className="py-6 md:py-8">
+      <section data-guide="join" aria-label={tr("Membership signup")} className="py-6 md:py-8">
         <Container className="max-w-2xl">
           <JoinStepper current={flow.step} />
           <div className="rounded-3xl bg-white p-4 shadow-card sm:p-6">

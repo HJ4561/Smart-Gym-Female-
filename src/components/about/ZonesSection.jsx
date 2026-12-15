@@ -12,6 +12,7 @@ import AsyncState from '../ui/AsyncState';
 // Import the data hook and the page content.
 import { useFacilities } from '../../hooks/useFacilities';
 import { facilitiesZones } from '../../data/facilities';
+import { t as tr } from '../../i18n/translate';
 
 // Grid of studio facilities. The facilities of the website collection are shown when there are any;
 // otherwise the curated zones of the studio are shown and can be filtered by category.
@@ -49,7 +50,7 @@ export default function ZonesSection() {
           </div>
           {/* The category filter only applies to the curated zones. */}
           {!showLive && (
-            <Reveal from="right" delay={0.15} role="group" aria-label="Filter zones" className="flex flex-wrap gap-1.5">
+            <Reveal from="right" delay={0.15} role="group" aria-label={tr("Filter zones")} className="flex flex-wrap gap-1.5">
               {facilitiesZones.filters.map((item) => (
                 <FilterChip key={item.id} active={filter === item.id} onClick={() => setFilter(item.id)}>
                   {item.label}

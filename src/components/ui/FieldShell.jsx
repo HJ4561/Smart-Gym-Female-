@@ -1,5 +1,6 @@
 // Import the class merging helper.
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Shared wrapper that renders a label, the control and an accessible error message.
 export default function FieldShell({
@@ -20,7 +21,7 @@ export default function FieldShell({
           {label}
           {/* Mark optional fields so visitors know they can skip them. */}
           {optional && (
-            <span className="ml-1 font-normal text-muted">(Optional)</span>
+            <span className="ms-1 font-normal text-muted">{tr("(Optional)")}</span>
           )}
         </label>
       )}

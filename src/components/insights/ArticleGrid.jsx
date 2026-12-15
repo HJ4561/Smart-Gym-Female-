@@ -10,6 +10,7 @@ import ArticleToolbar from "./ArticleToolbar";
 import ArticleCard from "./ArticleCard";
 // Import data.
 import { insightsGrid } from "../../data/insights";
+import { t as tr } from '../../i18n/translate';
 
 // Section with the heading, the toolbar directly above the cards, the article cards and a "Load more" button.
 export default function ArticleGrid({ filters, loading = false }) {
@@ -41,7 +42,7 @@ export default function ArticleGrid({ filters, loading = false }) {
             aria-live="polite"
             className="text-[11px] text-muted"
           >
-            Showing {filters.shown} of {filters.total} articles
+            {tr(`Showing ${filters.shown} of ${filters.total} articles`)}
           </Reveal>
         </div>
 
@@ -79,7 +80,7 @@ export default function ArticleGrid({ filters, loading = false }) {
               onClick={filters.loadMore}
               icon={<MdExpandMore aria-hidden="true" />}
             >
-              Load More Articles
+              {tr("Load More Articles")}
             </Button>
           </div>
         )}

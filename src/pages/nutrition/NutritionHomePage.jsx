@@ -8,6 +8,7 @@ import NutritionCounters from '../../components/nutrition-portal/NutritionCounte
 import ReviewPlansPanel from '../../components/nutrition-portal/ReviewPlansPanel';
 import { useNutritionToday } from '../../hooks/useNutritionToday';
 import { nutritionTodayText } from '../../data/nutritionPortal/today';
+import { t as tr } from '../../i18n/translate';
 
 // Home page of the nutrition portal: the counters of the clients and the plans that wait for review.
 export default function NutritionHomePage() {
@@ -20,7 +21,7 @@ export default function NutritionHomePage() {
   // Render the header, the counters and the plans.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Nutrition" noindex />
+      <Seo title={tr("Nutrition")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="nutrition-home-title">
         <Button type="button" variant="light" size="sm" onClick={today.refresh} icon={<RefreshIcon aria-hidden="true" className="size-4" />}>
           {header.refreshLabel}

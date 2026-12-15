@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { MdClose } from 'react-icons/md';
 // Import the class merging helper.
 import { cn } from '../../utils/cn';
+import { t as tr } from '../../i18n/translate';
 
 // Duration of the closing animation in milliseconds; it matches the closing keyframes in the global stylesheet.
 const CLOSE_DURATION_MS = 180;
@@ -144,7 +145,7 @@ export default function Modal({ title, description, onClose, locked = false, siz
             type="button"
             onClick={requestClose}
             disabled={locked}
-            aria-label="Close"
+            aria-label={tr("Close")}
             className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-charcoal shadow-card transition-all duration-200 hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-60"
           >
             <MdClose aria-hidden="true" className="size-4" />

@@ -15,6 +15,7 @@ import QrPrintSheet from '../../components/admin-machines/QrPrintSheet';
 // Import the hook and the texts.
 import { useMachineInventory } from '../../hooks/useMachineInventory';
 import { adminMachinesText } from '../../data/admin/machines';
+import { t as tr } from '../../i18n/translate';
 
 // Register of the gym machines: statistics, search and filters, the machine form, QR tag management and printable QR labels.
 export default function AdminMachinesQrPage() {
@@ -28,7 +29,7 @@ export default function AdminMachinesQrPage() {
   return (
     <>
       <div className="flex flex-col gap-2.5 sm:gap-3 print:hidden">
-        <Seo title="Machines & QR" noindex />
+        <Seo title={tr("Machines & QR")} noindex />
         <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-machines-title">
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="light" size="sm" onClick={inventory.printAll} icon={<PrintIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">

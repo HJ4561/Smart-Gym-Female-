@@ -1301,3 +1301,19 @@
     animation: none;
   }
 }
+
+/* Arabic: an Arabic typeface (Times New Roman has no proper Arabic shapes) and no letter spacing, which
+   breaks the joined Arabic letters. The page direction (rtl) is set in src/i18n/boot.js. */
+html[lang='ar'] body,
+html[lang='ar'] button,
+html[lang='ar'] input,
+html[lang='ar'] select,
+html[lang='ar'] textarea {
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+}
+html[lang='ar'] * {
+  letter-spacing: normal !important;
+}
+html[lang='ar'] .font-display {
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+}

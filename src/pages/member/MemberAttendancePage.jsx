@@ -17,6 +17,7 @@ import { useAttendanceCheckOut } from "../../hooks/useAttendanceCheckOut";
 import { attendanceText } from "../../data/member/attendance";
 import { formatClock } from "../../utils/buildAttendanceModel";
 import { MEMBER_ROUTES } from "../../constants/routes";
+import { t as tr } from '../../i18n/translate';
 
 // Shared look of the pill in the header.
 const pillClass =
@@ -34,7 +35,7 @@ export default function MemberAttendancePage() {
   // Render the header with the state of the visit, then the sections.
   return (
     <>
-      <Seo title="Attendance" noindex />
+      <Seo title={tr("Attendance")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader
           title={header.title}

@@ -1,4 +1,6 @@
 // Import React strict mode and the DOM renderer.
+// Language first: it sets the page direction and turns the text modules into Arabic before anything reads them.
+import './i18n/boot';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Import the global stylesheet with the Tailwind theme.

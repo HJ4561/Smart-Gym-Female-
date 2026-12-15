@@ -3,6 +3,7 @@ import { MdRefresh } from 'react-icons/md';
 // Import shared pieces.
 import Spinner from './Spinner';
 import Button from './Button';
+import { t as tr } from '../../i18n/translate';
 
 // Render the right placeholder while data is loading, when a request failed or when the list is empty; otherwise render the children.
 export default function AsyncState({
@@ -16,8 +17,8 @@ export default function AsyncState({
   onRetry,
   // Texts shown for each state.
   loadingLabel = 'Loading...',
-  errorMessage = 'We could not load this content right now.',
-  emptyMessage = 'Nothing to show yet.',
+  errorMessage = tr('We could not load this content right now.'),
+  emptyMessage = tr('Nothing to show yet.'),
   // Content rendered when data is available.
   children,
 }) {
@@ -45,7 +46,7 @@ export default function AsyncState({
         <p className="text-xs text-muted">{errorMessage}</p>
         {onRetry && (
           <Button type="button" size="sm" variant="dark" onClick={onRetry} icon={<MdRefresh aria-hidden="true" />}>
-            Try again
+            {tr("Try again")}
           </Button>
         )}
       </div>

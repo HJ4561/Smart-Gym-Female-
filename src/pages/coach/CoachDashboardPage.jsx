@@ -13,6 +13,7 @@ import EarningsCard from '../../components/coach-dashboard/EarningsCard';
 import { useCoachDashboard } from '../../hooks/useCoachDashboard';
 import { coachDashboardText } from '../../data/coach/dashboard';
 import { COACH_ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // Overview of the coach: six number tiles, the next sessions, today's classes, the new students and the earnings of the last 30 days; the page only reads.
 export default function CoachDashboardPage() {
@@ -26,7 +27,7 @@ export default function CoachDashboardPage() {
   // Render the header at once, then the sections once the dashboard is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Dashboard" noindex />
+      <Seo title={tr("Dashboard")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={description} titleId="coach-dashboard-title">
         <Button to={`${COACH_ROUTES.COURSES}?new=1`} size="sm">
           {header.newCourseLabel}

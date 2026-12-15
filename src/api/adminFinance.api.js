@@ -2,6 +2,7 @@
 import { ApiError, apiDownload, apiGet, apiPostJson } from './httpClient';
 import { buildFinanceSummary, buildMonths, buildStreams, buildTopMembers, buildTransaction, buildTransactionDetail, buildTransactionPage } from '../utils/buildFinanceModel';
 import { downloadBlob } from '../utils/downloadBlob';
+import { t as tr } from '../i18n/translate';
 
 // Turn the failure of an optional request into null, so the rest of the page stays on screen; a cancelled request is always passed on.
 function optional(request) {
@@ -52,7 +53,7 @@ export async function getAdminTransaction({ id, reference }, { signal } = {}) {
     if (error?.name === 'AbortError' || !id || !reference || id === reference) throw error;
     raw = await readTransaction(reference, signal);
   }
-  if (buildTransaction(raw) === null) throw new ApiError({ status: 404, detail: 'The transaction could not be found.' });
+  if (buildTransaction(raw) === null) throw new ApiError({ status: 404, detail: tr('The transaction could not be found.') });
   return buildTransactionDetail(raw);
 }
 

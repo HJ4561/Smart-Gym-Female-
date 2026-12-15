@@ -11,6 +11,7 @@ import { RosterContent } from './ClassRoster';
 import { adminClassesText } from '../../data/admin/classes';
 import { adminSharedText } from '../../data/admin/adminShared';
 import { CLASS_FIELD_KEYS, buildClassDraft, describeClassSlot, parseClassDraft } from '../../utils/buildAdminClassModel';
+import { t as tr } from '../../i18n/translate';
 
 // Make sure the value that is selected is also an option, so a value that is not in the list yet is still shown.
 const withCurrent = (options, current, label) => (current && !options.some((option) => option.value === current) ? [{ value: current, label: label || current }, ...options] : options);
@@ -123,7 +124,7 @@ export default function ClassForm({ mode, item, prefill, categoryOptions, levelO
         <AdminField id="class-starts-on" rule="date" label={text.fields.startsOn} hint={text.hints.startsOn} error={errorOf('startsOn')}>
           <input type="date" value={draft.startsOn} onChange={change('startsOn')} disabled={busy} className={adminControlClass} />
         </AdminField>
-        <AdminField id="class-ends-on" rule={{ kind: 'date', min: draft.startsOn || undefined, minMessage: 'The end date cannot be before the start date.' }} label={text.fields.endsOn} hint={text.hints.endsOn} required={!isEdit || Boolean(item?.isPaid)} error={errorOf('endsOn')}>
+        <AdminField id="class-ends-on" rule={{ kind: 'date', min: draft.startsOn || undefined, minMessage: tr('The end date cannot be before the start date.') }} label={text.fields.endsOn} hint={text.hints.endsOn} required={!isEdit || Boolean(item?.isPaid)} error={errorOf('endsOn')}>
           <input type="date" value={draft.endsOn} onChange={change('endsOn')} disabled={busy} className={adminControlClass} />
         </AdminField>
         <AdminField id="class-description" rule={{ kind: 'multiline', maxLength: text.limits.description }} label={text.fields.description} error={errorOf('description')} className="sm:col-span-2 lg:col-span-3">

@@ -12,6 +12,7 @@ import BulkForm from '../../components/admin-members/BulkForm';
 // Import hooks and texts.
 import { useMemberDirectory } from '../../hooks/useMemberDirectory';
 import { adminMembersText } from '../../data/admin/members';
+import { t as tr } from '../../i18n/translate';
 
 // Searchable and filterable directory of every member, with actions for single members and for a selection.
 export default function AdminMembersPage() {
@@ -25,7 +26,7 @@ export default function AdminMembersPage() {
   // Render the header, the toolbar, the result of the last action and the table.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Members" noindex />
+      <Seo title={tr("Members")} noindex />
       <MemberPageHeader title={header.title} description={header.description} titleId="admin-members-title">
         <div className="flex flex-wrap items-center gap-2">
           {stats && <StatusPill tone="neutral" className="normal-case tracking-normal">{`${stats.total} ${header.totalSuffix}`}</StatusPill>}

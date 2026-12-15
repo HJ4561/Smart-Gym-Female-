@@ -4,6 +4,7 @@ import ClassTile from "./ClassTile";
 import { adminClassesText } from "../../data/admin/classes";
 import { formatSlot } from "../../utils/formatSlot";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Empty cell that adds a class at its day and time.
 function AddCell({ dayIndex, time, onAdd }) {

@@ -5,28 +5,29 @@ import { cn } from "../../utils/cn";
 import { ANCHORS } from "../../constants/routes";
 // Import the shared table styles.
 import { tableRowClass } from '../../constants/tableStyles';
+import { t as tr_ } from '../../i18n/translate';
 
 // Translate the remaining capacity into a readable label and a colour style.
 function getSpotsInfo(spots) {
   // A class without spots is full and offers the waitlist.
   if (spots === 0)
     return {
-      label: "Full • Waitlist",
+      label: tr_("Full • Waitlist"),
       style: "bg-amber-50 text-amber-800",
-      action: "Join Waitlist",
+      action: tr_("Join Waitlist"),
     };
   // Three spots or fewer are shown as urgent.
   if (spots <= 3)
     return {
-      label: spots === 1 ? "1 spot left!" : `${spots} spots left`,
+      label: spots === 1 ? tr_("1 spot left!") : tr_(`${spots} spots left`),
       style: "bg-red-50 text-red-700",
-      action: "Book Class",
+      action: tr_("Book Class"),
     };
   // Everything else is comfortably available.
   return {
-    label: `${spots} spots left`,
+    label: tr_(`${spots} spots left`),
     style: "bg-emerald-50 text-emerald-700",
-    action: "Book Class",
+    action: tr_("Book Class"),
   };
 }
 

@@ -14,6 +14,7 @@ import { tableHeadRowClass } from '../../constants/tableStyles';
 import { cn } from '../../utils/cn';
 // Import the texts of the section.
 import { membershipComparison as comparison, plansStates } from '../../data/membership';
+import { t as tr_ } from '../../i18n/translate';
 
 // Collect every feature name of every plan once, keeping the order in which they first appear.
 function collectFeatures(plans) {
@@ -44,7 +45,7 @@ export default function ComparisonTable() {
         >
           <Reveal className="overflow-x-auto rounded-3xl bg-white shadow-card">
             <table className="w-full min-w-[600px] text-left">
-              <caption className="sr-only">Comparison of membership plans</caption>
+              <caption className="sr-only">{tr_("Comparison of membership plans")}</caption>
               <thead>
                 <tr className={tableHeadRowClass}>
                   <th scope="col" className="rounded-l-md py-1.5 pl-3 pr-2">{comparison.featureColumnLabel}</th>
@@ -68,9 +69,9 @@ export default function ComparisonTable() {
                     {plans.map((plan, index) => (
                       <td key={plan.id} className={cn('px-3 py-1.5 text-center text-muted', index === featuredIndex && 'bg-gold-soft/50')}>
                         {plan.features.includes(feature) ? (
-                          <MdCheckCircle aria-label="Included" className="mx-auto size-3.5 text-gold-deep" />
+                          <MdCheckCircle aria-label={tr_("Included")} className="mx-auto size-3.5 text-gold-deep" />
                         ) : (
-                          <span aria-label="Not included">—</span>
+                          <span aria-label={tr_("Not included")}>—</span>
                         )}
                       </td>
                     ))}

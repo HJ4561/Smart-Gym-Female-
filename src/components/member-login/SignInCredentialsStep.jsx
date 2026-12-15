@@ -11,6 +11,7 @@ import FormAlert from '../ui/FormAlert';
 // Import texts and constants.
 import { memberLoginText } from '../../data/member/login';
 import { buildJoinPath, MEMBER_ROUTES } from '../../constants/routes';
+import { t as tr } from '../../i18n/translate';
 
 // First step of the sign-in card: the email and password fields, the link to the password reset and the sign-in button.
 // "login" is the result of the sign-in hook; "focusEmail" moves the focus to the email field when the person returns to this step.
@@ -29,23 +30,23 @@ export default function SignInCredentialsStep({ login, focusEmail = false }) {
         <Input
           id="member-email"
           rule="email"
-          label="Email Address"
+          label={tr("Email Address")}
           icon={MdMail}
           type="email"
           autoComplete="email"
           autoFocus={focusEmail}
-          placeholder="ayesha@example.com"
+          placeholder={tr("ayesha@example.com")}
           error={errors.email?.message}
           {...register('email')}
         />
         <Input
           id="member-password"
           rule="password"
-          label="Password"
+          label={tr("Password")}
           icon={MdLock}
           type={showPassword ? 'text' : 'password'}
           autoComplete="current-password"
-          placeholder="Your password"
+          placeholder={tr("Your password")}
           error={errors.password?.message}
           {...register('password')}
         />

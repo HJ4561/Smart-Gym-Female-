@@ -12,6 +12,7 @@ import ListItemForm from '../../components/admin-website-lists/ListItemForm';
 // Import the hook and the texts.
 import { useFacilityBoard } from '../../hooks/useFacilityBoard';
 import { adminFacilitiesText } from '../../data/admin/facilities';
+import { t as tr } from '../../i18n/translate';
 
 // Facilities of the public directory: add-on prices, capacities, live status and the website and booking switches, plus the details and photo of every facility.
 export default function AdminFacilitiesPage() {
@@ -25,7 +26,7 @@ export default function AdminFacilitiesPage() {
   // Render the header with the add button, then the statistics, the toolbar and the cards once the board is loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Facilities" noindex />
+      <Seo title={tr("Facilities")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-facilities-title">
         <Button type="button" size="sm" disabled={board.openingId !== null} onClick={board.openAdd} icon={<AddIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide">
           {header.addLabel}

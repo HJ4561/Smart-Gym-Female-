@@ -6,11 +6,12 @@ import { adminControlClass } from './AdminField';
 // Import the icon of the compact remove button and the class merging helper.
 import { MdClose } from 'react-icons/md';
 import { cn } from '../../utils/cn';
+import { t as tr } from '../../i18n/translate';
 
 // Message shown when only one of the two times is filled in.
-const INCOMPLETE_MESSAGE = 'Enter both a start time and an end time.';
+const INCOMPLETE_MESSAGE = tr('Enter both a start time and an end time.');
 // Message shown when the window ends at or before its start.
-const ORDER_MESSAGE = 'The end time must be after the start time.';
+const ORDER_MESSAGE = tr('The end time must be after the start time.');
 
 // Check one window; an empty window is valid because the owner of the form decides whether it may be left empty.
 function checkWindow(start, end) {
@@ -48,7 +49,7 @@ export default function TimeWindowRow({ dayLabel, windowNumber, window, disabled
           onChange={(event) => onChange('start', event.target.value)}
           onBlur={handleBlur(false)}
           disabled={disabled}
-          aria-label={`${dayLabel} window ${windowNumber} ${startLabel}`}
+          aria-label={tr(`${dayLabel} window ${windowNumber} ${startLabel}`)}
           aria-invalid={message ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={timeClass}
@@ -60,7 +61,7 @@ export default function TimeWindowRow({ dayLabel, windowNumber, window, disabled
           onChange={(event) => onChange('end', event.target.value)}
           onBlur={handleBlur(true)}
           disabled={disabled}
-          aria-label={`${dayLabel} window ${windowNumber} ${endLabel}`}
+          aria-label={tr(`${dayLabel} window ${windowNumber} ${endLabel}`)}
           aria-invalid={message ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={timeClass}

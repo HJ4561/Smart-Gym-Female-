@@ -11,6 +11,7 @@ import { servicesSchedule } from "../../data/services";
 // Import the shared table styles.
 import { tableHeadRowClass } from '../../constants/tableStyles';
 import { cn } from '../../utils/cn';
+import { t as tr_ } from '../../i18n/translate';
 
 // Interactive weekly timetable filtered by day and time of day.
 export default function WeeklySchedule() {
@@ -52,7 +53,7 @@ export default function WeeklySchedule() {
           <Reveal
             from="left"
             role="group"
-            aria-label="Choose a day"
+            aria-label={tr_("Choose a day")}
             className="scrollbar-none flex gap-1 overflow-x-auto"
           >
             {servicesSchedule.days.map((item) => (
@@ -71,7 +72,7 @@ export default function WeeklySchedule() {
             from="right"
             delay={0.15}
             role="group"
-            aria-label="Choose a time of day"
+            aria-label={tr_("Choose a time of day")}
             className="scrollbar-none flex gap-1 overflow-x-auto"
           >
             {servicesSchedule.periods.map((item) => (
@@ -104,7 +105,7 @@ export default function WeeklySchedule() {
                 {/* Table layout for tablets and desktops. */}
                 <div className="hidden overflow-x-auto md:block">
                   <table className="w-full text-left">
-                    <caption className="sr-only">Weekly class schedule</caption>
+                    <caption className="sr-only">{tr_("Weekly class schedule")}</caption>
                     <thead>
                       <tr className={tableHeadRowClass}>
                         {servicesSchedule.columns.map((column, index, all) => (

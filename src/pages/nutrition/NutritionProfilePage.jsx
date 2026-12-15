@@ -8,6 +8,7 @@ import SecurityCard from '../../components/member-profile/SecurityCard';
 import ProfileForm from '../../components/nutrition-portal/ProfileForm';
 import { useNutritionProfile } from '../../hooks/useNutritionProfile';
 import { nutritionProfileText } from '../../data/nutritionPortal/profile';
+import { t as tr } from '../../i18n/translate';
 
 // Profile & Security of the nutrition portal: the public profile that members read, and the two-step verification card.
 export default function NutritionProfilePage() {
@@ -20,7 +21,7 @@ export default function NutritionProfilePage() {
   // Render the header, the notices, the form and the security card.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Profile & Security" noindex />
+      <Seo title={tr("Profile & Security")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="nutrition-profile-title" />
       <FormAlert status={page.notice.status} message={page.notice.message} />
       <FormAlert status={page.acceptingMutation.error ? 'error' : 'idle'} message={page.acceptingMutation.error} />

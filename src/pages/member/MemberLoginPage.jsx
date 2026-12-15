@@ -11,6 +11,8 @@ import { useAuthSession } from '../../hooks/useAuthSession';
 import { memberLoginText } from '../../data/member/login';
 import { resolvePostLoginRoute } from '../../utils/getHomeRoute';
 import { ROUTES } from '../../constants/routes';
+import LangSwitch from '../../components/ui/LangSwitch';
+import { t as tr } from '../../i18n/translate';
 
 // Shared sign-in page for members, coaches and administrators: a centred card on the brand background, outside the dashboard shell.
 export default function MemberLoginPage() {
@@ -25,9 +27,10 @@ export default function MemberLoginPage() {
   // Render the logo, the form card and the link back to the website.
   return (
     <>
-      <Seo title="Login" description="Sign in to your SMARTGYM account." noindex />
+      <Seo title={tr("Login")} description={tr("Sign in to your SMARTGYM account.")} noindex />
       <main className="grid min-h-screen place-items-center px-4 py-8">
         <div className="flex w-full max-w-sm flex-col items-center gap-4">
+          <LangSwitch />
           <Reveal from="down" distance={40} duration={0.6}>
             <BrandLogo />
           </Reveal>

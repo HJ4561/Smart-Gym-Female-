@@ -1,10 +1,11 @@
 // Import the form options so the request carries the codes and readable labels the backend expects.
 import { contactForm } from "../data/contact";
+import { t as tr } from '../i18n/translate';
 
 // Language of the visitor facing text of the website.
 const CONTACT_LANGUAGE = "en";
 // Text sent in place of the visitor message when the optional notes field was left empty.
-const EMPTY_MESSAGE_TEXT = "No additional notes";
+const EMPTY_MESSAGE_TEXT = tr("No additional notes");
 
 // Find the readable label of a selected option; fall back to the raw value when the option is unknown.
 function getOptionLabel(options, value) {
@@ -30,7 +31,7 @@ export function buildContactPayload(values) {
     // Readable label of the sub-topic chosen within that department.
     subtopic: getOptionLabel(topic?.subtopics ?? [], values.subtopic),
     // Two paragraphs: the preferred time of day first, then the notes of the visitor.
-    message: `Preferred time: ${getOptionLabel(contactForm.times, values.preferredTime)}\n\n${notes}`,
+    message: tr(`Preferred time: ${getOptionLabel(contactForm.times, values.preferredTime)}\n\n${notes}`),
     // Language of the visitor.
     lang: CONTACT_LANGUAGE,
   };

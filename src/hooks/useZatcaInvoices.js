@@ -7,6 +7,7 @@ import { downloadBlob } from '../utils/downloadBlob';
 import { useActionNotice } from './useActionNotice';
 import { useDebouncedValue } from './useDebouncedValue';
 import { useRefreshableResource } from './useRefreshableResource';
+import { t as tr } from '../i18n/translate';
 
 // Delay in milliseconds between the last key press in the search box and the request.
 const SEARCH_DELAY = 300;
@@ -76,7 +77,7 @@ export function useZatcaInvoices({ initialStatus = '' } = {}) {
     async (document, { cleared = false } = {}) => {
       try {
         const { blob, filename } = await downloadZatcaXml(document.id, { cleared });
-        downloadBlob(filename || `${document.number || document.id}${cleared ? '-cleared' : ''}.xml`, blob);
+        downloadBlob(filename || tr(`${document.number || document.id}${cleared ? '-cleared' : ''}.xml`), blob);
       } catch (failure) {
         if (failure?.name === 'AbortError') return;
         show('error', failure?.detail || adminZatcaText.invoices.notices.downloadFailed);

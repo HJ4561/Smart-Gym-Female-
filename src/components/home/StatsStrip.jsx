@@ -6,6 +6,7 @@ import Reveal from "../ui/Reveal";
 import { useInViewOnce } from "../../hooks/useInViewOnce";
 // Import data.
 import { homeStats } from "../../data/home";
+import { t as tr } from '../../i18n/translate';
 
 // Compact band with the four headline statistics, placed directly below the hero so it appears when the visitor starts to scroll.
 export default function StatsStrip() {
@@ -16,7 +17,7 @@ export default function StatsStrip() {
   return (
     <section
       data-guide="stats"
-      aria-label="SMARTGYM at a glance"
+      aria-label={tr("SMARTGYM at a glance")}
       className="bg-charcoal pb-6 pt-2 sm:pb-8"
     >
       <Container>

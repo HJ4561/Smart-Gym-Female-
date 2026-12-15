@@ -14,6 +14,7 @@ import { useMemberNotifications } from "../../hooks/useMemberNotifications";
 import { useNotificationFeed } from "../../hooks/useNotificationFeed";
 import { adminLayoutText } from "../../data/admin/layout";
 import { notificationsText } from "../../data/member/notifications";
+import { t as tr } from '../../i18n/translate';
 
 // Notification centre of the admin area: reads the shared notifications and assembles the sections only.
 export default function AdminNotificationsPage() {
@@ -45,7 +46,7 @@ export default function AdminNotificationsPage() {
   // Render the header, the summary, the toolbar and the feed.
   return (
     <>
-      <Seo title="Notifications" noindex />
+      <Seo title={tr("Notifications")} noindex />
       <div className="flex flex-col gap-2.5 sm:gap-3">
         <MemberPageHeader
           title={title}

@@ -19,6 +19,7 @@ import { useActionNotice } from '../../hooks/useActionNotice';
 import { COACH_COURSE_LEVELS, COACH_COURSE_TABS, describeCoachCourseSave } from '../../utils/buildCoachCourseModel';
 import { buildCoachCoursePath } from '../../constants/routes';
 import { coachCoursesText } from '../../data/coach/courses';
+import { t as tr } from '../../i18n/translate';
 
 // Courses of the coach: the tabs, the cards and the editor that opens from the "+ New course" button or from the address "?new=1".
 export default function CoachCoursesPage() {
@@ -60,7 +61,7 @@ export default function CoachCoursesPage() {
   // Render the header, the tabs, the notice and the cards.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="My Courses" noindex />
+      <Seo title={tr("My Courses")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-courses-title">
         <Button type="button" size="sm" onClick={() => setEditing(true)}>
           {header.newLabel}

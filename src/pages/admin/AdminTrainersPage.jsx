@@ -17,6 +17,7 @@ import CoursesPanel from '../../components/admin-courses/CoursesPanel';
 // Import the hook and the texts.
 import { useTrainerDirectory } from '../../hooks/useTrainerDirectory';
 import { adminTrainersText } from '../../data/admin/trainers';
+import { t as tr } from '../../i18n/translate';
 
 // Trainers and courses: the trainer statistics, list and form, and a tab for the course catalogue.
 export default function AdminTrainersPage() {
@@ -38,7 +39,7 @@ export default function AdminTrainersPage() {
   // Render the header, the tabs and the panel of the selected tab.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Trainers & Courses" noindex />
+      <Seo title={tr("Trainers & Courses")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-trainers-title">
         <Button to={header.hoursTo} variant="light" size="sm" icon={<HoursIcon aria-hidden="true" className="size-4" />} className="uppercase tracking-wide shadow-card">
           {header.hoursLabel}

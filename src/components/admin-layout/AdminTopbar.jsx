@@ -8,6 +8,7 @@ import AdminUserMenu from "./AdminUserMenu";
 import { useAuthSession } from "../../hooks/useAuthSession";
 import { adminLayoutText } from "../../data/admin/layout";
 import { topbarButtonClass } from "../../constants/topbarStyles";
+import LangSwitch from '../ui/LangSwitch';
 
 // Shared look of the white pills in the top bar.
 const chipClass =
@@ -53,6 +54,7 @@ export default function AdminTopbar({ onMenuClick, menuOpen, shell }) {
         {/* Search, notification dropdown and the account dropdown. */}
         <div className="flex items-center gap-2 sm:gap-3">
           <AdminSearchBox />
+          <LangSwitch />
           <AdminNotificationsMenu
             alertTotal={shell?.unreadAlerts ?? 0}
             alerts={shell?.alertItems ?? []}

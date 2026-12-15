@@ -1,5 +1,6 @@
 // Import the number converter shared by the data builders.
 import { toNumber } from './buildDashboardModel';
+import { t as tr } from '../i18n/translate';
 
 // Read a plain object, or an empty object for anything else, so every field access below is safe.
 const asObject = (raw) => (raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw : {});
@@ -45,7 +46,7 @@ export function buildReportRecord(raw) {
 
 // Build the name of a downloaded file; only letters, digits and underscores are kept in the key.
 export function buildReportFileName(key, start, end) {
-  return `${asText(key).replace(/[^A-Za-z0-9_]/g, '_')}_${start}_to_${end}.csv`;
+  return tr(`${asText(key).replace(/[^A-Za-z0-9_]/g, '_')}_${start}_to_${end}.csv`);
 }
 
 // Pick the message to show for a failed request: the first field message, else the detail sentence, else the fallback.

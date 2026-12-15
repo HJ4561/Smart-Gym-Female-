@@ -26,6 +26,7 @@ import { useMembershipPage } from "../../hooks/useMembershipPage";
 import { syncMemberProfile } from "../../hooks/useMemberProfileSync";
 import { paymentsText } from "../../data/member/payments";
 import { membershipText } from "../../data/member/membership";
+import { t as tr } from '../../i18n/translate';
 
 // Content of the page once the billing data is loaded: the tiles, the checkout panel while a payment is active and two views behind tabs.
 // The billing view holds the payment methods, the locker credit, the transactions, the invoices and the companies; the active companies feed the invoice choice of the checkout panel.
@@ -196,7 +197,7 @@ export default function MemberPaymentsPage() {
   // Render the header with the counts of the summary, then the content.
   return (
     <>
-      <Seo title="Payments" noindex />
+      <Seo title={tr("Payments")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <MemberPageHeader
           title={header.title}

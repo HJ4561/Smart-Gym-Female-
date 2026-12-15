@@ -12,6 +12,7 @@ import MessageDetail from '../../components/admin-inbox/MessageDetail';
 // Import the hook and texts.
 import { useWebsiteInbox } from '../../hooks/useWebsiteInbox';
 import { adminInboxText } from '../../data/admin/inbox';
+import { t as tr } from '../../i18n/translate';
 
 // Messages from the contact form of the public website: read, reply, archive and delete every message.
 export default function AdminInboxPage() {
@@ -24,7 +25,7 @@ export default function AdminInboxPage() {
   // Render the header, then the statistics, the toolbar and the list next to the detail.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Website inbox" noindex />
+      <Seo title={tr("Website inbox")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="admin-inbox-title" className="print:hidden">
         <Button type="button" variant="light" size="sm" onClick={inbox.refresh} icon={<RefreshIcon aria-hidden="true" className="size-4" />}>
           {header.refreshLabel}

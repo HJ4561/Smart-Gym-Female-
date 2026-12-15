@@ -19,6 +19,7 @@ import FormAlert from "../ui/FormAlert";
 import { useContactForm } from "../../hooks/useContactForm";
 import { contactForm } from "../../data/contact";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Build the classes of a selectable chip, highlighting it when it is the active choice.
 function chipClasses(isActive) {
@@ -101,9 +102,9 @@ export default function ContactFormCard() {
           <Input
             id="fullName"
             rule="personName"
-            label="Full Name"
+            label={tr("Full Name")}
             icon={MdPerson}
-            placeholder="e.g., Ayesha Khan"
+            placeholder={tr("e.g., Ayesha Khan")}
             autoComplete="name"
             error={errors.fullName?.message}
             {...register("fullName")}
@@ -111,7 +112,7 @@ export default function ContactFormCard() {
           <Input
             id="phone"
             rule="phone"
-            label="Phone Number (WhatsApp)"
+            label={tr("Phone Number (WhatsApp)")}
             icon={MdCall}
             type="tel"
             placeholder="+966 50 123 4567"
@@ -122,10 +123,10 @@ export default function ContactFormCard() {
           <Input
             id="email"
             rule="email"
-            label="Email Address"
+            label={tr("Email Address")}
             icon={MdMail}
             type="email"
-            placeholder="ayesha@example.com"
+            placeholder={tr("ayesha@example.com")}
             autoComplete="email"
             className="sm:col-span-2"
             error={errors.email?.message}
@@ -136,7 +137,7 @@ export default function ContactFormCard() {
         {/* Preferred time rendered as selectable chips backed by radio inputs. */}
         <fieldset>
           <legend className="mb-1 text-[11px] font-semibold">
-            Preferred Time of Day
+            {tr("Preferred Time of Day")}
           </legend>
           <div className="flex flex-wrap gap-1.5">
             {contactForm.times.map((time) => (
@@ -166,9 +167,9 @@ export default function ContactFormCard() {
 
         <Textarea
           id="message"
-          label="Special Requests or Fitness History"
+          label={tr("Special Requests or Fitness History")}
           optional
-          placeholder="Tell us about any specific preferences, prior injuries, or questions you may have..."
+          placeholder={tr("Tell us about any specific preferences, prior injuries, or questions you may have...")}
           error={errors.message?.message}
           {...register("message")}
         />

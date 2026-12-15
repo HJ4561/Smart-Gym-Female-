@@ -23,6 +23,7 @@ import ReferralField from "./ReferralField";
 // Import the validation schema and the content.
 import { joinDetailsSchema } from "../../schemas/join.schema";
 import { detailsStep, genderOptions, formFieldOfApiField } from "../../data/join";
+import { t as tr } from '../../i18n/translate';
 
 // Blank values of the form.
 const EMPTY_VALUES = {
@@ -72,50 +73,50 @@ export default function DetailsStep({ initialValues, serverErrors, checkReferral
           <Input
             id="join-iqama"
             rule="iqama"
-            label="Iqama Number"
+            label={tr("Iqama Number")}
             icon={MdBadge}
             inputMode="numeric"
             maxLength={10}
-            placeholder="2XXXXXXXXX"
+            placeholder={tr("2XXXXXXXXX")}
             error={errors.iqamaNumber?.message}
             {...register("iqamaNumber")}
           />
           <Input
             id="join-fullName"
             rule="personName"
-            label="Full Name"
+            label={tr("Full Name")}
             icon={MdPerson}
             autoComplete="name"
-            placeholder="e.g., Ayesha Khan"
+            placeholder={tr("e.g., Ayesha Khan")}
             error={errors.fullName?.message}
             {...register("fullName")}
           />
           <Input
             id="join-email"
             rule="email"
-            label="Email Address"
+            label={tr("Email Address")}
             icon={MdMail}
             type="email"
             autoComplete="email"
-            placeholder="ayesha@example.com"
+            placeholder={tr("ayesha@example.com")}
             error={errors.email?.message}
             {...register("email")}
           />
           <Input
             id="join-phone"
             rule="saudiPhone"
-            label="Phone Number"
+            label={tr("Phone Number")}
             icon={MdCall}
             type="tel"
             autoComplete="tel"
-            placeholder="05X XXX XXXX"
+            placeholder={tr("05X XXX XXXX")}
             error={errors.phone?.message}
             {...register("phone")}
           />
           <Input
             id="join-age"
             rule={{ kind: "integer", maxLength: 3, min: 1, max: 120 }}
-            label="Age"
+            label={tr("Age")}
             icon={MdCake}
             inputMode="numeric"
             maxLength={3}
@@ -125,7 +126,7 @@ export default function DetailsStep({ initialValues, serverErrors, checkReferral
           />
           <Select
             id="join-gender"
-            label="Gender"
+            label={tr("Gender")}
             icon={MdWc}
             options={genderOptions}
             error={errors.gender?.message}
@@ -135,11 +136,11 @@ export default function DetailsStep({ initialValues, serverErrors, checkReferral
         <Input
           id="join-address"
           rule={{ kind: "text", maxLength: 150 }}
-          label="Address"
+          label={tr("Address")}
           optional
           icon={MdHome}
           autoComplete="street-address"
-          placeholder="Street, district, city"
+          placeholder={tr("Street, district, city")}
           error={errors.address?.message}
           {...register("address")}
         />
@@ -152,11 +153,11 @@ export default function DetailsStep({ initialValues, serverErrors, checkReferral
         <Input
           id="join-password"
           rule="newPassword"
-          label="Create a Password"
+          label={tr("Create a Password")}
           icon={MdLock}
           type="password"
           autoComplete="new-password"
-          placeholder="At least 8 characters"
+          placeholder={tr("At least 8 characters")}
           error={errors.password?.message}
           {...register("password")}
         />

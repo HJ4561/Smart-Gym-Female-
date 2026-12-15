@@ -8,6 +8,7 @@ import OrdersTable from '../../components/admin-shop/OrdersTable';
 // Import the hook and the texts.
 import { useShopOrders } from '../../hooks/useShopOrders';
 import { shopPagesText } from '../../data/shop/pages';
+import { t as tr } from '../../i18n/translate';
 
 // Shop orders of the shop portal: the orders with status chips, search and period and the fulfilment actions; refunds and payments in review stay with the admins.
 export default function ShopOrdersPage() {
@@ -19,7 +20,7 @@ export default function ShopOrdersPage() {
   // Render the header, the toolbar, the notice and the orders.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Shop Orders" noindex />
+      <Seo title={tr("Shop Orders")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="shop-orders-title" />
       <OrderFilters shop={shop} />
       <FormAlert status={shop.notice.status} message={shop.notice.message} />

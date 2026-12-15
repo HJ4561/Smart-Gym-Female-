@@ -8,6 +8,7 @@ import { useAuthSession } from '../../hooks/useAuthSession';
 import { coachLayoutText } from '../../data/coach/layout';
 import { COACH_ROUTES } from '../../constants/routes';
 import { topbarButtonClass } from '../../constants/topbarStyles';
+import LangSwitch from '../ui/LangSwitch';
 
 // Read the first name of the signed-in coach: the stored first name, otherwise the first word of the full name, otherwise an empty text.
 function readFirstName(user) {
@@ -45,6 +46,7 @@ export default function CoachTopbar({ onMenuClick, menuOpen }) {
 
         {/* Notification dropdown and the account dropdown. */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <LangSwitch />
           <NotificationsMenu viewAllPath={COACH_ROUTES.NOTIFICATIONS} />
           {user && <CoachUserMenu user={user} />}
         </div>

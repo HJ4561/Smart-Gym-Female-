@@ -22,6 +22,7 @@ import { useAdminNutritionists } from "../../hooks/useAdminNutritionists";
 import { useBodyScans } from "../../hooks/useBodyScans";
 import { useMemberMeals } from "../../hooks/useMemberMeals";
 import { adminNutritionText } from "../../data/admin/nutrition";
+import { t as tr } from '../../i18n/translate';
 
 // Nutrition management: the statistics, the plan list with its editor, the nutritionists, the InBody logs and the daily meals of members.
 export default function AdminNutritionPage() {
@@ -69,7 +70,7 @@ export default function AdminNutritionPage() {
   // Render the header, the tiles, the tabs and the panel of the selected tab.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Nutrition" noindex />
+      <Seo title={tr("Nutrition")} noindex />
       <MemberPageHeader
         title={header.title}
         highlight={header.highlight}

@@ -4,6 +4,7 @@ import StatCard from '../member-shared/StatCard';
 // Import texts and helpers.
 import { dashboardText } from '../../data/member/dashboard';
 import { formatPrice } from '../../utils/formatPrice';
+import { t as tr } from '../../i18n/translate';
 
 // Format the tonnage as a compact number such as "4.8K"; small amounts are shown in full.
 function formatTonnage(kg) {
@@ -19,7 +20,7 @@ export default function StatsRow({ totals }) {
 
   // Render the cards; each one rises into place with a short delay after the previous one.
   return (
-    <section aria-label="Training statistics" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+    <section aria-label={tr("Training statistics")} className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       <Reveal from="up" distance={30} duration={0.6}>
         <StatCard
           label={workouts.label}

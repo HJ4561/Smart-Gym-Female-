@@ -15,6 +15,7 @@ import { nutritionText } from "../../data/member/nutrition";
 import { formatReviewDate } from "../../utils/buildNutritionModel";
 import { formatMoney } from "../../utils/formatMoney";
 import { MEMBER_ROUTES } from "../../constants/routes";
+import { t as tr } from '../../i18n/translate';
 
 // Phrase of the title that is emphasised: the last two words, or the last word of a two-word title.
 function getHighlight(title) {
@@ -83,7 +84,7 @@ export default function MemberMyNutritionPage() {
   // Render the heading, then the notice and the two columns.
   return (
     <>
-      <Seo title="My nutrition" noindex />
+      <Seo title={tr("My nutrition")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         <header className="flex min-w-0 flex-col gap-1">
           <Reveal

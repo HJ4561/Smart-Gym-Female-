@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n/translate';
 // Remember pending and finished loads so the same file is never added to the page twice.
 const loads = new Map();
 
@@ -12,7 +13,7 @@ function load(key, createTag) {
       // Forget the failed load so a later attempt can try again.
       loads.delete(key);
       tag.remove();
-      reject(new Error(`Could not load ${key}`));
+      reject(new Error(tr(`Could not load ${key}`)));
     });
     document.head.appendChild(tag);
   });

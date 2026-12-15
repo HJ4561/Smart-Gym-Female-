@@ -13,6 +13,7 @@ import { useCourses } from "../../hooks/useCourses";
 import { useCourseCatalog } from "../../hooks/useCourseCatalog";
 import { useCourseEnrollment } from "../../hooks/useCourseEnrollment";
 import { coursesText } from "../../data/member/courses";
+import { t as tr } from '../../i18n/translate';
 
 // Two small information cards: how many courses exist and which membership the member has.
 function CourseInfoCards({ catalog }) {
@@ -133,7 +134,7 @@ export default function MemberCoursesPage() {
   // Render the plain header until the courses are known, then the content, which carries the header inside its toolbar.
   return (
     <>
-      <Seo title="Courses" noindex />
+      <Seo title={tr("Courses")} noindex />
       <div className="flex flex-col gap-4 sm:gap-5">
         {!data && (
           <MemberPageHeader

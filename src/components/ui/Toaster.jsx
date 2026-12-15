@@ -22,6 +22,7 @@ import {
   resumeToasts,
   subscribeToasts,
 } from "../../utils/toastStore";
+import { t as tr } from '../../i18n/translate';
 
 // Look of every kind on the white card (white surface, gold-soft border, warm shadow and muted text come from the site theme): the icon, the colour of the side bar, the soft tint behind the icon and the colour of the progress bar.
 const KINDS = {
@@ -105,7 +106,7 @@ function ToastCard({ item, paused, reduceMotion }) {
         {/* Close button. */}
         <button
           type="button"
-          aria-label="Dismiss notification"
+          aria-label={tr("Dismiss notification")}
           onClick={() => dismissToast(item.id)}
           className="grid size-6 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-cream hover:text-charcoal focus-visible:outline-2 focus-visible:outline-gold"
         >
@@ -164,7 +165,7 @@ export default function Toaster() {
   return (
     // Fixed region at the bottom right of large screens and the bottom of phones, above the home bar.
     <section
-      aria-label="Notifications"
+      aria-label={tr("Notifications")}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}

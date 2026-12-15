@@ -13,6 +13,7 @@ import MessageDetail from '../../components/admin-inbox/MessageDetail';
 import { useWebsiteInbox } from '../../hooks/useWebsiteInbox';
 import { adminInboxText } from '../../data/admin/inbox';
 import { deskPagesText } from '../../data/desk/pages';
+import { t as tr } from '../../i18n/translate';
 
 // Website messages at the front desk: read, reply and archive every message; deleting is left to the admin.
 export default function DeskInboxPage() {
@@ -26,7 +27,7 @@ export default function DeskInboxPage() {
   // Render the header, then the statistics, the toolbar and the list next to the detail.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="Website messages" noindex />
+      <Seo title={tr("Website messages")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="desk-inbox-title" className="print:hidden">
         <Button type="button" variant="light" size="sm" onClick={inbox.refresh} icon={<RefreshIcon aria-hidden="true" className="size-4" />}>
           {refreshLabel}

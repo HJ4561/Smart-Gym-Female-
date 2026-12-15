@@ -3,6 +3,7 @@ import { useApiResource } from './useApiResource';
 import { getAdminInsights } from '../api/adminInsights.api';
 import { adminInsightsText } from '../data/admin/insights';
 import { buildCsv, downloadTextFile } from '../utils/downloadCsv';
+import { t as tr } from '../i18n/translate';
 
 // Texts of the export.
 const { exportFileName, exportHeader } = adminInsightsText.header;
@@ -27,8 +28,8 @@ export function useAdminInsights() {
       ['Visits (30 days)', kpis.visits],
       // The average visit is empty when the backend has no value yet.
       ['Average visit (minutes)', kpis.avgVisitMinutes ?? ''],
-      ...growth.map((month) => [`New members ${month.label}`, month.newMembers]),
-      ...growth.map((month) => [`Lapsed ${month.label}`, month.ended]),
+      ...growth.map((month) => [tr(`New members ${month.label}`), month.newMembers]),
+      ...growth.map((month) => [tr(`Lapsed ${month.label}`), month.ended]),
     ];
     downloadTextFile(exportFileName, buildCsv(exportHeader, rows));
   };

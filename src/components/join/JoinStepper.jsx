@@ -1,6 +1,7 @@
 // Import data and helpers.
 import { joinSteps } from "../../data/join";
 import { cn } from "../../utils/cn";
+import { t as tr } from '../../i18n/translate';
 
 // Progress indicator listing the four signup steps; finished steps are filled and the current step is highlighted.
 export default function JoinStepper({ current }) {
@@ -9,7 +10,7 @@ export default function JoinStepper({ current }) {
 
   // Render an ordered list so assistive technology announces the position of each step.
   return (
-    <ol className="mx-auto mb-5 flex max-w-xl items-center justify-between gap-1" aria-label="Signup progress">
+    <ol className="mx-auto mb-5 flex max-w-xl items-center justify-between gap-1" aria-label={tr("Signup progress")}>
       {joinSteps.map((step, index) => {
         const Icon = step.icon;
         const done = index < currentIndex;

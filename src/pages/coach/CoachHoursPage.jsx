@@ -10,6 +10,7 @@ import CoachHoursEditor from '../../components/coach-hours/CoachHoursEditor';
 import { useCoachHours } from '../../hooks/useCoachHours';
 import { coachHoursText } from '../../data/coach/hours';
 import { formatMoney } from '../../utils/formatMoney';
+import { t as tr } from '../../i18n/translate';
 
 // My Hours: the coach sets the weekly hours in which members can book and the two booking switches; the price of a session is set by the gym and is only shown.
 export default function CoachHoursPage() {
@@ -24,7 +25,7 @@ export default function CoachHoursPage() {
   // Render the header with the save button, then the note and the editor once the hours are loaded.
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
-      <Seo title="My Hours" noindex />
+      <Seo title={tr("My Hours")} noindex />
       <MemberPageHeader title={header.title} highlight={header.highlight} description={header.description} titleId="coach-hours-title">
         <Button type="button" size="sm" disabled={!hours.draft || hours.saving || !hours.dirty} onClick={hours.save}>
           {hours.saving ? editor.saving : editor.save}
