@@ -47,6 +47,9 @@ export function useAdminApprovals() {
   // Approve or reject the open request; on success the drawer closes, the lists reload and the sidebar badge is refreshed.
   const decide = useCallback(
     async ({ decision, id, payload, note }) => {
+      // A note usually explains a rejection: make sure "Approve" with a note is meant.
+      if (decision === 'approve' && String(note ?? '').trim()
+        && !window.confirm('You wrote a note. Approve anyway? To refuse this request with your note, press Reject instead.')) return false;
       const result = await mutation.run(() => (decision === 'approve' ? approveApproval({ id, payload, note }) : rejectApproval({ id, note })));
       if (!result.ok) return false;
       setSelected(null);
