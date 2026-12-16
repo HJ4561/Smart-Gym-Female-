@@ -2,9 +2,13 @@
 // src/data into Arabic in place, so pages and components read Arabic without changing them one by one.
 import { isAr, lang } from './lang';
 import { localize } from './translate';
+import { prepareSlots } from './siteContent';
 
 document.documentElement.lang = lang;
 document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+// The editable website slots are found on the English texts, before anything changes them.
+prepareSlots();
 
 if (isAr) {
   // The text modules, and the site settings that hold the address, opening hours and footer texts.
