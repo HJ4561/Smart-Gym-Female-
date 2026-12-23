@@ -13,6 +13,7 @@ import StaffForm from '../../components/admin-staff/StaffForm';
 import { useStaffRoster } from '../../hooks/useStaffRoster';
 import { adminStaffText } from '../../data/admin/staff';
 import { t as tr } from '../../i18n/translate';
+import ClockLocation from '../../components/staff-clock/ClockLocation';
 
 // Staff directory: statistics, the roster with filters, the staff form and the row actions.
 export default function AdminStaffPage() {
@@ -36,6 +37,7 @@ export default function AdminStaffPage() {
           </Button>
         </div>
       </MemberPageHeader>
+      <ClockLocation />
       <AsyncState loading={roster.statsLoading} error={roster.statsError} onRetry={roster.reloadStats} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {roster.stats && <StaffStats stats={roster.stats} />}
       </AsyncState>

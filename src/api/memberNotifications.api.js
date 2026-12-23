@@ -125,3 +125,8 @@ export async function updateNotificationPreference(
     ),
   );
 }
+
+// Load the notifications of the owner; they open no page (the owner dashboard has no pages they point to).
+export async function getOwnerNotifications(options = {}) {
+  return loadNotificationFeed(() => null, options);
+}

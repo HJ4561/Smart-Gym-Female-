@@ -9,6 +9,7 @@ import ShopCounters from '../../components/shop-today/ShopCounters';
 import { useShopToday } from '../../hooks/useShopToday';
 import { shopTodayText } from '../../data/shop/today';
 import { t as tr } from '../../i18n/translate';
+import ClockCard from '../../components/staff-clock/ClockCard';
 
 // Home page of the shop portal: the figures of the shop and shortcuts to the pages of the portal.
 export default function ShopHomePage() {
@@ -27,6 +28,7 @@ export default function ShopHomePage() {
           {header.refreshLabel}
         </Button>
       </MemberPageHeader>
+      <ClockCard />
       <AsyncState loading={today.loading} error={today.error} onRetry={today.reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {today.data && <ShopCounters stats={today.data} />}
       </AsyncState>

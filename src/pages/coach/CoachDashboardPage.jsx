@@ -14,6 +14,7 @@ import { useCoachDashboard } from '../../hooks/useCoachDashboard';
 import { coachDashboardText } from '../../data/coach/dashboard';
 import { COACH_ROUTES } from '../../constants/routes';
 import { t as tr } from '../../i18n/translate';
+import ClockCard from '../../components/staff-clock/ClockCard';
 
 // Overview of the coach: six number tiles, the next sessions, today's classes, the new students and the earnings of the last 30 days; the page only reads.
 export default function CoachDashboardPage() {
@@ -33,6 +34,7 @@ export default function CoachDashboardPage() {
           {header.newCourseLabel}
         </Button>
       </MemberPageHeader>
+      <ClockCard />
       <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {data && (
           <>

@@ -356,3 +356,21 @@ export const buildDeskGatePath = ({ iqama, pass } = {}) => {
   if (passText) return `${DESK_ROUTES.GATE}?pass=${encodeURIComponent(passText)}`;
   return DESK_ROUTES.GATE;
 };
+
+// Route paths of the owner dashboard: both gyms' numbers (or one branch at a time), read-only.
+export const OWNER_ROUTES = {
+  // Root of the owner dashboard; every page below it needs the owner's session.
+  ROOT: "/owner",
+  // Overview: this month, the next 12 months forecast and the branches side by side.
+  HOME: "/owner",
+  // Joins, renewals, active members and how members use the gym.
+  MEMBERS: "/owner/members",
+  // Revenue per month with the forecast and where it comes from.
+  REVENUE: "/owner/revenue",
+  // Staff numbers, who is on shift and everyone's hours from clock-in and clock-out.
+  STAFF: "/owner/staff",
+  // Notification centre of the owner.
+  NOTIFICATIONS: "/owner/notifications",
+  // Password and two-step verification.
+  ACCOUNT: "/owner/account",
+};

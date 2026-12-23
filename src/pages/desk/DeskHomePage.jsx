@@ -13,6 +13,7 @@ import { useDeskAccess } from '../../hooks/useDeskAccess';
 import { deskTodayText } from '../../data/desk/today';
 import { DESK_MODULES } from '../../constants/deskModules';
 import { t as tr } from '../../i18n/translate';
+import ClockCard from '../../components/staff-clock/ClockCard';
 
 // Home page of the front desk: the counters of the day for the ticked modules, a quick member search and shortcuts to the pages of the desk.
 export default function DeskHomePage() {
@@ -32,6 +33,7 @@ export default function DeskHomePage() {
           {header.refreshLabel}
         </Button>
       </MemberPageHeader>
+      <ClockCard />
       {modules.length > 0 && (
       <AsyncState loading={today.loading} error={today.error} onRetry={today.reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {today.data && <DeskCounters model={today.data} />}

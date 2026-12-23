@@ -9,6 +9,7 @@ import ReviewPlansPanel from '../../components/nutrition-portal/ReviewPlansPanel
 import { useNutritionToday } from '../../hooks/useNutritionToday';
 import { nutritionTodayText } from '../../data/nutritionPortal/today';
 import { t as tr } from '../../i18n/translate';
+import ClockCard from '../../components/staff-clock/ClockCard';
 
 // Home page of the nutrition portal: the counters of the clients and the plans that wait for review.
 export default function NutritionHomePage() {
@@ -27,6 +28,7 @@ export default function NutritionHomePage() {
           {header.refreshLabel}
         </Button>
       </MemberPageHeader>
+      <ClockCard />
       <AsyncState loading={today.profile.loading} error={today.profile.error} onRetry={today.profile.reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>
         {today.profile.data && <NutritionCounters stats={today.profile.data.stats} />}
       </AsyncState>

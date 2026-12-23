@@ -18,6 +18,7 @@ import { useAdminDashboard } from '../../hooks/useAdminDashboard';
 import { adminDashboardText } from '../../data/admin/dashboard';
 import { ADMIN_ROUTES } from '../../constants/routes';
 import { t as tr } from '../../i18n/translate';
+import ClockCard from '../../components/staff-clock/ClockCard';
 
 // Executive overview: live figures, check-ins per hour, revenue, busy zones, recent events and facility load.
 export default function AdminDashboardPage() {
@@ -44,6 +45,7 @@ export default function AdminDashboardPage() {
           <span aria-hidden="true">&rarr;</span>
         </Link>
       </MemberPageHeader>
+      <ClockCard />
       {/* The toolbar stays on screen while the sections below load, so the period can always be changed. */}
       <DashboardToolbar updatedAt={data?.updatedAt} period={period} onPeriodChange={setPeriod} onRefresh={refresh} onExport={exportEvents} exportDisabled={!data?.events?.length} />
       <AsyncState loading={loading} error={error} onRetry={reload} loadingLabel={loadingLabel} errorMessage={errorMessage}>

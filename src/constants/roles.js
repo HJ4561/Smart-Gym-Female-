@@ -14,6 +14,8 @@ export const ROLES = {
   MANAGER: 'manager',
   // Administrator of the whole system.
   ADMIN: 'admin',
+  // The owner: sees both gyms' numbers on the owner dashboard, read-only.
+  OWNER: 'owner',
 };
 
 // Roles that are allowed to open the admin area.
@@ -50,4 +52,9 @@ export function isNutritionistRole(role) {
 // Tell whether a role belongs to the shop portal; only the shop manager role does, and unknown or missing roles never do.
 export function isShopRole(role) {
   return role === ROLES.SHOP_MANAGER;
+}
+
+// Tell whether a role is the owner's; only the owner role is, and unknown or missing roles never are.
+export function isOwnerRole(role) {
+  return role === ROLES.OWNER;
 }

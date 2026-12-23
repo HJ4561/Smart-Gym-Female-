@@ -14,6 +14,7 @@ import {
   COACH_ROUTES,
   STAFF_ROUTES,
   NUTRITION_ROUTES,
+  OWNER_ROUTES,
   DESK_ROUTES,
   SHOP_ROUTES,
 } from "../constants/routes";
@@ -196,6 +197,14 @@ const ShopAccountPage = lazy(() => import("../pages/shop/ShopAccountPage"));
 
 // Nutrition portal: the guard, the shell and the pages of the nutritionist are loaded on demand.
 const NutritionGuard = lazy(() => import("../components/nutrition-layout/NutritionGuard"));
+const OwnerGuard = lazy(() => import("../components/owner-layout/OwnerGuard"));
+const OwnerLayout = lazy(() => import("../components/owner-layout/OwnerLayout"));
+const OwnerOverview = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerOverview })));
+const OwnerMembers = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerMembers })));
+const OwnerRevenue = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerRevenue })));
+const OwnerStaff = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerStaff })));
+const OwnerNotifications = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerNotifications })));
+const OwnerAccount = lazy(() => import("../pages/owner/OwnerPages").then((m) => ({ default: m.OwnerAccount })));
 const NutritionLayout = lazy(() => import("../components/nutrition-layout/NutritionLayout"));
 const NutritionHomePage = lazy(() => import("../pages/nutrition/NutritionHomePage"));
 const NutritionClientsPage = lazy(() => import("../pages/nutrition/NutritionClientsPage"));
@@ -509,6 +518,17 @@ export default function AppRoutes() {
         </Route>
 
         {/* Nutrition portal pages require a nutritionist session. */}
+        {/* Owner dashboard: both gyms' numbers, read-only. */}
+        <Route element={<OwnerGuard />}>
+          <Route element={<OwnerLayout />}>
+            <Route path={OWNER_ROUTES.HOME} element={<OwnerOverview />} />
+            <Route path={OWNER_ROUTES.MEMBERS} element={<OwnerMembers />} />
+            <Route path={OWNER_ROUTES.REVENUE} element={<OwnerRevenue />} />
+            <Route path={OWNER_ROUTES.STAFF} element={<OwnerStaff />} />
+            <Route path={OWNER_ROUTES.NOTIFICATIONS} element={<OwnerNotifications />} />
+            <Route path={OWNER_ROUTES.ACCOUNT} element={<OwnerAccount />} />
+          </Route>
+        </Route>
         <Route element={<NutritionGuard />}>
           <Route element={<NutritionLayout />}>
             <Route path={NUTRITION_ROUTES.HOME} element={<NutritionHomePage />} />
