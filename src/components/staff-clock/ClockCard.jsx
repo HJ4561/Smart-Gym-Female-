@@ -2,6 +2,7 @@
 // admin has set the gym's location, the browser's location is sent so the server can check they're at
 // the gym. The owner sees everyone's hours on the owner dashboard.
 import { useCallback, useEffect, useState } from 'react';
+import ConfirmDialog from '../shared/ConfirmDialog';
 import { clockInOut, currentPosition, getClockStatus } from '../../api/owner.api';
 import { isAr } from '../../i18n/lang';
 import { t as tr } from '../../i18n/translate';
@@ -14,11 +15,14 @@ export default function ClockCard() {
   const [s, setS] = useState(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState({ tone: '', text: '' });
+  const [asking, setAsking] = useState(false);       // clock out asks first
   const load = useCallback(() => { getClockStatus().then(setS).catch((e) => setMsg({ tone: 'error', text: e?.message || '' })); }, []);
   useEffect(() => { load(); }, [load]);
 
-  const press = async () => {
+  const press = async (sure = false) => {
     const action = s?.on_shift ? 'out' : 'in';
+    if (action === 'out' && !sure) { setAsking(true); return; }
+    setAsking(false);
     setBusy(true); setMsg({ tone: '', text: '' });
     try {
       const where = s?.location_required ? await currentPosition() : {};
@@ -42,7 +46,9 @@ export default function ClockCard() {
         </p>
         {msg.text && <p className={`text-xs mt-1 ${msg.tone === 'error' ? 'text-red-700' : 'text-emerald-700'}`} role="status">{msg.text}</p>}
       </div>
-      <button type="button" onClick={press} disabled={busy}
+      <ConfirmDialog open={asking} title={tr('Clock out')} question={tr('Clock out and end your shift?')}
+        confirmLabel={tr('Clock out')} cancelLabel={tr('Go back')} busy={busy} onConfirm={() => press(true)} onCancel={() => setAsking(false)} />
+      <button type="button" onClick={() => press()} disabled={busy}
         className={`h-9 px-4 rounded-lg text-xs font-bold disabled:opacity-60 ${s.on_shift ? 'bg-charcoal text-white' : 'bg-gold text-charcoal'}`}>
         {busy ? tr('Saving…') : s.on_shift ? tr('Clock out') : tr('Clock in')}
       </button>
